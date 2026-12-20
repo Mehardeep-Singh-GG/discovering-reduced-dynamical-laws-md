@@ -116,4 +116,5 @@ version5_revision/manifests/runs/smoke_*.json
 !version5_revision/manifests/runs/*.json
 !version5_revision/coordination/*.json
 !version5_revision/coordination/claims/*.json
+!version5_revision/coordination/inbox/*.md
 !version5_revision/OMEN_WORKER_README.md
