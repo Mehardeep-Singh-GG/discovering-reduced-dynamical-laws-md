@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "recovered_barnase_rep1_implicit_gbn2",
   "active_batch": "batch4_recovery",
-  "progress_pct": 60.0,
-  "ns_per_day": 1420.03,
+  "progress_pct": 80.0,
+  "ns_per_day": 1416.85,
   "jobs_completed_this_worker": 9,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T10:53:16Z",
+  "updated_utc": "2026-12-20T10:55:19Z",
   "platform": "CUDA"
 }
