@@ -3,10 +3,10 @@
   "hostname": "macbooks-MacBook-Pro.local",
   "status": "RUNNING",
   "active_batch": "batch2",
-  "active_run_id": "trpcage_explicit_rep3_20ns",
-  "progress_pct": 80.0,
-  "ns_per_day": 654.1,
-  "jobs_done_in_log": 15,
+  "active_run_id": "bba_explicit_rep1_20ns",
+  "progress_pct": 0.0,
+  "ns_per_day": 0.0,
+  "jobs_done_in_log": 16,
   "done_run_ids": [
     "chignolin_explicit_nohmr_2fs_10ns",
     "chignolin_explicit_hmr_4fs_10ns",
@@ -22,7 +22,8 @@
     "chignolin_explicit_rep2_20ns",
     "chignolin_explicit_rep3_20ns",
     "trpcage_explicit_rep1_20ns",
-    "trpcage_explicit_rep2_20ns"
+    "trpcage_explicit_rep2_20ns",
+    "trpcage_explicit_rep3_20ns"
   ],
-  "updated_utc": "2026-12-20T10:57:12Z"
+  "updated_utc": "2026-12-20T11:06:51Z"
 }
