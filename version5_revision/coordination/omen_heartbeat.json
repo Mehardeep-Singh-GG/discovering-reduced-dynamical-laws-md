@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "recovered_dhfr_rep3_explicit_pme",
   "active_batch": "batch4_recovery",
-  "progress_pct": 60.0,
-  "ns_per_day": 569.34,
+  "progress_pct": 80.0,
+  "ns_per_day": 570.12,
   "jobs_completed_this_worker": 5,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T09:37:25Z",
+  "updated_utc": "2026-12-20T09:42:26Z",
   "platform": "CUDA"
 }
