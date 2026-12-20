@@ -102,3 +102,18 @@ manuscripts/*.html
 manuscripts/*EXACT_PDF_REPLICA.docx
 manuscripts/SI_APPENDIX_V4.docx
 manuscripts/SI_APPENDIX_GENERAL.md
+
+# Version 5 JMM Revision — exclude large raw binaries/caches, allowlist code & tiny JSON heartbeats
+version5_revision/trajectories/
+version5_revision/cache/
+version5_revision/data/
+version5_revision/figures/
+version5_revision/manifests/runs/smoke_*.json
+*.xml
+!version5_revision/sims/*.py
+!version5_revision/lib/*.py
+!version5_revision/analysis/*.py
+!version5_revision/manifests/runs/*.json
+!version5_revision/coordination/*.json
+!version5_revision/coordination/claims/*.json
+!version5_revision/OMEN_WORKER_README.md
