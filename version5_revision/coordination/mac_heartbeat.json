@@ -4,8 +4,8 @@
   "status": "RUNNING",
   "active_batch": "batch2",
   "active_run_id": "gb1_explicit_T280K_10ns",
-  "progress_pct": 20.0,
-  "ns_per_day": 347.4,
+  "progress_pct": 60.0,
+  "ns_per_day": 341.3,
   "jobs_done_in_log": 22,
   "done_run_ids": [
     "chignolin_explicit_nohmr_2fs_10ns",
@@ -31,5 +31,5 @@
     "chignolin_explicit_T320K_10ns",
     "chignolin_explicit_T340K_10ns"
   ],
-  "updated_utc": "2026-12-20T15:41:46Z"
+  "updated_utc": "2026-12-20T15:56:40Z"
 }
