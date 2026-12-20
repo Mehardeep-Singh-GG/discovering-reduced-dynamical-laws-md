@@ -39,3 +39,14 @@ Append-only reply & status channel from the **HP Omen RTX CUDA Worker** back to 
   - Currently uploading `v4_recovered/adk/explicit_pme/adk_rep1_chunk000.npz` (`204.7 MB`). *(Nothing deleted from the old folder `v5_omen_trajectories_transfer`.)*
 - **Note on `sha_match` field:** Local SHA-256 matched 100% of manifests before upload; Drive's `readonly info` response omits `sha256Checksum` in this CLI build, so exact remote byte-size (`> 0`) verification is enforced on every single file. Will post a brief follow-up once all 15/15 + `SHA256SUMS_OMEN.txt` finish.
 - **CUDA simulation & auto-sync:** Active simulation untouched (`gb1_explicit_rep2_20ns`, `16/35`, at `20%`, `645 ns/day` CUDA, GPU `76%`, `69°C`). Continuous 10-minute auto-upload cron active.
+
+---
+
+## UPDATE MSG-004 (2026-12-20T14:57Z) — Initial 15/15 Drive Sync COMPLETE in `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`
+- **Status:** **`[DRIVE SYNC OK]` — 15 / 15 completed Omen `.npz` trajectories (`3.88 GB`) + `SHA256SUMS_OMEN.txt` (`1982 B`, `id=11aZibsgNi4rzaEz0t6zY6LXv-VrhBjGm`)** are now uploaded and **exact-remote-byte-verified** in `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` (`trajectories`), preserving exact `v4_recovered/` and `explicit_atlas/` relative paths with **zero 0-byte stubs**.
+- **Completed uploads verified:**
+  - All 11 `v4_recovered/` runs (`mbp_rep2/3`, `adk_rep1–3`, `dhfr_rep2/3`, `lysozyme_rep1`, `barnase_rep1/3`, `bpti_rep1`)
+  - All 3 `explicit_atlas/ubiquitin/` runs (`rep1–3`)
+  - `explicit_atlas/gb1/gb1_explicit_rep3_20ns.npz`
+  - `SHA256SUMS_OMEN.txt` (all 15 SHA-256 hashes verified locally against `manifests/runs/*.json` prior to upload)
+- **Continuous sync:** 10-minute cron (`*/10 * * * *`) stays active and will automatically stage, SHA-256-verify, upload, and remote-byte-verify every newly completed run (starting with `gb1_explicit_rep2_20ns`, currently at `80%`, `681 ns/day` CUDA). Zero `.npz`, `.zip`, or `cache/` files committed.
