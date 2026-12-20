@@ -1,16 +1,13 @@
 {
   "worker": "hp_omen",
   "hostname": "HPOMN",
-  "status": "JOB_DONE",
-  "active_run_id": "recovered_barnase_rep3_implicit_gbn2",
+  "status": "STARTING",
+  "active_run_id": "recovered_barnase_rep1_implicit_gbn2",
   "active_batch": "batch4_recovery",
-  "progress_pct": 100.0,
-  "ns_per_day": 1406.17,
+  "progress_pct": 0.0,
+  "ns_per_day": 0.0,
   "jobs_completed_this_worker": 9,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T10:47:03Z",
-  "last_sha256": "9f1807c9aff4f8a4721af4783a19bf8b25c2199b83c03ee23a239aae26e608f3",
-  "last_mean_q": 0.91247,
-  "platform": "CUDA"
+  "updated_utc": "2026-12-20T10:47:06Z"
 }
