@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "recovered_bpti_rep1_implicit_gbn2",
   "active_batch": "batch4_recovery",
-  "progress_pct": 60.0,
-  "ns_per_day": 1945.03,
+  "progress_pct": 80.0,
+  "ns_per_day": 1928.89,
   "jobs_completed_this_worker": 10,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T11:02:23Z",
+  "updated_utc": "2026-12-20T11:03:55Z",
   "platform": "CUDA"
 }
