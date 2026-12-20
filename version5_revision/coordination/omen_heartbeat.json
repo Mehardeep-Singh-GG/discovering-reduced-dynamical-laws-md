@@ -1,14 +1,16 @@
 {
   "worker": "hp_omen",
   "hostname": "HPOMN",
-  "status": "RUNNING",
+  "status": "JOB_DONE",
   "active_run_id": "recovered_mbp_rep2_explicit_pme",
   "active_batch": "batch4_recovery",
-  "progress_pct": 80.0,
-  "ns_per_day": 308.94,
-  "jobs_completed_this_worker": 1,
+  "progress_pct": 100.0,
+  "ns_per_day": 308.25,
+  "jobs_completed_this_worker": 2,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T06:58:49Z",
+  "updated_utc": "2026-12-20T07:08:47Z",
+  "last_sha256": "98821ae9d8a0de04a84e760015a3c0e9596df5418a677b69c50170e6a119525b",
+  "last_mean_q": 0.96191,
   "platform": "CUDA"
 }
