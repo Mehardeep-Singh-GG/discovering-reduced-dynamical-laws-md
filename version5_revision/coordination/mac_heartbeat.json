@@ -4,8 +4,8 @@
   "status": "RUNNING",
   "active_batch": "batch1",
   "active_run_id": "ala1_explicit_rep2_20ns",
-  "progress_pct": 20.0,
-  "ns_per_day": 1039.6,
+  "progress_pct": 80.0,
+  "ns_per_day": 1026.2,
   "jobs_done_in_log": 5,
   "done_run_ids": [
     "chignolin_explicit_nohmr_2fs_10ns",
@@ -14,5 +14,5 @@
     "gb1_explicit_hmr_4fs_10ns",
     "ala1_explicit_rep1_20ns"
   ],
-  "updated_utc": "2026-12-20T05:57:24Z"
+  "updated_utc": "2026-12-20T06:12:26Z"
 }
