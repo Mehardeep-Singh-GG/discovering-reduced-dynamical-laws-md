@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "recovered_mbp_rep3_explicit_pme",
   "active_batch": "batch4_recovery",
-  "progress_pct": 40.0,
-  "ns_per_day": 297.36,
+  "progress_pct": 60.0,
+  "ns_per_day": 279.08,
   "jobs_completed_this_worker": 0,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T05:48:39Z",
+  "updated_utc": "2026-12-20T06:00:15Z",
   "platform": "CUDA"
 }
