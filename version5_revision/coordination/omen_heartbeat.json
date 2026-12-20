@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "villin_explicit_rep2_20ns",
   "active_batch": "batch3",
-  "progress_pct": 60.0,
-  "ns_per_day": 743.07,
+  "progress_pct": 80.0,
+  "ns_per_day": 745.6,
   "jobs_completed_this_worker": 18,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T16:47:47Z",
+  "updated_utc": "2026-12-20T16:55:25Z",
   "platform": "CUDA"
 }
