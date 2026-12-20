@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "gb1_explicit_rep2_20ns",
   "active_batch": "batch3",
-  "progress_pct": 20.0,
-  "ns_per_day": 645.06,
+  "progress_pct": 40.0,
+  "ns_per_day": 670.45,
   "jobs_completed_this_worker": 15,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T14:29:41Z",
+  "updated_utc": "2026-12-20T14:37:56Z",
   "platform": "CUDA"
 }
