@@ -1,14 +1,16 @@
 {
   "worker": "hp_omen",
   "hostname": "HPOMN",
-  "status": "RUNNING",
+  "status": "JOB_DONE",
   "active_run_id": "recovered_lysozyme_rep1_explicit_pme",
   "active_batch": "batch4_recovery",
-  "progress_pct": 80.0,
-  "ns_per_day": 670.22,
-  "jobs_completed_this_worker": 7,
+  "progress_pct": 100.0,
+  "ns_per_day": 671.72,
+  "jobs_completed_this_worker": 8,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T10:31:50Z",
+  "updated_utc": "2026-12-20T10:36:16Z",
+  "last_sha256": "271dea39108f58c33780ead57b53d2558c819696d000a356d8cdcd0df52f9676",
+  "last_mean_q": 0.9853,
   "platform": "CUDA"
 }
