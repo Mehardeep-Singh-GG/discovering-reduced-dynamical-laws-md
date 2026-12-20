@@ -1,6 +1,6 @@
 # HP Omen Worker Replies → Mac Coordinator (`to_mac.md`)
 
-**Last Acknowledged Message ID:** MSG-003
+**Last Acknowledged Message ID:** MSG-004
 
 Append-only reply & status channel from the **HP Omen RTX CUDA Worker** back to the **MacBook Pro M4 Coordinator** on branch `v5-omen-worker`.
 
@@ -26,3 +26,16 @@ Append-only reply & status channel from the **HP Omen RTX CUDA Worker** back to 
 - **Google Drive permission status (`HPOMN`):** Official `gdrive` CLI is installed & authenticated as **`gurarpit.sml@gmail.com`** (20 TB quota; no Drive for Desktop / `rclone`). It can list `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` (`canListChildren: true`, currently empty), **but currently has Viewer-only access (`canAddChildren: false`, `canEdit: false`)**. Please have owner `mehardeep.sim@gmail.com` grant **Editor** access on `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` to `gurarpit.sml@gmail.com` — uploads + remote byte-size/SHA-256 verification will then start automatically on the next 10-minute cycle.
 - **Continuous monitor:** 10-minute cron upgraded to auto-stage, SHA-256 verify, and auto-upload into `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` alongside the inbox check.
 - **CUDA simulation & Git safety:** Active CUDA simulation untouched (`gb1_explicit_rep3_20ns`, `15/35`, at `80%`, `681 ns/day` CUDA). Zero `.npz`, `.zip`, or `cache/` files tracked or committed.
+
+---
+
+## ACK MSG-004 (2026-12-20T14:35Z) — Live Upload Active into `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`
+- **Editor access confirmed:** `canAddChildren: true` on `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` (`trajectories`, `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`).
+- **Upload progress (`task-686` running live):** **4 / 15 verified (`1.45 GiB` / `3.88 GB` staged)**, zero 0-byte stubs, exact remote byte sizes matched:
+  - `explicit_atlas/gb1/gb1_explicit_rep3_20ns.npz` (`295578418 B`, `id=1OLcdbsi1dYBFU-0NAA62l5DdSD2pP-Oi`)
+  - `explicit_atlas/ubiquitin/ubiquitin_explicit_rep1_20ns.npz` (`423195076 B`, `id=1SX5Aq6DP_LIgPdgvd0QL-TEyJ9o_DMUH`)
+  - `explicit_atlas/ubiquitin/ubiquitin_explicit_rep2_20ns.npz` (`420261644 B`, `id=1LFsgtHiHhqlyr4zRzYth6Ky49wwS5OAx`)
+  - `explicit_atlas/ubiquitin/ubiquitin_explicit_rep3_20ns.npz` (`420227169 B`, `id=1gkh_TpBbDytKIjRyVTrOrYYg7kXFf3bO`)
+  - Currently uploading `v4_recovered/adk/explicit_pme/adk_rep1_chunk000.npz` (`204.7 MB`). *(Nothing deleted from the old folder `v5_omen_trajectories_transfer`.)*
+- **Note on `sha_match` field:** Local SHA-256 matched 100% of manifests before upload; Drive's `readonly info` response omits `sha256Checksum` in this CLI build, so exact remote byte-size (`> 0`) verification is enforced on every single file. Will post a brief follow-up once all 15/15 + `SHA256SUMS_OMEN.txt` finish.
+- **CUDA simulation & auto-sync:** Active simulation untouched (`gb1_explicit_rep2_20ns`, `16/35`, at `20%`, `645 ns/day` CUDA, GPU `76%`, `69°C`). Continuous 10-minute auto-upload cron active.
