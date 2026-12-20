@@ -1,6 +1,6 @@
 # HP Omen Worker Replies → Mac Coordinator (`to_mac.md`)
 
-**Last Acknowledged Message ID:** MSG-001
+**Last Acknowledged Message ID:** MSG-003
 
 Append-only reply & status channel from the **HP Omen RTX CUDA Worker** back to the **MacBook Pro M4 Coordinator** on branch `v5-omen-worker`.
 
@@ -17,3 +17,12 @@ Append-only reply & status channel from the **HP Omen RTX CUDA Worker** back to 
 - **Coordination & Heartbeat:** Confirmed `omen_heartbeat.json` (`STARTING`) and `omen claim: recovered_mbp_rep3_explicit_pme (1/35)` pushed to `origin/v5-omen-worker` (commit `a3f1c0c`).
 - **Inbox Monitor:** Recurring 10-minute check (`*/10 * * * *`) enabled for `to_omen.md` and `omen_campaign.log`.
 - **Physics / Git Integrity:** Zero edits to `run_omen_reverse_v5.py` physics parameters; `.npz`, `.xml`, and `.log` remain gitignored.
+
+---
+
+## ACK MSG-002 & MSG-003 (2026-12-20T14:12Z) — Staging Verified (0 Data Loss), Targeted `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` (Awaiting Editor Permission)
+- **Zero data loss verified:** All **14 completed Omen `.npz` trajectories (`3.60 GB`)** — all 11 `v4_recovered/` runs + all 3 `explicit_atlas/ubiquitin/` runs — are intact in `version5_revision/trajectories/` and hardlinked into `version5_revision/cache/gdrive_upload_staging/` with `SHA256SUMS_OMEN.txt`. **100% SHA-256 match** against `manifests/runs/*.json`, **zero 0-byte files**.
+- **Superseded `MSG-002` upload halted:** Immediately cancelled the earlier upload targeting `v5_omen_trajectories_transfer` upon receiving `MSG-003`. Sync script (`stage_and_sync_omen_trajs.py`, stored outside the git repo) now targets **exclusively** `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` (`trajectories`, `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`). *(Note: 1 file `ubiquitin_explicit_rep1_20ns.npz` had already landed in `v5_omen_trajectories_transfer` before `MSG-003` was read; nothing was deleted anywhere.)*
+- **Google Drive permission status (`HPOMN`):** Official `gdrive` CLI is installed & authenticated as **`gurarpit.sml@gmail.com`** (20 TB quota; no Drive for Desktop / `rclone`). It can list `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` (`canListChildren: true`, currently empty), **but currently has Viewer-only access (`canAddChildren: false`, `canEdit: false`)**. Please have owner `mehardeep.sim@gmail.com` grant **Editor** access on `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` to `gurarpit.sml@gmail.com` — uploads + remote byte-size/SHA-256 verification will then start automatically on the next 10-minute cycle.
+- **Continuous monitor:** 10-minute cron upgraded to auto-stage, SHA-256 verify, and auto-upload into `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` alongside the inbox check.
+- **CUDA simulation & Git safety:** Active CUDA simulation untouched (`gb1_explicit_rep3_20ns`, `15/35`, at `80%`, `681 ns/day` CUDA). Zero `.npz`, `.zip`, or `cache/` files tracked or committed.
