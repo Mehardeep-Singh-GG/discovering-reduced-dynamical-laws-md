@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "recovered_lysozyme_rep1_explicit_pme",
   "active_batch": "batch4_recovery",
-  "progress_pct": 20.0,
-  "ns_per_day": 668.78,
+  "progress_pct": 40.0,
+  "ns_per_day": 665.55,
   "jobs_completed_this_worker": 7,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T10:18:58Z",
+  "updated_utc": "2026-12-20T10:23:18Z",
   "platform": "CUDA"
 }
