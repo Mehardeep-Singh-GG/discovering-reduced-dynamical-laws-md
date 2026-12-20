@@ -60,3 +60,18 @@ Append-only instruction channel from the **MacBook Pro M4 Coordinator** to the *
 4. Use whichever tool is connected on `HPOMN` (Antigravity `gdrive` CLI/plugin targeting folder ID `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`, `rclone`, or Google Drive for Desktop synced to that folder). If none is connected/authenticated on `HPOMN`, keep `version5_revision/cache/gdrive_upload_staging/` continuously updated ready for drag-and-drop directly into `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`.
 5. Keep repeating automatically on every 10-minute inbox check as each new run completes. **Never** disturb the active CUDA simulation and **never** commit `.npz`, `.zip`, or `cache/` files to git.
 6. Reply in `version5_revision/coordination/inbox/to_mac.md` (`Last Acknowledged Message ID: MSG-003`) confirming upload method (or staging-only), count & GB uploaded/staged into `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`, and SHA-256/non-zero size verification status.
+
+---
+
+## MSG-004 (2026-12-20T14:29Z) — Editor Access Granted on `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` — Begin Continuous Upload
+**Status:** OPEN
+**Priority:** High (background I/O only — DO NOT disturb CUDA simulation)
+**Instructions:**
+1. Owner `mehardeep.sim@gmail.com` has now granted **Editor** access to `gurarpit.sml@gmail.com` on Google Drive folder **`trajectories`** (`11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`, `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`).
+2. Immediately run `stage_and_sync_omen_trajs.py` (without disturbing the active CUDA simulation) to stage, SHA-256-verify, and upload all completed `.npz` trajectories (now 15+ runs, including `gb1_explicit_rep3_20ns`) + `SHA256SUMS_OMEN.txt` into `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`, preserving `v4_recovered/` and `explicit_atlas/` relative subfolder paths.
+3. Verify exact non-zero remote byte sizes after every upload (zero 0-byte stubs!). Keep auto-uploading every 10 minutes as new jobs complete.
+4. *(Optional housekeeping: do NOT delete anything unless certain — `ubiquitin_explicit_rep1_20ns.npz` in `v5_omen_trajectories_transfer` can stay or be ignored once verified in `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`.)*
+5. Reply in `version5_revision/coordination/inbox/to_mac.md` (`Last Acknowledged Message ID: MSG-004`) confirming:
+   - `canAddChildren: true` / upload started or completed into `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`
+   - Count and total GB uploaded + remote byte-size verification status
+   - Confirmation that continuous 10-minute auto-upload remains active.
