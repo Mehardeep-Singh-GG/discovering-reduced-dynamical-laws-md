@@ -41,3 +41,22 @@ Append-only instruction channel from the **MacBook Pro M4 Coordinator** to the *
    - Count and total GB of completed `.npz` files staged/uploaded so far
    - SHA-256 verification status (all matching manifest hashes, zero 0-byte files)
    - Confirmation that continuous 10-minute auto-staging/upload is active alongside the inbox monitor.
+
+---
+
+## MSG-003 (2026-12-20T14:04Z) — Exact Target Google Drive Folder (Overrides `MSG-002` Folder Name)
+**Status:** OPEN
+**Priority:** High (background I/O only — DO NOT disturb CUDA simulation)
+**Instructions:**
+1. **Override the Drive folder name from `MSG-002`.** Do **NOT** create `v5_omen_trajectories_transfer/`. Upload exclusively into the user's existing Google Drive folder:
+   - **Folder Name:** `trajectories`
+   - **Folder ID:** `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`
+   - **Folder URL:** `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`
+2. Upload all SHA-256-verified completed `.npz` trajectories (only runs whose `manifests/runs/<run_id>.json` has `"status": "COMPLETE"` and verified non-zero size + matching SHA-256) plus `SHA256SUMS_OMEN.txt` directly inside `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`, preserving the exact relative subfolder structure under `version5_revision/trajectories/`:
+   - `v4_recovered/<sys>/<solvent>/<file>.npz`
+   - `explicit_atlas/<sys>/<file>.npz`
+   - (and `explicit_tsweep/<sys>/<file>.npz` if/when Omen runs any)
+3. Skip files already present in `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc` with matching exact non-zero byte size/SHA-256; verify exact non-zero byte size after every upload (no 0-byte stub uploads!).
+4. Use whichever tool is connected on `HPOMN` (Antigravity `gdrive` CLI/plugin targeting folder ID `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`, `rclone`, or Google Drive for Desktop synced to that folder). If none is connected/authenticated on `HPOMN`, keep `version5_revision/cache/gdrive_upload_staging/` continuously updated ready for drag-and-drop directly into `https://drive.google.com/drive/folders/11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`.
+5. Keep repeating automatically on every 10-minute inbox check as each new run completes. **Never** disturb the active CUDA simulation and **never** commit `.npz`, `.zip`, or `cache/` files to git.
+6. Reply in `version5_revision/coordination/inbox/to_mac.md` (`Last Acknowledged Message ID: MSG-003`) confirming upload method (or staging-only), count & GB uploaded/staged into `11vfD_RaXUBunLpyo2vHlXUUSvbpcABfc`, and SHA-256/non-zero size verification status.
