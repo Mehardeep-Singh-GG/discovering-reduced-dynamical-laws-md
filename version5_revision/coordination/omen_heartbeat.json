@@ -1,13 +1,14 @@
 {
   "worker": "hp_omen",
   "hostname": "HPOMN",
-  "status": "STARTING",
+  "status": "RUNNING",
   "active_run_id": "gb1_explicit_rep3_20ns",
   "active_batch": "batch3",
-  "progress_pct": 0.0,
-  "ns_per_day": 0.0,
+  "progress_pct": 20.0,
+  "ns_per_day": 660.53,
   "jobs_completed_this_worker": 14,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T13:36:39Z"
+  "updated_utc": "2026-12-20T13:45:58Z",
+  "platform": "CUDA"
 }
