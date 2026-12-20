@@ -1,14 +1,16 @@
 {
   "worker": "hp_omen",
   "hostname": "HPOMN",
-  "status": "RUNNING",
+  "status": "JOB_DONE",
   "active_run_id": "ubiquitin_explicit_rep1_20ns",
   "active_batch": "batch3",
-  "progress_pct": 80.0,
-  "ns_per_day": 585.43,
-  "jobs_completed_this_worker": 13,
+  "progress_pct": 100.0,
+  "ns_per_day": 585.81,
+  "jobs_completed_this_worker": 14,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T13:26:20Z",
+  "updated_utc": "2026-12-20T13:36:35Z",
+  "last_sha256": "799dc4d181e0bfa7b53c85523012b35af40dec54454f6c6a6b3b249eb1e47777",
+  "last_mean_q": 0.9767,
   "platform": "CUDA"
 }
