@@ -4,11 +4,11 @@
   "status": "RUNNING",
   "active_run_id": "ubiquitin_explicit_rep2_20ns",
   "active_batch": "batch3",
-  "progress_pct": 60.0,
-  "ns_per_day": 583.61,
+  "progress_pct": 80.0,
+  "ns_per_day": 586.39,
   "jobs_completed_this_worker": 12,
   "jobs_skipped_already_claimed_or_done": 0,
   "total_reverse_queue": 35,
-  "updated_utc": "2026-12-20T12:26:22Z",
+  "updated_utc": "2026-12-20T12:36:03Z",
   "platform": "CUDA"
 }
