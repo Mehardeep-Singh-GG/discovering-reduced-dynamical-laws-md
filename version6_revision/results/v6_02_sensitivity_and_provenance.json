@@ -1,0 +1,5144 @@
+{
+  "analysis": "v6_02_sensitivity_and_provenance",
+  "runtime_seconds": 50.96,
+  "thermal_sensitivity": {
+    "description": "Thermal scaling exponent alpha_i(tau) = d ln D_ii(tau, T) / d ln T vs rSASA_i sensitivity analysis across explicit TIP3P-FB 280-340 K sweeps (reusing 300 K Rep 1).",
+    "source_script_reused": "version5_revision/analysis/v5_06_explicit_thermal_scaling.py",
+    "systems": [
+      "ala1",
+      "chignolin",
+      "gb1"
+    ],
+    "temperatures_k": [
+      280.0,
+      300.0,
+      320.0,
+      340.0
+    ],
+    "lags_ps": [
+      1,
+      5,
+      20,
+      50
+    ],
+    "q_folded_cutoff": 0.7,
+    "n_bootstrap": 2000,
+    "seeds": {
+      "residue_clustered": 20260601,
+      "block3": 20260602
+    },
+    "by_lag_ps": {
+      "1": {
+        "n_dihedrals_total": 130,
+        "n_dihedrals_by_system": {
+          "ala1": 2,
+          "chignolin": 18,
+          "gb1": 110
+        },
+        "n_residues_by_system": {
+          "ala1": 1,
+          "chignolin": 10,
+          "gb1": 56
+        },
+        "n_pairs_used_by_system_T": {
+          "ala1": {
+            "280": 4999,
+            "300": 19999,
+            "320": 4999,
+            "340": 4999
+          },
+          "chignolin": {
+            "280": 9999,
+            "300": 19993,
+            "320": 9804,
+            "340": 9973
+          },
+          "gb1": {
+            "280": 9999,
+            "300": 19999,
+            "320": 9999,
+            "340": 9999
+          }
+        },
+        "pooled_ols": {
+          "n": 130,
+          "intercept": 1.469523,
+          "intercept_se": 0.099085,
+          "slope": 0.89964,
+          "slope_se": 0.215208,
+          "t_stat": 4.1803,
+          "pearson_r": 0.34659,
+          "r2": 0.120124,
+          "pearson_p": 5.3564106681919535e-05,
+          "spearman_r": 0.366637,
+          "spearman_p": 1.7842966316985735e-05
+        },
+        "within_system_ols": {
+          "chignolin": {
+            "n": 18,
+            "intercept": 1.288094,
+            "intercept_se": 0.34285,
+            "slope": 1.136994,
+            "slope_se": 0.558721,
+            "t_stat": 2.035,
+            "pearson_r": 0.453441,
+            "r2": 0.205609,
+            "pearson_p": 0.058767612861261996,
+            "spearman_r": 0.377402,
+            "spearman_p": 0.12259366513237421
+          },
+          "gb1": {
+            "n": 110,
+            "intercept": 1.509552,
+            "intercept_se": 0.108815,
+            "slope": 0.775234,
+            "slope_se": 0.262426,
+            "t_stat": 2.9541,
+            "pearson_r": 0.273427,
+            "r2": 0.074762,
+            "pearson_p": 0.0038492823932694815,
+            "spearman_r": 0.322093,
+            "spearman_p": 0.0006003222583034156
+          },
+          "ala1_note": "n=2 dihedrals on 1 residue (identical rSASA=0.9661); within-system slope undefined."
+        },
+        "system_fixed_effects_ols": {
+          "n": 130,
+          "df_resid": 126,
+          "k_params": 4,
+          "rsasa_slope": 0.822256,
+          "rsasa_slope_se": 0.237993,
+          "t_stat": 3.455,
+          "p_value": 0.0007504790902858584,
+          "r2": 0.133216,
+          "adj_r2": 0.112579,
+          "system_intercepts_rsasa0": {
+            "ala1": 2.111687,
+            "chignolin": 1.468395,
+            "gb1": 1.493335
+          },
+          "system_intercepts_se": {
+            "ala1": 0.492529,
+            "chignolin": 0.199168,
+            "gb1": 0.10093
+          }
+        },
+        "residue_clustered_bootstrap": {
+          "scheme": "Stratified whole-residue cluster bootstrap: resample {phi_r, psi_r} pairs jointly with replacement within each system",
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 0.89964,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.90595,
+            "boot_se": 0.224987,
+            "ci95": [
+              0.449979,
+              1.347844
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.0
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 0.822256,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.826153,
+            "boot_se": 0.249032,
+            "ci95": [
+              0.337245,
+              1.327346
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.0
+          }
+        },
+        "contiguous_3res_block_bootstrap": {
+          "scheme": "Stratified 3-residue contiguous moving-block bootstrap (overlapping blocks of 3 sequential residues in chignolin & gb1; ala1 1 residue retained intact)",
+          "block_size_residues": 3,
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 0.89964,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.822153,
+            "boot_se": 0.197951,
+            "ci95": [
+              0.434718,
+              1.213143
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.0
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 0.822256,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.759206,
+            "boot_se": 0.217061,
+            "ci95": [
+              0.337061,
+              1.201941
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.0
+          }
+        },
+        "ci95_excludes_zero_summary": {
+          "pooled_ols_analytic_p_lt_005": true,
+          "pooled_residue_cluster_ci95_excludes_zero": true,
+          "pooled_block3_ci95_excludes_zero": true,
+          "fe_ols_analytic_p_lt_005": true,
+          "fe_residue_cluster_ci95_excludes_zero": true,
+          "fe_block3_ci95_excludes_zero": true,
+          "within_chignolin_p_lt_005": false,
+          "within_gb1_p_lt_005": true
+        }
+      },
+      "5": {
+        "n_dihedrals_total": 130,
+        "n_dihedrals_by_system": {
+          "ala1": 2,
+          "chignolin": 18,
+          "gb1": 110
+        },
+        "n_residues_by_system": {
+          "ala1": 1,
+          "chignolin": 10,
+          "gb1": 56
+        },
+        "n_pairs_used_by_system_T": {
+          "ala1": {
+            "280": 4995,
+            "300": 19995,
+            "320": 4995,
+            "340": 4995
+          },
+          "chignolin": {
+            "280": 9995,
+            "300": 19989,
+            "320": 9786,
+            "340": 9968
+          },
+          "gb1": {
+            "280": 9995,
+            "300": 19995,
+            "320": 9995,
+            "340": 9995
+          }
+        },
+        "pooled_ols": {
+          "n": 130,
+          "intercept": 1.69615,
+          "intercept_se": 0.129552,
+          "slope": 1.096339,
+          "slope_se": 0.281381,
+          "t_stat": 3.8963,
+          "pearson_r": 0.325617,
+          "r2": 0.106027,
+          "pearson_p": 0.0001566322441000952,
+          "spearman_r": 0.358333,
+          "spearman_p": 2.838593770216924e-05
+        },
+        "within_system_ols": {
+          "chignolin": {
+            "n": 18,
+            "intercept": 1.16829,
+            "intercept_se": 0.547286,
+            "slope": 1.871134,
+            "slope_se": 0.891877,
+            "t_stat": 2.098,
+            "pearson_r": 0.464482,
+            "r2": 0.215743,
+            "pearson_p": 0.05214212810654403,
+            "spearman_r": 0.398138,
+            "spearman_p": 0.10176218758085076
+          },
+          "gb1": {
+            "n": 110,
+            "intercept": 1.75446,
+            "intercept_se": 0.138914,
+            "slope": 0.943278,
+            "slope_se": 0.335014,
+            "t_stat": 2.8156,
+            "pearson_r": 0.261507,
+            "r2": 0.068386,
+            "pearson_p": 0.005787801531758117,
+            "spearman_r": 0.340854,
+            "spearman_p": 0.0002686220830396474
+          },
+          "ala1_note": "n=2 dihedrals on 1 residue (identical rSASA=0.9661); within-system slope undefined."
+        },
+        "system_fixed_effects_ols": {
+          "n": 130,
+          "df_resid": 126,
+          "k_params": 4,
+          "rsasa_slope": 1.063883,
+          "rsasa_slope_se": 0.312477,
+          "t_stat": 3.4047,
+          "p_value": 0.000888988983023928,
+          "r2": 0.11192,
+          "adj_r2": 0.090775,
+          "system_intercepts_rsasa0": {
+            "ala1": 2.179982,
+            "chignolin": 1.630734,
+            "gb1": 1.712864
+          },
+          "system_intercepts_se": {
+            "ala1": 0.646676,
+            "chignolin": 0.261501,
+            "gb1": 0.132519
+          }
+        },
+        "residue_clustered_bootstrap": {
+          "scheme": "Stratified whole-residue cluster bootstrap: resample {phi_r, psi_r} pairs jointly with replacement within each system",
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 1.096339,
+            "n_valid_boot": 2000,
+            "boot_mean": 1.105553,
+            "boot_se": 0.317248,
+            "ci95": [
+              0.489058,
+              1.724687
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.001
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 1.063883,
+            "n_valid_boot": 2000,
+            "boot_mean": 1.072895,
+            "boot_se": 0.345384,
+            "ci95": [
+              0.413852,
+              1.748636
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.001
+          }
+        },
+        "contiguous_3res_block_bootstrap": {
+          "scheme": "Stratified 3-residue contiguous moving-block bootstrap (overlapping blocks of 3 sequential residues in chignolin & gb1; ala1 1 residue retained intact)",
+          "block_size_residues": 3,
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 1.096339,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.945993,
+            "boot_se": 0.273578,
+            "ci95": [
+              0.408348,
+              1.482339
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.0
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 1.063883,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.940888,
+            "boot_se": 0.285112,
+            "ci95": [
+              0.387034,
+              1.49076
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.0
+          }
+        },
+        "ci95_excludes_zero_summary": {
+          "pooled_ols_analytic_p_lt_005": true,
+          "pooled_residue_cluster_ci95_excludes_zero": true,
+          "pooled_block3_ci95_excludes_zero": true,
+          "fe_ols_analytic_p_lt_005": true,
+          "fe_residue_cluster_ci95_excludes_zero": true,
+          "fe_block3_ci95_excludes_zero": true,
+          "within_chignolin_p_lt_005": false,
+          "within_gb1_p_lt_005": true
+        }
+      },
+      "20": {
+        "n_dihedrals_total": 130,
+        "n_dihedrals_by_system": {
+          "ala1": 2,
+          "chignolin": 18,
+          "gb1": 110
+        },
+        "n_residues_by_system": {
+          "ala1": 1,
+          "chignolin": 10,
+          "gb1": 56
+        },
+        "n_pairs_used_by_system_T": {
+          "ala1": {
+            "280": 4980,
+            "300": 19980,
+            "320": 4980,
+            "340": 4980
+          },
+          "chignolin": {
+            "280": 9980,
+            "300": 19974,
+            "320": 9733,
+            "340": 9951
+          },
+          "gb1": {
+            "280": 9980,
+            "300": 19980,
+            "320": 9980,
+            "340": 9980
+          }
+        },
+        "pooled_ols": {
+          "n": 130,
+          "intercept": 1.778788,
+          "intercept_se": 0.156126,
+          "slope": 0.665974,
+          "slope_se": 0.3391,
+          "t_stat": 1.9639,
+          "pearson_r": 0.171032,
+          "r2": 0.029252,
+          "pearson_p": 0.05170365478414531,
+          "spearman_r": 0.178736,
+          "spearman_p": 0.041887057842731494
+        },
+        "within_system_ols": {
+          "chignolin": {
+            "n": 18,
+            "intercept": 0.830913,
+            "intercept_se": 0.750085,
+            "slope": 1.967988,
+            "slope_se": 1.222366,
+            "t_stat": 1.61,
+            "pearson_r": 0.373386,
+            "r2": 0.139417,
+            "pearson_p": 0.1269513617479497,
+            "spearman_r": 0.294456,
+            "spearman_p": 0.23557891827320754
+          },
+          "gb1": {
+            "n": 110,
+            "intercept": 1.823432,
+            "intercept_se": 0.161286,
+            "slope": 0.638518,
+            "slope_se": 0.388967,
+            "t_stat": 1.6416,
+            "pearson_r": 0.156026,
+            "r2": 0.024344,
+            "pearson_p": 0.10358718521780348,
+            "spearman_r": 0.220079,
+            "spearman_p": 0.02087477725357127
+          },
+          "ala1_note": "n=2 dihedrals on 1 residue (identical rSASA=0.9661); within-system slope undefined."
+        },
+        "system_fixed_effects_ols": {
+          "n": 130,
+          "df_resid": 126,
+          "k_params": 4,
+          "rsasa_slope": 0.811324,
+          "rsasa_slope_se": 0.37619,
+          "t_stat": 2.1567,
+          "p_value": 0.03292885312554277,
+          "r2": 0.037625,
+          "adj_r2": 0.014711,
+          "system_intercepts_rsasa0": {
+            "ala1": 1.521799,
+            "chignolin": 1.493521,
+            "gb1": 1.763832
+          },
+          "system_intercepts_se": {
+            "ala1": 0.778531,
+            "chignolin": 0.31482,
+            "gb1": 0.159539
+          }
+        },
+        "residue_clustered_bootstrap": {
+          "scheme": "Stratified whole-residue cluster bootstrap: resample {phi_r, psi_r} pairs jointly with replacement within each system",
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 0.665974,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.654876,
+            "boot_se": 0.373139,
+            "ci95": [
+              -0.070882,
+              1.352426
+            ],
+            "ci95_excludes_zero": false,
+            "ci95_spans_zero": true,
+            "two_sided_boot_p": 0.081
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 0.811324,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.805408,
+            "boot_se": 0.407284,
+            "ci95": [
+              0.016091,
+              1.569462
+            ],
+            "ci95_excludes_zero": true,
+            "ci95_spans_zero": false,
+            "two_sided_boot_p": 0.046
+          }
+        },
+        "contiguous_3res_block_bootstrap": {
+          "scheme": "Stratified 3-residue contiguous moving-block bootstrap (overlapping blocks of 3 sequential residues in chignolin & gb1; ala1 1 residue retained intact)",
+          "block_size_residues": 3,
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 0.665974,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.469806,
+            "boot_se": 0.329233,
+            "ci95": [
+              -0.167164,
+              1.116779
+            ],
+            "ci95_excludes_zero": false,
+            "ci95_spans_zero": true,
+            "two_sided_boot_p": 0.162
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 0.811324,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.647572,
+            "boot_se": 0.3439,
+            "ci95": [
+              -0.017018,
+              1.320283
+            ],
+            "ci95_excludes_zero": false,
+            "ci95_spans_zero": true,
+            "two_sided_boot_p": 0.061
+          }
+        },
+        "ci95_excludes_zero_summary": {
+          "pooled_ols_analytic_p_lt_005": false,
+          "pooled_residue_cluster_ci95_excludes_zero": false,
+          "pooled_block3_ci95_excludes_zero": false,
+          "fe_ols_analytic_p_lt_005": true,
+          "fe_residue_cluster_ci95_excludes_zero": true,
+          "fe_block3_ci95_excludes_zero": false,
+          "within_chignolin_p_lt_005": false,
+          "within_gb1_p_lt_005": false
+        }
+      },
+      "50": {
+        "n_dihedrals_total": 130,
+        "n_dihedrals_by_system": {
+          "ala1": 2,
+          "chignolin": 18,
+          "gb1": 110
+        },
+        "n_residues_by_system": {
+          "ala1": 1,
+          "chignolin": 10,
+          "gb1": 56
+        },
+        "n_pairs_used_by_system_T": {
+          "ala1": {
+            "280": 4950,
+            "300": 19950,
+            "320": 4950,
+            "340": 4950
+          },
+          "chignolin": {
+            "280": 9950,
+            "300": 19944,
+            "320": 9684,
+            "340": 9920
+          },
+          "gb1": {
+            "280": 9950,
+            "300": 19950,
+            "320": 9950,
+            "340": 9950
+          }
+        },
+        "pooled_ols": {
+          "n": 130,
+          "intercept": 1.813023,
+          "intercept_se": 0.168923,
+          "slope": 0.442325,
+          "slope_se": 0.366893,
+          "t_stat": 1.2056,
+          "pearson_r": 0.105961,
+          "r2": 0.011228,
+          "pearson_p": 0.230196668899915,
+          "spearman_r": 0.122734,
+          "spearman_p": 0.16418535709373705
+        },
+        "within_system_ols": {
+          "chignolin": {
+            "n": 18,
+            "intercept": 0.683958,
+            "intercept_se": 0.742165,
+            "slope": 1.771682,
+            "slope_se": 1.20946,
+            "t_stat": 1.4649,
+            "pearson_r": 0.34388,
+            "r2": 0.118253,
+            "pearson_p": 0.16233378662076622,
+            "spearman_r": 0.219805,
+            "spearman_p": 0.38081503558224145
+          },
+          "gb1": {
+            "n": 110,
+            "intercept": 1.831336,
+            "intercept_se": 0.176318,
+            "slope": 0.583688,
+            "slope_se": 0.425218,
+            "t_stat": 1.3727,
+            "pearson_r": 0.130949,
+            "r2": 0.017148,
+            "pearson_p": 0.1726959469383899,
+            "spearman_r": 0.210074,
+            "spearman_p": 0.02761274359735384
+          },
+          "ala1_note": "n=2 dihedrals on 1 residue (identical rSASA=0.9661); within-system slope undefined."
+        },
+        "system_fixed_effects_ols": {
+          "n": 130,
+          "df_resid": 126,
+          "k_params": 4,
+          "rsasa_slope": 0.738105,
+          "rsasa_slope_se": 0.403242,
+          "t_stat": 1.8304,
+          "p_value": 0.06954908676177048,
+          "r2": 0.037883,
+          "adj_r2": 0.014976,
+          "system_intercepts_rsasa0": {
+            "ala1": 1.14628,
+            "chignolin": 1.276055,
+            "gb1": 1.778079
+          },
+          "system_intercepts_se": {
+            "ala1": 0.834515,
+            "chignolin": 0.337459,
+            "gb1": 0.171011
+          }
+        },
+        "residue_clustered_bootstrap": {
+          "scheme": "Stratified whole-residue cluster bootstrap: resample {phi_r, psi_r} pairs jointly with replacement within each system",
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 0.442325,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.47027,
+            "boot_se": 0.400164,
+            "ci95": [
+              -0.317971,
+              1.240448
+            ],
+            "ci95_excludes_zero": false,
+            "ci95_spans_zero": true,
+            "two_sided_boot_p": 0.235
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 0.738105,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.771688,
+            "boot_se": 0.438059,
+            "ci95": [
+              -0.113473,
+              1.64824
+            ],
+            "ci95_excludes_zero": false,
+            "ci95_spans_zero": true,
+            "two_sided_boot_p": 0.084
+          }
+        },
+        "contiguous_3res_block_bootstrap": {
+          "scheme": "Stratified 3-residue contiguous moving-block bootstrap (overlapping blocks of 3 sequential residues in chignolin & gb1; ala1 1 residue retained intact)",
+          "block_size_residues": 3,
+          "n_boot_requested": 2000,
+          "pooled_slope": {
+            "point_estimate": 0.442325,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.266945,
+            "boot_se": 0.33595,
+            "ci95": [
+              -0.39202,
+              0.927187
+            ],
+            "ci95_excludes_zero": false,
+            "ci95_spans_zero": true,
+            "two_sided_boot_p": 0.428
+          },
+          "fixed_effects_slope": {
+            "point_estimate": 0.738105,
+            "n_valid_boot": 2000,
+            "boot_mean": 0.587603,
+            "boot_se": 0.380132,
+            "ci95": [
+              -0.141974,
+              1.311172
+            ],
+            "ci95_excludes_zero": false,
+            "ci95_spans_zero": true,
+            "two_sided_boot_p": 0.124
+          }
+        },
+        "ci95_excludes_zero_summary": {
+          "pooled_ols_analytic_p_lt_005": false,
+          "pooled_residue_cluster_ci95_excludes_zero": false,
+          "pooled_block3_ci95_excludes_zero": false,
+          "fe_ols_analytic_p_lt_005": false,
+          "fe_residue_cluster_ci95_excludes_zero": false,
+          "fe_block3_ci95_excludes_zero": false,
+          "within_chignolin_p_lt_005": false,
+          "within_gb1_p_lt_005": false
+        }
+      }
+    }
+  },
+  "bmrb_experimental_provenance": {
+    "description": "Complete verbatim BMRB experimental metadata, saveframe selection provenance, and PDB-to-BMRB residue mapping for all 4 S^2 validation entries.",
+    "entries": {
+      "ubiquitin": {
+        "system_key": "ubiquitin",
+        "bmrb_id": "6470",
+        "file_path": "version5_revision/data/bmrb/bmrb_6470.json",
+        "file_sha256": "76566f7004ed2f1bc054a581cbc4b7e624b1581e93aedab0b1690409df62c4a0",
+        "title": "Rotational Diffusion Anisotropy of Human Ubiquitin from 15N NMR Relaxation",
+        "citation": "Tjandra N, Feller SE, Pastor RW, Bax A (1995) J Am Chem Soc 117:12562-12566 (BMRB 6470, 300 K, pH 4.7)",
+        "simulation_solvent_in_v5_07": "explicit_tip3pfb_v5",
+        "selected_saveframe": "S2_parameters_1",
+        "total_op_lists_available": 2,
+        "all_available_op_lists": [
+          {
+            "name": "S2_parameters_1",
+            "sample_condition_list_label": "$condition_1",
+            "sample_conditions": {
+              "ph": {
+                "value": 4.7,
+                "value_raw": "4.7",
+                "error": "0",
+                "units": "pH"
+              },
+              "temperature": {
+                "value": 300.0,
+                "value_raw": "300",
+                "error": "0",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 63,
+            "atom_types_present": {
+              "N": 63
+            },
+            "n_valid_nh_s2": 63,
+            "selected": true,
+            "selection_reason": "Selected: primary backbone amide 15N Lipari-Szabo S^2 list under ambient conditions."
+          },
+          {
+            "name": "S2_parameters_2",
+            "sample_condition_list_label": "$condition_1",
+            "sample_conditions": {
+              "ph": {
+                "value": 4.7,
+                "value_raw": "4.7",
+                "error": "0",
+                "units": "pH"
+              },
+              "temperature": {
+                "value": 300.0,
+                "value_raw": "300",
+                "error": "0",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 63,
+            "atom_types_present": {
+              "N": 63
+            },
+            "n_valid_nh_s2": 63,
+            "selected": false,
+            "selection_reason": "Not selected: secondary/alternate order parameter list (contains N)."
+          }
+        ],
+        "sample_conditions": {
+          "ph": {
+            "value": 4.7,
+            "value_raw": "4.7",
+            "error": "0",
+            "units": "pH"
+          },
+          "temperature": {
+            "value": 300.0,
+            "value_raw": "300",
+            "error": "0",
+            "units": "K"
+          }
+        },
+        "spectrometer_frequencies_mhz": [
+          600.0
+        ],
+        "spectrometer_details": [
+          {
+            "name": "600MHz_spectrometer_",
+            "field_strength_mhz": 600.0,
+            "manufacturer": "Bruker",
+            "model": "."
+          }
+        ],
+        "atom_types_present": {
+          "N": 63
+        },
+        "total_rows_in_saveframe": 63,
+        "n_valid_nh_s2": 63,
+        "n_null_or_out_of_range_nh_rows": 0,
+        "n_pdb_protein_residues": 76,
+        "n_matched_full_chain": 63,
+        "n_matched_structured_core": 62,
+        "matched_full_resSeq": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          73
+        ],
+        "matched_core_resSeq": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71
+        ],
+        "residue_name_mismatches": [],
+        "bmrb_only_not_in_pdb": [],
+        "missing_or_excluded_residues": {
+          "prolines": {
+            "count": 3,
+            "resSeq": [
+              19,
+              37,
+              38
+            ],
+            "items": [
+              {
+                "resSeq": 19,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              },
+              {
+                "resSeq": 37,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              },
+              {
+                "resSeq": 38,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              }
+            ]
+          },
+          "termini_lacking_flanking_dihedrals": {
+            "count": 1,
+            "resSeq": [
+              1
+            ],
+            "items": [
+              {
+                "resSeq": 1,
+                "res": "MET",
+                "has_psi_prev": false,
+                "has_phi_curr": false,
+                "in_bmrb": false
+              }
+            ]
+          },
+          "unassigned_or_overlapped_in_bmrb": {
+            "count": 9,
+            "resSeq": [
+              23,
+              24,
+              25,
+              31,
+              53,
+              72,
+              74,
+              75,
+              76
+            ],
+            "items": [
+              {
+                "resSeq": 23,
+                "res": "ILE"
+              },
+              {
+                "resSeq": 24,
+                "res": "GLU"
+              },
+              {
+                "resSeq": 25,
+                "res": "ASN"
+              },
+              {
+                "resSeq": 31,
+                "res": "GLN"
+              },
+              {
+                "resSeq": 53,
+                "res": "GLY"
+              },
+              {
+                "resSeq": 72,
+                "res": "ARG"
+              },
+              {
+                "resSeq": 74,
+                "res": "ARG"
+              },
+              {
+                "resSeq": 75,
+                "res": "GLY"
+              },
+              {
+                "resSeq": 76,
+                "res": "GLY"
+              }
+            ]
+          },
+          "excluded_flexible_core_residues": {
+            "count": 1,
+            "resSeq": [
+              73
+            ],
+            "items": [
+              {
+                "resSeq": 73,
+                "res": "LEU",
+                "s2_exp": 0.565
+              }
+            ]
+          }
+        },
+        "v5_07_cross_check": {
+          "matched_full_exact": true,
+          "matched_core_exact": true,
+          "sha256_exact": true
+        }
+      },
+      "ubiquitin_bmrb18116": {
+        "system_key": "ubiquitin",
+        "bmrb_id": "18116",
+        "file_path": "version5_revision/data/bmrb/bmrb_18116.json",
+        "file_sha256": "49e4301084099bf453f51e2370488f70df719196e34b15590b2f3e720d13f235",
+        "title": "backbone and sidechain order parameters for ubiquitin at 1, 400, 800, 1200, 1600 and 2500 bar",
+        "citation": "Fu Y, Kasinath V, Moorman VR, Nucci NV, Hilser VJ, Wand AJ (2012) J Am Chem Soc 134:8543-8550 (BMRB 18116, 1 bar)",
+        "simulation_solvent_in_v5_07": "explicit_tip3pfb_v5",
+        "selected_saveframe": "order_parameter_list_1",
+        "total_op_lists_available": 12,
+        "all_available_op_lists": [
+          {
+            "name": "order_parameter_list_1",
+            "sample_condition_list_label": "$sample_conditions_1",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1.0,
+                "value_raw": "1",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 52,
+            "atom_types_present": {
+              "N": 52
+            },
+            "n_valid_nh_s2": 52,
+            "selected": true,
+            "selection_reason": "Selected: amide 15N-1H backbone order parameters at ambient pressure (1 bar, 273 K, pH 5.0, 100 mM ionic strength); even-numbered lists are methyl/side-chain order parameters and lists 3-12 are elevated hydrostatic pressures (400-2500 bar)."
+          },
+          {
+            "name": "order_parameter_list_2",
+            "sample_condition_list_label": "$sample_conditions_1",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1.0,
+                "value_raw": "1",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 40,
+            "atom_types_present": {
+              "CB": 1,
+              "CD1": 15,
+              "CD2": 7,
+              "CG1": 3,
+              "CG2": 14
+            },
+            "n_valid_nh_s2": 0,
+            "selected": false,
+            "selection_reason": "Not selected: side-chain/methyl list at 1 bar."
+          },
+          {
+            "name": "order_parameter_list_3",
+            "sample_condition_list_label": "$sample_conditions_2",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 400.0,
+                "value_raw": "400",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 53,
+            "atom_types_present": {
+              "N": 53
+            },
+            "n_valid_nh_s2": 53,
+            "selected": false,
+            "selection_reason": "Not selected: backbone 15N list at 400 bar."
+          },
+          {
+            "name": "order_parameter_list_4",
+            "sample_condition_list_label": "$sample_conditions_2",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 400.0,
+                "value_raw": "400",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 40,
+            "atom_types_present": {
+              "CB": 1,
+              "CD1": 15,
+              "CD2": 7,
+              "CG1": 3,
+              "CG2": 14
+            },
+            "n_valid_nh_s2": 0,
+            "selected": false,
+            "selection_reason": "Not selected: side-chain/methyl list at 400 bar."
+          },
+          {
+            "name": "order_parameter_list_5",
+            "sample_condition_list_label": "$sample_conditions_3",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 800.0,
+                "value_raw": "800",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 51,
+            "atom_types_present": {
+              "N": 51
+            },
+            "n_valid_nh_s2": 51,
+            "selected": false,
+            "selection_reason": "Not selected: backbone 15N list at 800 bar."
+          },
+          {
+            "name": "order_parameter_list_6",
+            "sample_condition_list_label": "$sample_conditions_3",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 800.0,
+                "value_raw": "800",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 40,
+            "atom_types_present": {
+              "CB": 1,
+              "CD1": 15,
+              "CD2": 7,
+              "CG1": 3,
+              "CG2": 14
+            },
+            "n_valid_nh_s2": 0,
+            "selected": false,
+            "selection_reason": "Not selected: side-chain/methyl list at 800 bar."
+          },
+          {
+            "name": "order_parameter_list_7",
+            "sample_condition_list_label": "$sample_conditions_4",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1200.0,
+                "value_raw": "1200",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 49,
+            "atom_types_present": {
+              "N": 49
+            },
+            "n_valid_nh_s2": 49,
+            "selected": false,
+            "selection_reason": "Not selected: backbone 15N list at 1200 bar."
+          },
+          {
+            "name": "order_parameter_list_8",
+            "sample_condition_list_label": "$sample_conditions_4",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1200.0,
+                "value_raw": "1200",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 40,
+            "atom_types_present": {
+              "CB": 1,
+              "CD1": 15,
+              "CD2": 7,
+              "CG1": 3,
+              "CG2": 14
+            },
+            "n_valid_nh_s2": 0,
+            "selected": false,
+            "selection_reason": "Not selected: side-chain/methyl list at 1200 bar."
+          },
+          {
+            "name": "order_parameter_list_9",
+            "sample_condition_list_label": "$sample_conditions_5",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1600.0,
+                "value_raw": "1600",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 52,
+            "atom_types_present": {
+              "N": 52
+            },
+            "n_valid_nh_s2": 52,
+            "selected": false,
+            "selection_reason": "Not selected: backbone 15N list at 1600 bar."
+          },
+          {
+            "name": "order_parameter_list_10",
+            "sample_condition_list_label": "$sample_conditions_5",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1600.0,
+                "value_raw": "1600",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 40,
+            "atom_types_present": {
+              "CB": 1,
+              "CD1": 15,
+              "CD2": 7,
+              "CG1": 3,
+              "CG2": 14
+            },
+            "n_valid_nh_s2": 0,
+            "selected": false,
+            "selection_reason": "Not selected: side-chain/methyl list at 1600 bar."
+          },
+          {
+            "name": "order_parameter_list_11",
+            "sample_condition_list_label": "$sample_conditions_6",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 2500.0,
+                "value_raw": "2500",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 49,
+            "atom_types_present": {
+              "N": 49
+            },
+            "n_valid_nh_s2": 49,
+            "selected": false,
+            "selection_reason": "Not selected: backbone 15N list at 2500 bar."
+          },
+          {
+            "name": "order_parameter_list_12",
+            "sample_condition_list_label": "$sample_conditions_6",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 100.0,
+                "value_raw": "100",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 5.0,
+                "value_raw": "5.0",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 2500.0,
+                "value_raw": "2500",
+                "error": ".",
+                "units": "bar"
+              },
+              "temperature": {
+                "value": 273.0,
+                "value_raw": "273",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 40,
+            "atom_types_present": {
+              "CB": 1,
+              "CD1": 15,
+              "CD2": 7,
+              "CG1": 3,
+              "CG2": 14
+            },
+            "n_valid_nh_s2": 0,
+            "selected": false,
+            "selection_reason": "Not selected: side-chain/methyl list at 2500 bar."
+          }
+        ],
+        "sample_conditions": {
+          "ionic strength": {
+            "value": 100.0,
+            "value_raw": "100",
+            "error": ".",
+            "units": "mM"
+          },
+          "ph": {
+            "value": 5.0,
+            "value_raw": "5.0",
+            "error": ".",
+            "units": "pH"
+          },
+          "pressure": {
+            "value": 1.0,
+            "value_raw": "1",
+            "error": ".",
+            "units": "bar"
+          },
+          "temperature": {
+            "value": 273.0,
+            "value_raw": "273",
+            "error": ".",
+            "units": "K"
+          }
+        },
+        "spectrometer_frequencies_mhz": [
+          600.0,
+          750.0
+        ],
+        "spectrometer_details": [
+          {
+            "name": "spectrometer_1",
+            "field_strength_mhz": 600.0,
+            "manufacturer": "Bruker",
+            "model": "Avance"
+          },
+          {
+            "name": "spectrometer_2",
+            "field_strength_mhz": 750.0,
+            "manufacturer": "Bruker",
+            "model": "Avance"
+          }
+        ],
+        "atom_types_present": {
+          "N": 52
+        },
+        "total_rows_in_saveframe": 52,
+        "n_valid_nh_s2": 52,
+        "n_null_or_out_of_range_nh_rows": 0,
+        "n_pdb_protein_residues": 76,
+        "n_matched_full_chain": 52,
+        "n_matched_structured_core": 52,
+        "matched_full_resSeq": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          26,
+          27,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          39,
+          40,
+          41,
+          44,
+          46,
+          47,
+          49,
+          50,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          70
+        ],
+        "matched_core_resSeq": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          26,
+          27,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          39,
+          40,
+          41,
+          44,
+          46,
+          47,
+          49,
+          50,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          70
+        ],
+        "residue_name_mismatches": [],
+        "bmrb_only_not_in_pdb": [],
+        "missing_or_excluded_residues": {
+          "prolines": {
+            "count": 3,
+            "resSeq": [
+              19,
+              37,
+              38
+            ],
+            "items": [
+              {
+                "resSeq": 19,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              },
+              {
+                "resSeq": 37,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              },
+              {
+                "resSeq": 38,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              }
+            ]
+          },
+          "termini_lacking_flanking_dihedrals": {
+            "count": 1,
+            "resSeq": [
+              1
+            ],
+            "items": [
+              {
+                "resSeq": 1,
+                "res": "MET",
+                "has_psi_prev": false,
+                "has_phi_curr": false,
+                "in_bmrb": false
+              }
+            ]
+          },
+          "unassigned_or_overlapped_in_bmrb": {
+            "count": 20,
+            "resSeq": [
+              16,
+              21,
+              24,
+              25,
+              28,
+              31,
+              42,
+              43,
+              45,
+              48,
+              51,
+              53,
+              61,
+              69,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76
+            ],
+            "items": [
+              {
+                "resSeq": 16,
+                "res": "GLU"
+              },
+              {
+                "resSeq": 21,
+                "res": "ASP"
+              },
+              {
+                "resSeq": 24,
+                "res": "GLU"
+              },
+              {
+                "resSeq": 25,
+                "res": "ASN"
+              },
+              {
+                "resSeq": 28,
+                "res": "ALA"
+              },
+              {
+                "resSeq": 31,
+                "res": "GLN"
+              },
+              {
+                "resSeq": 42,
+                "res": "ARG"
+              },
+              {
+                "resSeq": 43,
+                "res": "LEU"
+              },
+              {
+                "resSeq": 45,
+                "res": "PHE"
+              },
+              {
+                "resSeq": 48,
+                "res": "LYS"
+              },
+              {
+                "resSeq": 51,
+                "res": "GLU"
+              },
+              {
+                "resSeq": 53,
+                "res": "GLY"
+              },
+              {
+                "resSeq": 61,
+                "res": "ILE"
+              },
+              {
+                "resSeq": 69,
+                "res": "LEU"
+              },
+              {
+                "resSeq": 71,
+                "res": "LEU"
+              },
+              {
+                "resSeq": 72,
+                "res": "ARG"
+              },
+              {
+                "resSeq": 73,
+                "res": "LEU"
+              },
+              {
+                "resSeq": 74,
+                "res": "ARG"
+              },
+              {
+                "resSeq": 75,
+                "res": "GLY"
+              },
+              {
+                "resSeq": 76,
+                "res": "GLY"
+              }
+            ]
+          },
+          "excluded_flexible_core_residues": {
+            "count": 0,
+            "resSeq": [],
+            "items": []
+          }
+        },
+        "v5_07_cross_check": {
+          "matched_full_exact": true,
+          "matched_core_exact": true,
+          "sha256_exact": true
+        }
+      },
+      "lysozyme": {
+        "system_key": "lysozyme",
+        "bmrb_id": "18304",
+        "file_path": "version5_revision/data/bmrb/bmrb_18304.json",
+        "file_sha256": "b7c0de40daa684683566fa17912a4a7f84f55a25fce8f368ee0492c256ce3141",
+        "title": "Order parameters for HEWL",
+        "citation": "Moorman VR, Valentine KG, Wand AJ (2012) Protein Sci 21:1066-1073 (BMRB 18304, 308.15 K, pH 4.7)",
+        "simulation_solvent_in_v5_07": "explicit_pme",
+        "selected_saveframe": "order_parameter_list_1",
+        "total_op_lists_available": 2,
+        "all_available_op_lists": [
+          {
+            "name": "order_parameter_list_1",
+            "sample_condition_list_label": "$sample_conditions_1",
+            "sample_conditions": {
+              "temperature": {
+                "value": 308.15,
+                "value_raw": "308.15",
+                "error": ".",
+                "units": "K"
+              },
+              "ph": {
+                "value": 4.7,
+                "value_raw": "4.7",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1.0,
+                "value_raw": "1",
+                "error": ".",
+                "units": "atm"
+              }
+            },
+            "total_rows_in_saveframe": 122,
+            "atom_types_present": {
+              "N": 122
+            },
+            "n_valid_nh_s2": 122,
+            "selected": true,
+            "selection_reason": "Selected: primary backbone amide 15N Lipari-Szabo S^2 list under ambient conditions."
+          },
+          {
+            "name": "order_parameter_list_2",
+            "sample_condition_list_label": "$sample_conditions_1",
+            "sample_conditions": {
+              "temperature": {
+                "value": 308.15,
+                "value_raw": "308.15",
+                "error": ".",
+                "units": "K"
+              },
+              "ph": {
+                "value": 4.7,
+                "value_raw": "4.7",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1.0,
+                "value_raw": "1",
+                "error": ".",
+                "units": "atm"
+              }
+            },
+            "total_rows_in_saveframe": 52,
+            "atom_types_present": {
+              "CB": 9,
+              "CD1": 13,
+              "CD2": 8,
+              "CE": 2,
+              "CG1": 5,
+              "CG2": 15
+            },
+            "n_valid_nh_s2": 0,
+            "selected": false,
+            "selection_reason": "Not selected: secondary/alternate order parameter list (non-backbone atoms: CB,CD1,CD2,CE,CG1,CG2)."
+          }
+        ],
+        "sample_conditions": {
+          "temperature": {
+            "value": 308.15,
+            "value_raw": "308.15",
+            "error": ".",
+            "units": "K"
+          },
+          "ph": {
+            "value": 4.7,
+            "value_raw": "4.7",
+            "error": ".",
+            "units": "pH"
+          },
+          "pressure": {
+            "value": 1.0,
+            "value_raw": "1",
+            "error": ".",
+            "units": "atm"
+          }
+        },
+        "spectrometer_frequencies_mhz": [
+          600.0,
+          750.0
+        ],
+        "spectrometer_details": [
+          {
+            "name": "spectrometer_1",
+            "field_strength_mhz": 750.0,
+            "manufacturer": "Bruker",
+            "model": "Avance"
+          },
+          {
+            "name": "spectrometer_2",
+            "field_strength_mhz": 600.0,
+            "manufacturer": "Bruker",
+            "model": "Avance"
+          }
+        ],
+        "atom_types_present": {
+          "N": 122
+        },
+        "total_rows_in_saveframe": 122,
+        "n_valid_nh_s2": 122,
+        "n_null_or_out_of_range_nh_rows": 0,
+        "n_pdb_protein_residues": 129,
+        "n_matched_full_chain": 122,
+        "n_matched_structured_core": 118,
+        "matched_full_resSeq": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129
+        ],
+        "matched_core_resSeq": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126
+        ],
+        "residue_name_mismatches": [],
+        "bmrb_only_not_in_pdb": [],
+        "missing_or_excluded_residues": {
+          "prolines": {
+            "count": 2,
+            "resSeq": [
+              70,
+              79
+            ],
+            "items": [
+              {
+                "resSeq": 70,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              },
+              {
+                "resSeq": 79,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              }
+            ]
+          },
+          "termini_lacking_flanking_dihedrals": {
+            "count": 1,
+            "resSeq": [
+              1
+            ],
+            "items": [
+              {
+                "resSeq": 1,
+                "res": "LYS",
+                "has_psi_prev": false,
+                "has_phi_curr": false,
+                "in_bmrb": false
+              }
+            ]
+          },
+          "unassigned_or_overlapped_in_bmrb": {
+            "count": 4,
+            "resSeq": [
+              15,
+              69,
+              115,
+              118
+            ],
+            "items": [
+              {
+                "resSeq": 15,
+                "res": "HIS"
+              },
+              {
+                "resSeq": 69,
+                "res": "THR"
+              },
+              {
+                "resSeq": 115,
+                "res": "CYS"
+              },
+              {
+                "resSeq": 118,
+                "res": "THR"
+              }
+            ]
+          },
+          "excluded_flexible_core_residues": {
+            "count": 4,
+            "resSeq": [
+              2,
+              127,
+              128,
+              129
+            ],
+            "items": [
+              {
+                "resSeq": 2,
+                "res": "VAL",
+                "s2_exp": 0.808
+              },
+              {
+                "resSeq": 127,
+                "res": "CYS",
+                "s2_exp": 0.705
+              },
+              {
+                "resSeq": 128,
+                "res": "ARG",
+                "s2_exp": 0.804
+              },
+              {
+                "resSeq": 129,
+                "res": "LEU",
+                "s2_exp": 0.6
+              }
+            ]
+          }
+        },
+        "v5_07_cross_check": {
+          "matched_full_exact": true,
+          "matched_core_exact": true,
+          "sha256_exact": true
+        }
+      },
+      "barnase": {
+        "system_key": "barnase",
+        "bmrb_id": "26619",
+        "file_path": "version5_revision/data/bmrb/bmrb_26619.json",
+        "file_sha256": "02d7e9396436905634ea6971697f872f86ee2ba83b1ddfb445728273f6be0a3d",
+        "title": "Amide/Methyl/Aromatic Chemical Shifts and Order Parameters of Free Barnase",
+        "citation": "Caro JA, Harpole KW, Kasinath V, Lim J, Granja J, ... Wand AJ (2017) Proc Natl Acad Sci USA 114:6563-6568 (BMRB 26619, 308.15 K, pH 6.2)",
+        "simulation_solvent_in_v5_07": "implicit_gbn2",
+        "selected_saveframe": "order_parameter_list_1",
+        "total_op_lists_available": 1,
+        "all_available_op_lists": [
+          {
+            "name": "order_parameter_list_1",
+            "sample_condition_list_label": "$sample_conditions_1",
+            "sample_conditions": {
+              "ionic strength": {
+                "value": 10.0,
+                "value_raw": "10",
+                "error": ".",
+                "units": "mM"
+              },
+              "ph": {
+                "value": 6.2,
+                "value_raw": "6.2",
+                "error": ".",
+                "units": "pH"
+              },
+              "pressure": {
+                "value": 1.0,
+                "value_raw": "1",
+                "error": ".",
+                "units": "atm"
+              },
+              "temperature": {
+                "value": 308.15,
+                "value_raw": "308.15",
+                "error": ".",
+                "units": "K"
+              }
+            },
+            "total_rows_in_saveframe": 157,
+            "atom_types_present": {
+              "CB": 8,
+              "CD1": 15,
+              "CD2": 7,
+              "CG1": 4,
+              "CG2": 21,
+              "N": 102
+            },
+            "n_valid_nh_s2": 102,
+            "selected": true,
+            "selection_reason": "Selected: primary backbone amide 15N Lipari-Szabo S^2 list under ambient conditions."
+          }
+        ],
+        "sample_conditions": {
+          "ionic strength": {
+            "value": 10.0,
+            "value_raw": "10",
+            "error": ".",
+            "units": "mM"
+          },
+          "ph": {
+            "value": 6.2,
+            "value_raw": "6.2",
+            "error": ".",
+            "units": "pH"
+          },
+          "pressure": {
+            "value": 1.0,
+            "value_raw": "1",
+            "error": ".",
+            "units": "atm"
+          },
+          "temperature": {
+            "value": 308.15,
+            "value_raw": "308.15",
+            "error": ".",
+            "units": "K"
+          }
+        },
+        "spectrometer_frequencies_mhz": [
+          500.0,
+          600.0,
+          750.0
+        ],
+        "spectrometer_details": [
+          {
+            "name": "spectrometer_1",
+            "field_strength_mhz": 500.0,
+            "manufacturer": "Bruker",
+            "model": "Avance"
+          },
+          {
+            "name": "spectrometer_2",
+            "field_strength_mhz": 600.0,
+            "manufacturer": "Bruker",
+            "model": "Avance"
+          },
+          {
+            "name": "spectrometer_3",
+            "field_strength_mhz": 750.0,
+            "manufacturer": "Bruker",
+            "model": "Avance"
+          }
+        ],
+        "atom_types_present": {
+          "CB": 8,
+          "CD1": 15,
+          "CD2": 7,
+          "CG1": 4,
+          "CG2": 21,
+          "N": 102
+        },
+        "total_rows_in_saveframe": 157,
+        "n_valid_nh_s2": 102,
+        "n_null_or_out_of_range_nh_rows": 0,
+        "n_pdb_protein_residues": 110,
+        "n_matched_full_chain": 102,
+        "n_matched_structured_core": 99,
+        "matched_full_resSeq": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          65,
+          66,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "matched_core_resSeq": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          65,
+          66,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ],
+        "residue_name_mismatches": [],
+        "bmrb_only_not_in_pdb": [],
+        "missing_or_excluded_residues": {
+          "prolines": {
+            "count": 3,
+            "resSeq": [
+              21,
+              47,
+              64
+            ],
+            "items": [
+              {
+                "resSeq": 21,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              },
+              {
+                "resSeq": 47,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              },
+              {
+                "resSeq": 64,
+                "res": "PRO",
+                "note": "Imide nitrogen lacks amide H; no 15N-1H S^2."
+              }
+            ]
+          },
+          "termini_lacking_flanking_dihedrals": {
+            "count": 1,
+            "resSeq": [
+              1
+            ],
+            "items": [
+              {
+                "resSeq": 1,
+                "res": "ALA",
+                "has_psi_prev": false,
+                "has_phi_curr": false,
+                "in_bmrb": false
+              }
+            ]
+          },
+          "unassigned_or_overlapped_in_bmrb": {
+            "count": 4,
+            "resSeq": [
+              2,
+              57,
+              67,
+              68
+            ],
+            "items": [
+              {
+                "resSeq": 2,
+                "res": "GLN"
+              },
+              {
+                "resSeq": 57,
+                "res": "SER"
+              },
+              {
+                "resSeq": 67,
+                "res": "SER"
+              },
+              {
+                "resSeq": 68,
+                "res": "GLY"
+              }
+            ]
+          },
+          "excluded_flexible_core_residues": {
+            "count": 3,
+            "resSeq": [
+              108,
+              109,
+              110
+            ],
+            "items": [
+              {
+                "resSeq": 108,
+                "res": "LYS",
+                "s2_exp": 0.839
+              },
+              {
+                "resSeq": 109,
+                "res": "ILE",
+                "s2_exp": 0.869
+              },
+              {
+                "resSeq": 110,
+                "res": "ARG",
+                "s2_exp": 0.784
+              }
+            ]
+          }
+        },
+        "v5_07_cross_check": {
+          "matched_full_exact": true,
+          "matched_core_exact": true,
+          "sha256_exact": true
+        }
+      }
+    }
+  },
+  "hinge_paired_block_bootstrap": {
+    "description": "Paired contiguous 5-residue moving-block bootstrap (2,000 resamples) for individual hinge AUROCs and paired Delta-AUROC = AUROC(apo_toroidal) - AUROC(baseline).",
+    "source_script_reused": "version5_revision/analysis/v5_03_apo_hinges_distal_ci.py + version4_godtier/analysis/r37_allosteric_hinges_adk_mbp_v4.py",
+    "block_size_residues": 5,
+    "n_bootstrap": 2000,
+    "seed_base": 20260603,
+    "method_name_mapping": {
+      "apo_toroidal": "apo_md_toroidal_operator",
+      "static_toroidal": "contact_gated_toroidal_operator_static",
+      "cartesian_pca": "apo_md_cartesian_pca",
+      "anm": "cartesian_anm_displacement",
+      "seq_strain_grad": "sequence_strain_gradient"
+    },
+    "systems": {
+      "adk": {
+        "n_residues": 212,
+        "n_apo_md_frames": 30000,
+        "block_size_residues": 5,
+        "n_boot_requested": 2000,
+        "by_label": {
+          "xtal_strain": {
+            "n_positive": 31,
+            "n_negative": 181,
+            "n_skipped_single_class_draws": 0,
+            "individual_aurocs": {
+              "apo_toroidal": {
+                "v5_method_name": "apo_md_toroidal_operator",
+                "auroc": 0.6986,
+                "boot_mean": 0.7027,
+                "boot_se": 0.0668,
+                "auroc_ci95_block5": [
+                  0.5588,
+                  0.8223
+                ],
+                "n_valid_boot": 2000
+              },
+              "static_toroidal": {
+                "v5_method_name": "contact_gated_toroidal_operator_static",
+                "auroc": 0.6439,
+                "boot_mean": 0.6402,
+                "boot_se": 0.1082,
+                "auroc_ci95_block5": [
+                  0.4067,
+                  0.8274
+                ],
+                "n_valid_boot": 2000
+              },
+              "cartesian_pca": {
+                "v5_method_name": "apo_md_cartesian_pca",
+                "auroc": 0.6266,
+                "boot_mean": 0.6187,
+                "boot_se": 0.0894,
+                "auroc_ci95_block5": [
+                  0.4366,
+                  0.7817
+                ],
+                "n_valid_boot": 2000
+              },
+              "anm": {
+                "v5_method_name": "cartesian_anm_displacement",
+                "auroc": 0.5833,
+                "boot_mean": 0.575,
+                "boot_se": 0.0919,
+                "auroc_ci95_block5": [
+                  0.3873,
+                  0.7507
+                ],
+                "n_valid_boot": 2000
+              },
+              "seq_strain_grad": {
+                "v5_method_name": "sequence_strain_gradient",
+                "auroc": 0.5448,
+                "boot_mean": 0.5394,
+                "boot_se": 0.0763,
+                "auroc_ci95_block5": [
+                  0.3903,
+                  0.6908
+                ],
+                "n_valid_boot": 2000
+              }
+            },
+            "paired_delta_auroc": {
+              "apo_toroidal_minus_static_toroidal": {
+                "baseline": "static_toroidal",
+                "delta_auroc": 0.0547,
+                "boot_mean": 0.0625,
+                "boot_se": 0.0881,
+                "ci95_block5": [
+                  -0.1007,
+                  0.244
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.476,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_cartesian_pca": {
+                "baseline": "cartesian_pca",
+                "delta_auroc": 0.072,
+                "boot_mean": 0.084,
+                "boot_se": 0.1221,
+                "ci95_block5": [
+                  -0.1642,
+                  0.3089
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.489,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_anm": {
+                "baseline": "anm",
+                "delta_auroc": 0.1153,
+                "boot_mean": 0.1277,
+                "boot_se": 0.1302,
+                "ci95_block5": [
+                  -0.139,
+                  0.3663
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.331,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_seq_strain_grad": {
+                "baseline": "seq_strain_grad",
+                "delta_auroc": 0.1538,
+                "boot_mean": 0.1633,
+                "boot_se": 0.1158,
+                "ci95_block5": [
+                  -0.0776,
+                  0.3758
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.166,
+                "n_valid_boot": 2000
+              }
+            }
+          },
+          "dyndom": {
+            "n_positive": 47,
+            "n_negative": 165,
+            "n_skipped_single_class_draws": 0,
+            "individual_aurocs": {
+              "apo_toroidal": {
+                "v5_method_name": "apo_md_toroidal_operator",
+                "auroc": 0.538,
+                "boot_mean": 0.5423,
+                "boot_se": 0.0596,
+                "auroc_ci95_block5": [
+                  0.4254,
+                  0.6563
+                ],
+                "n_valid_boot": 2000
+              },
+              "static_toroidal": {
+                "v5_method_name": "contact_gated_toroidal_operator_static",
+                "auroc": 0.3997,
+                "boot_mean": 0.3959,
+                "boot_se": 0.0795,
+                "auroc_ci95_block5": [
+                  0.243,
+                  0.5563
+                ],
+                "n_valid_boot": 2000
+              },
+              "cartesian_pca": {
+                "v5_method_name": "apo_md_cartesian_pca",
+                "auroc": 0.44,
+                "boot_mean": 0.4333,
+                "boot_se": 0.0744,
+                "auroc_ci95_block5": [
+                  0.2982,
+                  0.5819
+                ],
+                "n_valid_boot": 2000
+              },
+              "anm": {
+                "v5_method_name": "cartesian_anm_displacement",
+                "auroc": 0.4041,
+                "boot_mean": 0.3959,
+                "boot_se": 0.0714,
+                "auroc_ci95_block5": [
+                  0.2642,
+                  0.5406
+                ],
+                "n_valid_boot": 2000
+              },
+              "seq_strain_grad": {
+                "v5_method_name": "sequence_strain_gradient",
+                "auroc": 0.6058,
+                "boot_mean": 0.5992,
+                "boot_se": 0.072,
+                "auroc_ci95_block5": [
+                  0.4557,
+                  0.7424
+                ],
+                "n_valid_boot": 2000
+              }
+            },
+            "paired_delta_auroc": {
+              "apo_toroidal_minus_static_toroidal": {
+                "baseline": "static_toroidal",
+                "delta_auroc": 0.1382,
+                "boot_mean": 0.1464,
+                "boot_se": 0.0896,
+                "ci95_block5": [
+                  -0.03,
+                  0.3205
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.109,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_cartesian_pca": {
+                "baseline": "cartesian_pca",
+                "delta_auroc": 0.098,
+                "boot_mean": 0.109,
+                "boot_se": 0.0895,
+                "ci95_block5": [
+                  -0.0759,
+                  0.2783
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.233,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_anm": {
+                "baseline": "anm",
+                "delta_auroc": 0.1338,
+                "boot_mean": 0.1464,
+                "boot_se": 0.095,
+                "ci95_block5": [
+                  -0.0511,
+                  0.3242
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.126,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_seq_strain_grad": {
+                "baseline": "seq_strain_grad",
+                "delta_auroc": -0.0678,
+                "boot_mean": -0.0569,
+                "boot_se": 0.0869,
+                "ci95_block5": [
+                  -0.2312,
+                  0.106
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.523,
+                "n_valid_boot": 2000
+              }
+            }
+          }
+        }
+      },
+      "mbp": {
+        "n_residues": 368,
+        "n_apo_md_frames": 30000,
+        "block_size_residues": 5,
+        "n_boot_requested": 2000,
+        "by_label": {
+          "xtal_strain": {
+            "n_positive": 55,
+            "n_negative": 313,
+            "n_skipped_single_class_draws": 0,
+            "individual_aurocs": {
+              "apo_toroidal": {
+                "v5_method_name": "apo_md_toroidal_operator",
+                "auroc": 0.6648,
+                "boot_mean": 0.6661,
+                "boot_se": 0.0541,
+                "auroc_ci95_block5": [
+                  0.5592,
+                  0.7715
+                ],
+                "n_valid_boot": 2000
+              },
+              "static_toroidal": {
+                "v5_method_name": "contact_gated_toroidal_operator_static",
+                "auroc": 0.4213,
+                "boot_mean": 0.4158,
+                "boot_se": 0.0663,
+                "auroc_ci95_block5": [
+                  0.279,
+                  0.5491
+                ],
+                "n_valid_boot": 2000
+              },
+              "cartesian_pca": {
+                "v5_method_name": "apo_md_cartesian_pca",
+                "auroc": 0.6464,
+                "boot_mean": 0.6512,
+                "boot_se": 0.0652,
+                "auroc_ci95_block5": [
+                  0.5153,
+                  0.7724
+                ],
+                "n_valid_boot": 2000
+              },
+              "anm": {
+                "v5_method_name": "cartesian_anm_displacement",
+                "auroc": 0.546,
+                "boot_mean": 0.5505,
+                "boot_se": 0.0649,
+                "auroc_ci95_block5": [
+                  0.4217,
+                  0.6767
+                ],
+                "n_valid_boot": 2000
+              },
+              "seq_strain_grad": {
+                "v5_method_name": "sequence_strain_gradient",
+                "auroc": 0.5181,
+                "boot_mean": 0.5226,
+                "boot_se": 0.0715,
+                "auroc_ci95_block5": [
+                  0.38,
+                  0.6621
+                ],
+                "n_valid_boot": 2000
+              }
+            },
+            "paired_delta_auroc": {
+              "apo_toroidal_minus_static_toroidal": {
+                "baseline": "static_toroidal",
+                "delta_auroc": 0.2435,
+                "boot_mean": 0.2504,
+                "boot_se": 0.0873,
+                "ci95_block5": [
+                  0.0851,
+                  0.4227
+                ],
+                "ci95_spans_zero": false,
+                "two_sided_boot_p": 0.001,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_cartesian_pca": {
+                "baseline": "cartesian_pca",
+                "delta_auroc": 0.0184,
+                "boot_mean": 0.0149,
+                "boot_se": 0.0763,
+                "ci95_block5": [
+                  -0.1445,
+                  0.162
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.821,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_anm": {
+                "baseline": "anm",
+                "delta_auroc": 0.1188,
+                "boot_mean": 0.1156,
+                "boot_se": 0.0979,
+                "ci95_block5": [
+                  -0.0717,
+                  0.3132
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.242,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_seq_strain_grad": {
+                "baseline": "seq_strain_grad",
+                "delta_auroc": 0.1467,
+                "boot_mean": 0.1435,
+                "boot_se": 0.0883,
+                "ci95_block5": [
+                  -0.0224,
+                  0.3235
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.095,
+                "n_valid_boot": 2000
+              }
+            }
+          },
+          "dyndom": {
+            "n_positive": 42,
+            "n_negative": 326,
+            "n_skipped_single_class_draws": 0,
+            "individual_aurocs": {
+              "apo_toroidal": {
+                "v5_method_name": "apo_md_toroidal_operator",
+                "auroc": 0.6834,
+                "boot_mean": 0.688,
+                "boot_se": 0.0574,
+                "auroc_ci95_block5": [
+                  0.578,
+                  0.8031
+                ],
+                "n_valid_boot": 2000
+              },
+              "static_toroidal": {
+                "v5_method_name": "contact_gated_toroidal_operator_static",
+                "auroc": 0.6188,
+                "boot_mean": 0.6161,
+                "boot_se": 0.1012,
+                "auroc_ci95_block5": [
+                  0.4121,
+                  0.8018
+                ],
+                "n_valid_boot": 2000
+              },
+              "cartesian_pca": {
+                "v5_method_name": "apo_md_cartesian_pca",
+                "auroc": 0.5263,
+                "boot_mean": 0.5313,
+                "boot_se": 0.1008,
+                "auroc_ci95_block5": [
+                  0.3386,
+                  0.7218
+                ],
+                "n_valid_boot": 2000
+              },
+              "anm": {
+                "v5_method_name": "cartesian_anm_displacement",
+                "auroc": 0.2412,
+                "boot_mean": 0.2421,
+                "boot_se": 0.051,
+                "auroc_ci95_block5": [
+                  0.1488,
+                  0.3452
+                ],
+                "n_valid_boot": 2000
+              },
+              "seq_strain_grad": {
+                "v5_method_name": "sequence_strain_gradient",
+                "auroc": 0.3238,
+                "boot_mean": 0.3242,
+                "boot_se": 0.0782,
+                "auroc_ci95_block5": [
+                  0.1754,
+                  0.4814
+                ],
+                "n_valid_boot": 2000
+              }
+            },
+            "paired_delta_auroc": {
+              "apo_toroidal_minus_static_toroidal": {
+                "baseline": "static_toroidal",
+                "delta_auroc": 0.0646,
+                "boot_mean": 0.072,
+                "boot_se": 0.1461,
+                "ci95_block5": [
+                  -0.1914,
+                  0.3682
+                ],
+                "ci95_spans_zero": true,
+                "two_sided_boot_p": 0.667,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_cartesian_pca": {
+                "baseline": "cartesian_pca",
+                "delta_auroc": 0.1571,
+                "boot_mean": 0.1567,
+                "boot_se": 0.0726,
+                "ci95_block5": [
+                  0.0176,
+                  0.3003
+                ],
+                "ci95_spans_zero": false,
+                "two_sided_boot_p": 0.026,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_anm": {
+                "baseline": "anm",
+                "delta_auroc": 0.4422,
+                "boot_mean": 0.4459,
+                "boot_se": 0.0672,
+                "ci95_block5": [
+                  0.3185,
+                  0.5777
+                ],
+                "ci95_spans_zero": false,
+                "two_sided_boot_p": 0.0,
+                "n_valid_boot": 2000
+              },
+              "apo_toroidal_minus_seq_strain_grad": {
+                "baseline": "seq_strain_grad",
+                "delta_auroc": 0.3596,
+                "boot_mean": 0.3639,
+                "boot_se": 0.0594,
+                "ci95_block5": [
+                  0.2501,
+                  0.4801
+                ],
+                "ci95_spans_zero": false,
+                "two_sided_boot_p": 0.0,
+                "n_valid_boot": 2000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sampling_and_provenance": {
+    "reconciliation": {
+      "table_s1a_reference_cohort": {
+        "n_systems": 15,
+        "implicit_n_systems": 11,
+        "implicit_ns": 770.0,
+        "explicit_enzymes_n_systems": 4,
+        "explicit_enzymes_ns": 120.0,
+        "total_ns": 890.0,
+        "note": "gb1 (7.5 ns) and ubiquitin (7.5 ns) come from V3 OBC2 local trajectories; remaining 13 systems come from V4 run manifests (excluding 2 tiny 0.004 ns pilot manifests)."
+      },
+      "table_s1b_new_explicit_runs": {
+        "n_runs": 34,
+        "total_ns": 535.0,
+        "total_frames": 695000,
+        "breakdown": {
+          "HMR control (0.2 ps)": {
+            "n_runs": 4,
+            "total_ns": 40.0,
+            "total_frames": 200000
+          },
+          "Explicit T-sweep (280-340 K)": {
+            "n_runs": 9,
+            "total_ns": 75.0,
+            "total_frames": 75000
+          },
+          "Explicit atlas (S)": {
+            "n_runs": 12,
+            "total_ns": 240.0,
+            "total_frames": 240000
+          },
+          "Explicit atlas (M)": {
+            "n_runs": 9,
+            "total_ns": 180.0,
+            "total_frames": 180000
+          }
+        }
+      },
+      "table_s1b_exact_seed_recoveries": {
+        "n_runs": 11,
+        "total_ns": 110.0,
+        "total_frames": 110000,
+        "n_explicit": 8,
+        "n_implicit": 3,
+        "double_counting_note": "Exact-seed archival recoveries reproduce existing Table S1a trajectories and are NOT added to unique dataset duration."
+      },
+      "table_s1b_total_executed_during_revision": {
+        "n_runs": 45,
+        "total_ns": 645.0,
+        "total_frames": 805000,
+        "distinction": "Newly computed revision compute (includes 110.0 ns exact-seed recovery), NOT unique dataset duration."
+      },
+      "unique_dataset_totals": {
+        "unique_explicit_tip3pfb_ns": 655.0,
+        "unique_implicit_gbn2_obc2_ns": 770.0,
+        "grand_total_unique_ns": 1425.0,
+        "grand_total_unique_us": 1.425
+      },
+      "arithmetic_checks": {
+        "s1a_equals_890": true,
+        "s1a_implicit_equals_770": true,
+        "s1a_explicit_equals_120": true,
+        "s1b_new_equals_535": true,
+        "s1b_rec_equals_110": true,
+        "s1b_exec_equals_645": true,
+        "s1b_exec_frames_equals_805000": true,
+        "unique_explicit_equals_655": true,
+        "grand_total_unique_equals_1425": true
+      },
+      "excluded_smoke_and_pilot_manifests": {
+        "v5_smoke_count": 2,
+        "v5_smoke_runs": [
+          {
+            "run_id": "smoke_ala1_10ps",
+            "manifest_file": "version5_revision/manifests/runs/smoke_ala1_10ps.json",
+            "manifest_sha256": "16d6ac26b075ac132886f500efe226c021bc358f5c23c6d43e10632fe1f1f3bf",
+            "system_key": "ala1",
+            "batch_label_v6": "Smoke test (excluded from production)",
+            "batch_raw": "smoke",
+            "role_raw": "smoke_test",
+            "solvent": "explicit_pme",
+            "trajectory_file": "version5_revision/trajectories/smoke/smoke_ala1_10ps.npz",
+            "trajectory_sha256": "e207cf46f8d00d672741ec7884ac653226bea73ad537e152efbac3a59982a0ba",
+            "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+            "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+            "temperature_k": 300.0,
+            "time_step_fs": 4.0,
+            "hmr_amu": 1.5,
+            "stride_ps": 1.0,
+            "total_time_ns": 0.01,
+            "total_frames": 10,
+            "seed": 99999,
+            "platform": "OpenCL",
+            "openmm_version": "8.6.1",
+            "status": "COMPLETE"
+          },
+          {
+            "run_id": "smoke_omen_ala1_10ps",
+            "manifest_file": "version5_revision/manifests/runs/smoke_omen_ala1_10ps.json",
+            "manifest_sha256": "09edd1fb1753cf4a3cabe07904a7d0bc5d729f7dfe6403cb2b523cc1c1692aaa",
+            "system_key": "ala1",
+            "batch_label_v6": "Smoke test (excluded from production)",
+            "batch_raw": "smoke",
+            "role_raw": null,
+            "solvent": "explicit_pme",
+            "trajectory_file": "version5_revision/trajectories/smoke/smoke_omen_ala1_10ps.npz",
+            "trajectory_sha256": "110a395d66ade8d3e0a514dcab588e84be064c7b58c56c5e9cd857c10c22967f",
+            "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+            "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+            "temperature_k": 300.0,
+            "time_step_fs": 4.0,
+            "hmr_amu": 1.5,
+            "stride_ps": 1.0,
+            "total_time_ns": 0.01,
+            "total_frames": 10,
+            "seed": 99998,
+            "platform": "CUDA",
+            "openmm_version": "8.6.1",
+            "status": "COMPLETE"
+          }
+        ],
+        "v4_pilot_count": 2,
+        "v4_pilot_runs": [
+          {
+            "manifest_file": "version4_godtier/manifests/runs/ala1_rep1_chunk000_implicit_obc2.json",
+            "system_key": "ala1",
+            "solvent": "implicit_obc2",
+            "total_time_ns": 0.004,
+            "total_frames": 4
+          },
+          {
+            "manifest_file": "version4_godtier/manifests/runs/ala1_rep1_chunk001_implicit_obc2.json",
+            "system_key": "ala1",
+            "solvent": "implicit_obc2",
+            "total_time_ns": 0.004,
+            "total_frames": 4
+          }
+        ]
+      }
+    },
+    "table_s1a_per_system": {
+      "ala1": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 15,
+        "total_ns": 155.0,
+        "total_frames": 155000
+      },
+      "ala2": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 15,
+        "total_ns": 150.0,
+        "total_frames": 150000
+      },
+      "chignolin": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 15,
+        "total_ns": 150.0,
+        "total_frames": 150000
+      },
+      "trpcage": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 15,
+        "total_ns": 150.0,
+        "total_frames": 150000
+      },
+      "bba": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "villin": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "wwdomain": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "gb1": {
+        "source": "v3_obc2_local",
+        "solvent": "implicit_obc2",
+        "n_runs": 3,
+        "total_ns": 7.5,
+        "total_frames": 7500
+      },
+      "bpti": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "ubiquitin": {
+        "source": "v3_obc2_local",
+        "solvent": "implicit_obc2",
+        "n_runs": 3,
+        "total_ns": 7.5,
+        "total_frames": 7500
+      },
+      "barnase": {
+        "source": "v4_manifest",
+        "solvent": "implicit_gbn2",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "lysozyme": {
+        "source": "v4_manifest",
+        "solvent": "explicit_pme",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "dhfr": {
+        "source": "v4_manifest",
+        "solvent": "explicit_pme",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "adk": {
+        "source": "v4_manifest",
+        "solvent": "explicit_pme",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      },
+      "mbp": {
+        "source": "v4_manifest",
+        "solvent": "explicit_pme",
+        "n_runs": 3,
+        "total_ns": 30.0,
+        "total_frames": 30000
+      }
+    },
+    "table_s1b_batch_summary": {
+      "Exact-seed recovery": {
+        "n_runs": 11,
+        "total_ns": 110.0,
+        "total_frames": 110000,
+        "n_explicit": 8,
+        "n_implicit": 3,
+        "run_ids": [
+          "recovered_adk_rep1_explicit_pme",
+          "recovered_adk_rep2_explicit_pme",
+          "recovered_adk_rep3_explicit_pme",
+          "recovered_barnase_rep1_implicit_gbn2",
+          "recovered_barnase_rep3_implicit_gbn2",
+          "recovered_bpti_rep1_implicit_gbn2",
+          "recovered_dhfr_rep2_explicit_pme",
+          "recovered_dhfr_rep3_explicit_pme",
+          "recovered_lysozyme_rep1_explicit_pme",
+          "recovered_mbp_rep2_explicit_pme",
+          "recovered_mbp_rep3_explicit_pme"
+        ]
+      },
+      "Explicit T-sweep (280-340 K)": {
+        "n_runs": 9,
+        "total_ns": 75.0,
+        "total_frames": 75000,
+        "n_explicit": 9,
+        "n_implicit": 0,
+        "run_ids": [
+          "ala1_explicit_T280K_5ns",
+          "ala1_explicit_T320K_5ns",
+          "ala1_explicit_T340K_5ns",
+          "chignolin_explicit_T280K_10ns",
+          "chignolin_explicit_T320K_10ns",
+          "chignolin_explicit_T340K_10ns",
+          "gb1_explicit_T280K_10ns",
+          "gb1_explicit_T320K_10ns",
+          "gb1_explicit_T340K_10ns"
+        ]
+      },
+      "Explicit atlas (M)": {
+        "n_runs": 9,
+        "total_ns": 180.0,
+        "total_frames": 180000,
+        "n_explicit": 9,
+        "n_implicit": 0,
+        "run_ids": [
+          "gb1_explicit_rep1_20ns",
+          "gb1_explicit_rep2_20ns",
+          "gb1_explicit_rep3_20ns",
+          "ubiquitin_explicit_rep1_20ns",
+          "ubiquitin_explicit_rep2_20ns",
+          "ubiquitin_explicit_rep3_20ns",
+          "villin_explicit_rep1_20ns",
+          "villin_explicit_rep2_20ns",
+          "villin_explicit_rep3_20ns"
+        ]
+      },
+      "Explicit atlas (S)": {
+        "n_runs": 12,
+        "total_ns": 240.0,
+        "total_frames": 240000,
+        "n_explicit": 12,
+        "n_implicit": 0,
+        "run_ids": [
+          "ala1_explicit_rep1_20ns",
+          "ala1_explicit_rep2_20ns",
+          "ala1_explicit_rep3_20ns",
+          "bba_explicit_rep1_20ns",
+          "bba_explicit_rep2_20ns",
+          "bba_explicit_rep3_20ns",
+          "chignolin_explicit_rep1_20ns",
+          "chignolin_explicit_rep2_20ns",
+          "chignolin_explicit_rep3_20ns",
+          "trpcage_explicit_rep1_20ns",
+          "trpcage_explicit_rep2_20ns",
+          "trpcage_explicit_rep3_20ns"
+        ]
+      },
+      "HMR control (0.2 ps)": {
+        "n_runs": 4,
+        "total_ns": 40.0,
+        "total_frames": 200000,
+        "n_explicit": 4,
+        "n_implicit": 0,
+        "run_ids": [
+          "chignolin_explicit_hmr_4fs_10ns",
+          "chignolin_explicit_nohmr_2fs_10ns",
+          "gb1_explicit_hmr_4fs_10ns",
+          "gb1_explicit_nohmr_2fs_10ns"
+        ]
+      }
+    },
+    "table_s1b_runs_registry": [
+      {
+        "run_id": "ala1_explicit_T280K_5ns",
+        "manifest_file": "version5_revision/manifests/runs/ala1_explicit_T280K_5ns.json",
+        "manifest_sha256": "5d1d01de618071afb38ae79b9d602a2a20858b29b8ed92d91e731d3909139a39",
+        "system_key": "ala1",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch1",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/ala1/ala1_explicit_T280K_5ns.npz",
+        "trajectory_sha256": "46c31263048c7220b0ec6f571c4a18b5ef06470059a012901de3946d0e0318b5",
+        "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+        "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+        "temperature_k": 280.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 5.0,
+        "total_frames": 5000,
+        "seed": 53101,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ala1_explicit_T320K_5ns",
+        "manifest_file": "version5_revision/manifests/runs/ala1_explicit_T320K_5ns.json",
+        "manifest_sha256": "47ff5d8136aeea61a4a021a90facf255d4b745dbb6ccd7f5956952ab53a62586",
+        "system_key": "ala1",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch1",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/ala1/ala1_explicit_T320K_5ns.npz",
+        "trajectory_sha256": "69f98a281187593fa14ca99829d2f94fe633eda8e036f43d529a2ea9bd405292",
+        "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+        "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+        "temperature_k": 320.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 5.0,
+        "total_frames": 5000,
+        "seed": 53102,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ala1_explicit_T340K_5ns",
+        "manifest_file": "version5_revision/manifests/runs/ala1_explicit_T340K_5ns.json",
+        "manifest_sha256": "84804d3f09280cd0d68115026d606647836266917261fef386350893f09dd05e",
+        "system_key": "ala1",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch1",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/ala1/ala1_explicit_T340K_5ns.npz",
+        "trajectory_sha256": "3e554557af8b0879ca48e734c64b290f9a653964fdd27eaf4b46666eed68f52b",
+        "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+        "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+        "temperature_k": 340.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 5.0,
+        "total_frames": 5000,
+        "seed": 53103,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ala1_explicit_rep1_20ns",
+        "manifest_file": "version5_revision/manifests/runs/ala1_explicit_rep1_20ns.json",
+        "manifest_sha256": "102e0799c73ca3a8172056e348ef9936cd4e80d99c0b68f8a8160cf713baa0ce",
+        "system_key": "ala1",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch1",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/ala1/ala1_explicit_rep1_20ns.npz",
+        "trajectory_sha256": "77d64269674c3a5096f04fc0380aa8b9d8f7f512ee6c263218b8ce918bc010c3",
+        "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+        "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 53001,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ala1_explicit_rep2_20ns",
+        "manifest_file": "version5_revision/manifests/runs/ala1_explicit_rep2_20ns.json",
+        "manifest_sha256": "d7058bc83317e6b67fc1c7978b1c67997997e821ed959f57e7cbc68c1e3c1a81",
+        "system_key": "ala1",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch1",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/ala1/ala1_explicit_rep2_20ns.npz",
+        "trajectory_sha256": "b3b86fd5b96c9245653d4da59f4c951b796ab56dc5abd3f9e07e25c1b453668d",
+        "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+        "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 53002,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ala1_explicit_rep3_20ns",
+        "manifest_file": "version5_revision/manifests/runs/ala1_explicit_rep3_20ns.json",
+        "manifest_sha256": "52f947e93594e35314e4783560763b97df0b0e15a2d1ee15184032c9aa229c1e",
+        "system_key": "ala1",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch1",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/ala1/ala1_explicit_rep3_20ns.npz",
+        "trajectory_sha256": "c9e0eea31b0f103e3ea488ac5773aa3c798730505a7d9654f5c2525a921d5f03",
+        "input_pdb": "version4_godtier/structures/ala1_ACE_ALA_NME.pdb",
+        "input_pdb_sha256": "f08fd39875964c77f9a0f0b10fa6f5b57099eeac58b23e0f24d9d38e9fdc6a0d",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 53003,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "bba_explicit_rep1_20ns",
+        "manifest_file": "version5_revision/manifests/runs/bba_explicit_rep1_20ns.json",
+        "manifest_sha256": "9820011a184f12486aff3b3b96871797d68b4a0599a413c1f40c50f366fee7c0",
+        "system_key": "bba",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/bba/bba_explicit_rep1_20ns.npz",
+        "trajectory_sha256": "0d48f1ef3746cc95ec6fd2fceeaba81b33e4dfb3d55032e7261d85c988a843a1",
+        "input_pdb": "version4_godtier/structures/bba_1FME.pdb",
+        "input_pdb_sha256": "491d08bcf888727693597c60f7d3d06f33af3815457e8e14fea870ce924f70d4",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54031,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "bba_explicit_rep2_20ns",
+        "manifest_file": "version5_revision/manifests/runs/bba_explicit_rep2_20ns.json",
+        "manifest_sha256": "15132ffca50272caacca783484b82abf5766d63687dc7d609309d8ada25e7c0f",
+        "system_key": "bba",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/bba/bba_explicit_rep2_20ns.npz",
+        "trajectory_sha256": "09683ffb5797577ee563c23b00ba5500020ff395b1353c6b7ec08097e19cbf4a",
+        "input_pdb": "version4_godtier/structures/bba_1FME.pdb",
+        "input_pdb_sha256": "491d08bcf888727693597c60f7d3d06f33af3815457e8e14fea870ce924f70d4",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54032,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "bba_explicit_rep3_20ns",
+        "manifest_file": "version5_revision/manifests/runs/bba_explicit_rep3_20ns.json",
+        "manifest_sha256": "e166dc7aa6754146869a692f59c3f76db6d6d129d9c3e41b11343c18ae408926",
+        "system_key": "bba",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/bba/bba_explicit_rep3_20ns.npz",
+        "trajectory_sha256": "1f220613292ea60e45758b3c207779b107f47b4f01d1a42448d421152f0ce35c",
+        "input_pdb": "version4_godtier/structures/bba_1FME.pdb",
+        "input_pdb_sha256": "491d08bcf888727693597c60f7d3d06f33af3815457e8e14fea870ce924f70d4",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54033,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_T280K_10ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_T280K_10ns.json",
+        "manifest_sha256": "bc52f7cb7d8ac6d2a2b4d3541f43f8dcee0e0c357aa9f47c735f961678c4bcc7",
+        "system_key": "chignolin",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/chignolin/chignolin_explicit_T280K_10ns.npz",
+        "trajectory_sha256": "e8b463d9c8df83d3cb60375de47e468185d5933b78d122a16d1b705537e471fd",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 280.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 55011,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_T320K_10ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_T320K_10ns.json",
+        "manifest_sha256": "096aa094800d596eb828e10cc86ccbe51562596055b5b0dacd7b05121005d373",
+        "system_key": "chignolin",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/chignolin/chignolin_explicit_T320K_10ns.npz",
+        "trajectory_sha256": "0e03668b0755749a6523f9c07edb0860a7c24c71b8b3fa7c44397d927961c261",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 320.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 55012,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_T340K_10ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_T340K_10ns.json",
+        "manifest_sha256": "4c929f17cef63e98c37c60f5476d68c881ae6a1c7baf4be4fbe781aceff2efb3",
+        "system_key": "chignolin",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/chignolin/chignolin_explicit_T340K_10ns.npz",
+        "trajectory_sha256": "c8be89991548aee0f29213b7cd49e07880f9648affc53c22f6276fbfc952907c",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 340.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 55013,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_hmr_4fs_10ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_hmr_4fs_10ns.json",
+        "manifest_sha256": "dac3f438be4451e1e076b0fd66153226375aa4f5587d9f4a8f54dde1f8458b21",
+        "system_key": "chignolin",
+        "batch_label_v6": "HMR control (0.2 ps)",
+        "batch_raw": "batch1",
+        "role_raw": "hmr_control_hmr",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/hmr_controls/chignolin_explicit_hmr_4fs_10ns.npz",
+        "trajectory_sha256": "de9f2f15449584a6642af16b7df2bf64c6bf3f07e5a79ec787ca7f2bd8281972",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 0.2,
+        "total_time_ns": 10.0,
+        "total_frames": 50000,
+        "seed": 51001,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_nohmr_2fs_10ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_nohmr_2fs_10ns.json",
+        "manifest_sha256": "fb708d25874e830d2ea6ff4fb752f7ebe51b3f89126bc1205c725787c5b62256",
+        "system_key": "chignolin",
+        "batch_label_v6": "HMR control (0.2 ps)",
+        "batch_raw": "batch1",
+        "role_raw": "hmr_control_no_hmr",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/hmr_controls/chignolin_explicit_nohmr_2fs_10ns.npz",
+        "trajectory_sha256": "e049e85484523fc773a36b58c229c62f5cfe09a9a0b1981f7c5d62d16f39a49c",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 300.0,
+        "time_step_fs": 2.0,
+        "hmr_amu": 1.008,
+        "stride_ps": 0.2,
+        "total_time_ns": 10.0,
+        "total_frames": 50000,
+        "seed": 51001,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_rep1_20ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_rep1_20ns.json",
+        "manifest_sha256": "f70558dffcf9006645c2f09391f2383c393bb76b2de55e4cf7e7b2eb55da7544",
+        "system_key": "chignolin",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/chignolin/chignolin_explicit_rep1_20ns.npz",
+        "trajectory_sha256": "894310b99dd6ec38bb105d594b7ecde8904a415eb0d176308c209b37e9f00cf2",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54011,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_rep2_20ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_rep2_20ns.json",
+        "manifest_sha256": "7a301316fc72dbc822399111f62126caaf2e814a1f529300968f49c0a4642683",
+        "system_key": "chignolin",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/chignolin/chignolin_explicit_rep2_20ns.npz",
+        "trajectory_sha256": "4bd8c7240353eead629dc82165d2567a6db7e15e111d8a9e15bcf3685a54bf3f",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54012,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "chignolin_explicit_rep3_20ns",
+        "manifest_file": "version5_revision/manifests/runs/chignolin_explicit_rep3_20ns.json",
+        "manifest_sha256": "b1667903f988e5d8300e845bc2f9bdc6658b16e613b57ce22740f07c57fdb568",
+        "system_key": "chignolin",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/chignolin/chignolin_explicit_rep3_20ns.npz",
+        "trajectory_sha256": "81bfcb342d9390583a37a00d36af37ed72f70988197a70a40b9b26e46c6a7d1c",
+        "input_pdb": "version4_godtier/structures/chignolin_1UAO.pdb",
+        "input_pdb_sha256": "428c6c8624530627aa486fd162cee30e6b2620a5b66a657d4f8ddcf89f88bb91",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54013,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_T280K_10ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_T280K_10ns.json",
+        "manifest_sha256": "0bfb3dc541d1bd2f4038a989130fc7e32cb4411c99456199bd441dd874799b3c",
+        "system_key": "gb1",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/gb1/gb1_explicit_T280K_10ns.npz",
+        "trajectory_sha256": "7d34805f33fc338f1919d794e1ce81353d5f7a0a832056f4d98782a54fd614c6",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 280.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 55021,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_T320K_10ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_T320K_10ns.json",
+        "manifest_sha256": "395307c2624bb27990edce6bc93f6d1a5808caad4e9cac85ecfe3ab29890fa43",
+        "system_key": "gb1",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/gb1/gb1_explicit_T320K_10ns.npz",
+        "trajectory_sha256": "6c524094ca4779366135296325282d76f7138a29977882177f5f784cdd205880",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 320.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 55022,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_T340K_10ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_T340K_10ns.json",
+        "manifest_sha256": "5354e69ffcdc1bb6e8586b5c7acd5115fbe4dd2169cfbd03f799f1dee0788e5e",
+        "system_key": "gb1",
+        "batch_label_v6": "Explicit T-sweep (280-340 K)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_tsweep",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_tsweep/gb1/gb1_explicit_T340K_10ns.npz",
+        "trajectory_sha256": "fe9d18e4242de7ab34f200bddf62464bdb84bf9c3908f733557ecd13ea22c90e",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 340.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 55023,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_hmr_4fs_10ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_hmr_4fs_10ns.json",
+        "manifest_sha256": "ba2739175ee9fcdd87d378ff3919fab31500ba80850c8f4175a945992191647f",
+        "system_key": "gb1",
+        "batch_label_v6": "HMR control (0.2 ps)",
+        "batch_raw": "batch1",
+        "role_raw": "hmr_control_hmr",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/hmr_controls/gb1_explicit_hmr_4fs_10ns.npz",
+        "trajectory_sha256": "830322b20085387cb95d8b1e18aeaf51d34bbbb6a2bdd193db6de32ace6af534",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 0.2,
+        "total_time_ns": 10.0,
+        "total_frames": 50000,
+        "seed": 52001,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_nohmr_2fs_10ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_nohmr_2fs_10ns.json",
+        "manifest_sha256": "8544dda6be8784ee979b9a32d41af0235dcb52374b4c10234f9c26f101ec3677",
+        "system_key": "gb1",
+        "batch_label_v6": "HMR control (0.2 ps)",
+        "batch_raw": "batch1",
+        "role_raw": "hmr_control_no_hmr",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/hmr_controls/gb1_explicit_nohmr_2fs_10ns.npz",
+        "trajectory_sha256": "8b96ab73d8d15ec65fb25f7ac0d9efd06b9136ef164f7bf4152ae206585688c8",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 300.0,
+        "time_step_fs": 2.0,
+        "hmr_amu": 1.008,
+        "stride_ps": 0.2,
+        "total_time_ns": 10.0,
+        "total_frames": 50000,
+        "seed": 52001,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_rep1_20ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_rep1_20ns.json",
+        "manifest_sha256": "5fecc06775f36d9dacecb68affc2ea266a4ea743bc44f7e919e39d9b01014495",
+        "system_key": "gb1",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/gb1/gb1_explicit_rep1_20ns.npz",
+        "trajectory_sha256": "d6d7f58c93632f47510cb44c7fba0cbb306be314bb44deffcd2eaa101df19d0c",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56021,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_rep2_20ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_rep2_20ns.json",
+        "manifest_sha256": "7ffb234f279afba4743d7d779d13dbc9f385c2eca11840191dd1d5981604ec3a",
+        "system_key": "gb1",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/gb1/gb1_explicit_rep2_20ns.npz",
+        "trajectory_sha256": "8770f6b7a004e7bb3b59167cf4236fe3afcb14d1384280872dc889988460fe90",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56022,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "gb1_explicit_rep3_20ns",
+        "manifest_file": "version5_revision/manifests/runs/gb1_explicit_rep3_20ns.json",
+        "manifest_sha256": "52856b889d335e48a46408df09465505d8332fcc4b008891689991f541cc9079",
+        "system_key": "gb1",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/gb1/gb1_explicit_rep3_20ns.npz",
+        "trajectory_sha256": "425a6c120a0a35dd567e3c11a45597e5ff25e86822e0aafb8132d3b4a5557e17",
+        "input_pdb": "version4_godtier/structures/gb1_1PGA.pdb",
+        "input_pdb_sha256": "7f14ae75384b9ba5b6680c8a4c5388f2a0a231e79198e0b36ee567e3bfc8af11",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56023,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_adk_rep1_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_adk_rep1_explicit_pme.json",
+        "manifest_sha256": "f9c15fadb180d088db56f5a34bceef2ebc7834b7900d5ed76d1d476adfc0f5df",
+        "system_key": "adk",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/adk/explicit_pme/adk_rep1_chunk000.npz",
+        "trajectory_sha256": "59d213f62c3304501f9340999b98b3f8f576132973a39e58ec03a620f608eaac",
+        "input_pdb": "version4_godtier/structures/adk_4AKE_open.pdb",
+        "input_pdb_sha256": "dbca331e4d3795c83655cc1229b0671653c3dd194935abe063a0766824264d7c",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 608545,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_adk_rep2_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_adk_rep2_explicit_pme.json",
+        "manifest_sha256": "5a103d6d987120607e26cfbbeac49fe07c78a8dd108f8d78cd9f357993fa3ba1",
+        "system_key": "adk",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/adk/explicit_pme/adk_rep2_chunk000.npz",
+        "trajectory_sha256": "9ebbc707a26ec0d85042cb000ca8afbfcc43a6ea2012c38e22fbc7e1c7f120d7",
+        "input_pdb": "version4_godtier/structures/adk_4AKE_open.pdb",
+        "input_pdb_sha256": "dbca331e4d3795c83655cc1229b0671653c3dd194935abe063a0766824264d7c",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 254867,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_adk_rep3_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_adk_rep3_explicit_pme.json",
+        "manifest_sha256": "99fa3cf384fda87bf7c493d8f5c4784fb89687fa57597a5ea7178d16c78a2bc1",
+        "system_key": "adk",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/adk/explicit_pme/adk_rep3_chunk000.npz",
+        "trajectory_sha256": "60aad17c543b135c54bed91cfb618fe912078626df397c788ea82590c6e8b54b",
+        "input_pdb": "version4_godtier/structures/adk_4AKE_open.pdb",
+        "input_pdb_sha256": "dbca331e4d3795c83655cc1229b0671653c3dd194935abe063a0766824264d7c",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 453901,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_barnase_rep1_implicit_gbn2",
+        "manifest_file": "version5_revision/manifests/runs/recovered_barnase_rep1_implicit_gbn2.json",
+        "manifest_sha256": "350358968735daa6e451710ece7ba85443e69365b0cbe947927052b6caedea7a",
+        "system_key": "barnase",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "implicit_gbn2",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/barnase/implicit_gbn2/barnase_rep1_chunk000.npz",
+        "trajectory_sha256": "ed6ece13ee8904c9dc484d01a73a4b66ede7a45a077432b9329621ad27dc78bd",
+        "input_pdb": "version4_godtier/structures/barnase_1BNI.pdb",
+        "input_pdb_sha256": "616d446839e94886c73cdd56ce269e72ad50abbb222df144628d0d9946a040da",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 72001,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_barnase_rep3_implicit_gbn2",
+        "manifest_file": "version5_revision/manifests/runs/recovered_barnase_rep3_implicit_gbn2.json",
+        "manifest_sha256": "a13aa5908b951c4b254e1a076329a6b8890a8710dd4692a08a5617d01e10e51b",
+        "system_key": "barnase",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "implicit_gbn2",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/barnase/implicit_gbn2/barnase_rep3_chunk000.npz",
+        "trajectory_sha256": "9f1807c9aff4f8a4721af4783a19bf8b25c2199b83c03ee23a239aae26e608f3",
+        "input_pdb": "version4_godtier/structures/barnase_1BNI.pdb",
+        "input_pdb_sha256": "616d446839e94886c73cdd56ce269e72ad50abbb222df144628d0d9946a040da",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 72003,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_bpti_rep1_implicit_gbn2",
+        "manifest_file": "version5_revision/manifests/runs/recovered_bpti_rep1_implicit_gbn2.json",
+        "manifest_sha256": "13b84705778e75584c6a37c879256b31ceabbad75e56e23c2fd03e8eabfc7eed",
+        "system_key": "bpti",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "implicit_gbn2",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/bpti/implicit_gbn2/bpti_rep1_chunk000.npz",
+        "trajectory_sha256": "e98770adde6300c8efe739665d8161835d857f426628e39adda4f41713a38cfa",
+        "input_pdb": "version4_godtier/structures/bpti_5PTI.pdb",
+        "input_pdb_sha256": "5dc08b34ec0765236e4552c6a2065667fff0d74f23007b146b7b29c39974c260",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 62001,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_dhfr_rep2_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_dhfr_rep2_explicit_pme.json",
+        "manifest_sha256": "2b0b4db5f51dd4d48eb9ab4195f5d4f73a3dee393150cfb023a825195f51cfda",
+        "system_key": "dhfr",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/dhfr/explicit_pme/dhfr_rep2_chunk000.npz",
+        "trajectory_sha256": "0c7fcfefc22602afb43c3f81900d5e6458ffb562d79b635db31708643073615a",
+        "input_pdb": "version4_godtier/structures/dhfr_1RX2.pdb",
+        "input_pdb_sha256": "4a0f177a6010c4ba3252e162e97ff3c4ed79854c726547ade9b3781ef03b6034",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 255145,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_dhfr_rep3_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_dhfr_rep3_explicit_pme.json",
+        "manifest_sha256": "dad1c7e2aa834b12361004bca7c7e8e823e087f802620efd060febf0180f3e57",
+        "system_key": "dhfr",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/dhfr/explicit_pme/dhfr_rep3_chunk000.npz",
+        "trajectory_sha256": "989f1cccb16186cb4e8ab0a0e3386b07ba70fd03314d0fbcbec5c0a564efc24a",
+        "input_pdb": "version4_godtier/structures/dhfr_1RX2.pdb",
+        "input_pdb_sha256": "4a0f177a6010c4ba3252e162e97ff3c4ed79854c726547ade9b3781ef03b6034",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 438535,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_lysozyme_rep1_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_lysozyme_rep1_explicit_pme.json",
+        "manifest_sha256": "9892b25067008bad5431caac11f236331c63364e2754bee83b3882f2726fcd3b",
+        "system_key": "lysozyme",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/lysozyme/explicit_pme/lysozyme_rep1_chunk000.npz",
+        "trajectory_sha256": "271dea39108f58c33780ead57b53d2558c819696d000a356d8cdcd0df52f9676",
+        "input_pdb": "version4_godtier/structures/lysozyme_1AKI.pdb",
+        "input_pdb_sha256": "797a9130351c99ea363c0315c79a2b764d8d723dc1f5008bd00c4aebb5f2b613",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 561246,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_mbp_rep2_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_mbp_rep2_explicit_pme.json",
+        "manifest_sha256": "990186a2b8f37503648de74bd665ebc1b98bce5bab81c5326989ece123e3ad45",
+        "system_key": "mbp",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/mbp/explicit_pme/mbp_rep2_chunk000.npz",
+        "trajectory_sha256": "98821ae9d8a0de04a84e760015a3c0e9596df5418a677b69c50170e6a119525b",
+        "input_pdb": "version4_godtier/structures/mbp_1OMP_open.pdb",
+        "input_pdb_sha256": "1d1e981fefb8755dd7ed908b3cc6e7ffbb4e2a318f60695135e2e17728902433",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 280205,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "recovered_mbp_rep3_explicit_pme",
+        "manifest_file": "version5_revision/manifests/runs/recovered_mbp_rep3_explicit_pme.json",
+        "manifest_sha256": "b4d31ca34b86cdf9eedf174fe8c6141c53183269b27464363c2daa5ac387a0e4",
+        "system_key": "mbp",
+        "batch_label_v6": "Exact-seed recovery",
+        "batch_raw": "batch4_recovery",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/v4_recovered/mbp/explicit_pme/mbp_rep3_chunk000.npz",
+        "trajectory_sha256": "32777342869d3c86e8f525a389cb3bfe8aa9226be32f22afc4666c2e6fed515f",
+        "input_pdb": "version4_godtier/structures/mbp_1OMP_open.pdb",
+        "input_pdb_sha256": "1d1e981fefb8755dd7ed908b3cc6e7ffbb4e2a318f60695135e2e17728902433",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 10.0,
+        "total_frames": 10000,
+        "seed": 218851,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "trpcage_explicit_rep1_20ns",
+        "manifest_file": "version5_revision/manifests/runs/trpcage_explicit_rep1_20ns.json",
+        "manifest_sha256": "f11adb3ec783a092f00a10ffb2497febf43d1904032970e4b0a1d6e2f7658163",
+        "system_key": "trpcage",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/trpcage/trpcage_explicit_rep1_20ns.npz",
+        "trajectory_sha256": "95e28c50adf67f30fe15e2ab3ada6e885ecf1359a2c95d6e7e71a8f78c871a2a",
+        "input_pdb": "version4_godtier/structures/trpcage_1L2Y.pdb",
+        "input_pdb_sha256": "e1dbfe36d843938ab14d7f2b049c98eda47e273a1feb1f1bb9c23630e164f1e6",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54021,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "trpcage_explicit_rep2_20ns",
+        "manifest_file": "version5_revision/manifests/runs/trpcage_explicit_rep2_20ns.json",
+        "manifest_sha256": "d30f365984c011d371c78ecd5ff483e0598626aef5e5c3e032836a71c3361d92",
+        "system_key": "trpcage",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/trpcage/trpcage_explicit_rep2_20ns.npz",
+        "trajectory_sha256": "59b8519eb3c046761786f6ea4a25c25c8c8fca505a84bd4ff36631d70e7c5c5c",
+        "input_pdb": "version4_godtier/structures/trpcage_1L2Y.pdb",
+        "input_pdb_sha256": "e1dbfe36d843938ab14d7f2b049c98eda47e273a1feb1f1bb9c23630e164f1e6",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54022,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "trpcage_explicit_rep3_20ns",
+        "manifest_file": "version5_revision/manifests/runs/trpcage_explicit_rep3_20ns.json",
+        "manifest_sha256": "a7865b23f362fb8c5f29a3befe6d9ab549ac16c3a3d79e8289b19753c029ca86",
+        "system_key": "trpcage",
+        "batch_label_v6": "Explicit atlas (S)",
+        "batch_raw": "batch2",
+        "role_raw": "explicit_atlas",
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/trpcage/trpcage_explicit_rep3_20ns.npz",
+        "trajectory_sha256": "f8aa445932ebb7be65aea2066daa0dc94de6872fa1a3b638cb3a8722c8b5519e",
+        "input_pdb": "version4_godtier/structures/trpcage_1L2Y.pdb",
+        "input_pdb_sha256": "e1dbfe36d843938ab14d7f2b049c98eda47e273a1feb1f1bb9c23630e164f1e6",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 54023,
+        "platform": "OpenCL",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ubiquitin_explicit_rep1_20ns",
+        "manifest_file": "version5_revision/manifests/runs/ubiquitin_explicit_rep1_20ns.json",
+        "manifest_sha256": "a5b00e4718b88267bd09ea694094197fdb48440c3215f95c22a4c2aa6d11899a",
+        "system_key": "ubiquitin",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/ubiquitin/ubiquitin_explicit_rep1_20ns.npz",
+        "trajectory_sha256": "799dc4d181e0bfa7b53c85523012b35af40dec54454f6c6a6b3b249eb1e47777",
+        "input_pdb": "version4_godtier/structures/ubiquitin_1UBQ.pdb",
+        "input_pdb_sha256": "f042ab5dc2923ea7f32fd5f14dc1c9acf7518466f2fd4a89ff906e3568385fe2",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56031,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ubiquitin_explicit_rep2_20ns",
+        "manifest_file": "version5_revision/manifests/runs/ubiquitin_explicit_rep2_20ns.json",
+        "manifest_sha256": "42b29db6d3fe8980698d34dfd2dae3a8721372575194ecc57dfb0fee4f122f5a",
+        "system_key": "ubiquitin",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/ubiquitin/ubiquitin_explicit_rep2_20ns.npz",
+        "trajectory_sha256": "fd4af7bc07dff0cb048ee61bb931d957d3fbefc136813fdae0b71aece99fc3bc",
+        "input_pdb": "version4_godtier/structures/ubiquitin_1UBQ.pdb",
+        "input_pdb_sha256": "f042ab5dc2923ea7f32fd5f14dc1c9acf7518466f2fd4a89ff906e3568385fe2",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56032,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "ubiquitin_explicit_rep3_20ns",
+        "manifest_file": "version5_revision/manifests/runs/ubiquitin_explicit_rep3_20ns.json",
+        "manifest_sha256": "bbc5c83855fa8ab77438bb486e6159056e7bf68e47e378784493d84726876d6c",
+        "system_key": "ubiquitin",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/ubiquitin/ubiquitin_explicit_rep3_20ns.npz",
+        "trajectory_sha256": "dd6480b085041744b986a3e40527a99f1057ecfc11a5467f313e7ab23453b23c",
+        "input_pdb": "version4_godtier/structures/ubiquitin_1UBQ.pdb",
+        "input_pdb_sha256": "f042ab5dc2923ea7f32fd5f14dc1c9acf7518466f2fd4a89ff906e3568385fe2",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56033,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "villin_explicit_rep1_20ns",
+        "manifest_file": "version5_revision/manifests/runs/villin_explicit_rep1_20ns.json",
+        "manifest_sha256": "8f60ce1f2f5c6d22f5068df557d7c082c7fa31a98790f6c4ac6afdf26acc6e3c",
+        "system_key": "villin",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/villin/villin_explicit_rep1_20ns.npz",
+        "trajectory_sha256": "7523c36d8ab3b9f4b6d0c014975962687821d62d4bf3de151d51fe09484e1b4f",
+        "input_pdb": "version4_godtier/structures/villin_2F4K.pdb",
+        "input_pdb_sha256": "63bd05279c073225a344045ef71dbe2d141edd7c7803e447fd30cea86e28a6c5",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56011,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "villin_explicit_rep2_20ns",
+        "manifest_file": "version5_revision/manifests/runs/villin_explicit_rep2_20ns.json",
+        "manifest_sha256": "1c10a364355282ad06356d9e92df53095c1486dc14578e008ff8117869e4f04a",
+        "system_key": "villin",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/villin/villin_explicit_rep2_20ns.npz",
+        "trajectory_sha256": "ab505c6050d10de73e1c4f0c5af749f8801961324d36d9f612ec9da554dfa796",
+        "input_pdb": "version4_godtier/structures/villin_2F4K.pdb",
+        "input_pdb_sha256": "63bd05279c073225a344045ef71dbe2d141edd7c7803e447fd30cea86e28a6c5",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56012,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      },
+      {
+        "run_id": "villin_explicit_rep3_20ns",
+        "manifest_file": "version5_revision/manifests/runs/villin_explicit_rep3_20ns.json",
+        "manifest_sha256": "67b1b056c8514a846a6dbeab102ebee534ff64acc344be7b9479313f5f9fcfe7",
+        "system_key": "villin",
+        "batch_label_v6": "Explicit atlas (M)",
+        "batch_raw": "batch3",
+        "role_raw": null,
+        "solvent": "explicit_pme",
+        "trajectory_file": "version5_revision/trajectories/explicit_atlas/villin/villin_explicit_rep3_20ns.npz",
+        "trajectory_sha256": "36c3115ab47cfa80057410f03108a37479de500a5298e13fd14d9f1379c9aaa2",
+        "input_pdb": "version4_godtier/structures/villin_2F4K.pdb",
+        "input_pdb_sha256": "63bd05279c073225a344045ef71dbe2d141edd7c7803e447fd30cea86e28a6c5",
+        "temperature_k": 300.0,
+        "time_step_fs": 4.0,
+        "hmr_amu": 1.5,
+        "stride_ps": 1.0,
+        "total_time_ns": 20.0,
+        "total_frames": 20000,
+        "seed": 56013,
+        "platform": "CUDA",
+        "openmm_version": "8.6.1",
+        "status": "COMPLETE"
+      }
+    ],
+    "provenance_map": [
+      {
+        "analysis_script": "version5_revision/analysis/v5_01_convergence_diagnostics.py",
+        "script_sha256": "1f5f5b4af6ac552b5ee95d864361c4610a69bd0a34f8501554f4875ff3906d18",
+        "inputs": "15-system Table S1a cohort (Google Drive V4 archive + local V3 OBC2 + 11 exact-seed recoveries)",
+        "input_manifest_count": 100,
+        "output_json": "version5_revision/results/v5_01_convergence_diagnostics.json",
+        "output_sha256": "452a8b44f583c1938037e27248a982c0726cb9a62d57d3c8ecb42ea177025c41",
+        "manuscript_targets": [
+          "Table S2",
+          "Fig. S1",
+          "Fig. S2",
+          "Fig. S3",
+          "Fig. S4"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_02_lag_and_kinetics_audit.py",
+        "script_sha256": "c0b85e88cc3f321ff9d9ec2fc6a2f5ad42ef9034fae08f5239173cc24616e5c2",
+        "inputs": "15-system Table S1a cohort + 11-system explicit atlas (extended by extend_v5_02_04_explicit.py)",
+        "input_manifest_count": 110,
+        "output_json": "version5_revision/results/v5_02_lag_and_kinetics_audit.json",
+        "output_sha256": "2141f05b0816528695737c59e12b479fb94d92e6c27313594fc742ecad68c323",
+        "manuscript_targets": [
+          "Table S3b",
+          "Table S11",
+          "Fig. 4b",
+          "Fig. 8a",
+          "Fig. S5"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_03_apo_hinges_distal_ci.py",
+        "script_sha256": "50c163ae209abdffc34d04096565c92134c0cf03c00a0cc0e368bb3af70bb713",
+        "inputs": "Apo AdK (4AKE/1AKE), MBP (1OMP/1ANF), Lysozyme (1AKI), DHFR (1RX2 apo), Ubiquitin (1UBQ explicit 3x20 ns via update_v5_03_explicit_ubq.py)",
+        "input_manifest_count": 15,
+        "output_json": "version5_revision/results/v5_03_apo_hinges_distal_ci.json",
+        "output_sha256": "b99b721a1ef8147f4073bf033524706af7c713bd64e4df79a431f0a864f60eb8",
+        "manuscript_targets": [
+          "Table S9",
+          "Table S10",
+          "Fig. 7a",
+          "Fig. 7b"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_04_hmr_and_lag_benchmark.py",
+        "script_sha256": "bf61c205e9e92efbaaa2197cd5e2460b4f52fde8dd86b1c7f195244ac78c16df",
+        "inputs": "4 HMR control runs (0.2 ps stride, 40.0 ns) + multi-lag explicit atlas (extended by extend_v5_02_04_explicit.py)",
+        "input_manifest_count": 25,
+        "output_json": "version5_revision/results/v5_04_hmr_and_lag_benchmark.json",
+        "output_sha256": "eb8be39065f220b8f10b624b1de99dfb838351488357e0721dd09c2bd3f45963",
+        "manuscript_targets": [
+          "Table S3a",
+          "Fig. 4a",
+          "Fig. 4c",
+          "Fig. S6"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_05_explicit_atlas_scaling_and_sparsity.py",
+        "script_sha256": "142d3c538f43f1bdaf07d35244c60bc8593fa8045d269e187394e6ab867341ff",
+        "inputs": "11-system uniform explicit TIP3P-FB atlas (7 new 3x20 ns + 4 V4 3x10 ns enzymes = 540.0 ns) + matched implicit cohort",
+        "input_manifest_count": 33,
+        "output_json": "version5_revision/results/v5_05_explicit_atlas_scaling_and_sparsity.json",
+        "output_sha256": "9c95681a2ef4dbd25ff8a33b754fd36d9c800f66ec6bb214bf98e7a78c238901",
+        "manuscript_targets": [
+          "Table S4",
+          "Table S5",
+          "Fig. 1",
+          "Fig. 2",
+          "Fig. 3"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_06_explicit_thermal_scaling.py",
+        "script_sha256": "4e822f3cde91853f394ca38514a1d89b0bf0e4ee7aaa68f35b51675c10bdbadf",
+        "inputs": "9 explicit T-sweep runs (280/320/340 K, 75.0 ns) + 3 rep1 300 K explicit atlas runs (ala1, chignolin, gb1)",
+        "input_manifest_count": 12,
+        "output_json": "version5_revision/results/v5_06_explicit_thermal_scaling.json",
+        "output_sha256": "d16b949f5eb4ab87ddb10bd65f78490e2f1278e53c111efc8a87a7bd88d668fd",
+        "manuscript_targets": [
+          "Table S6",
+          "Fig. 5a"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_07_verified_bmrb_nmr_s2.py",
+        "script_sha256": "9c3159f3dd0eb7a8f6882fa1a720904d551876437b7c86daa76f701cde4281ce",
+        "inputs": "4 official BMRB JSON files (6470, 18116, 18304, 26619) + ubiquitin explicit, lysozyme explicit, barnase implicit GBn2",
+        "input_bmrb_sha256": {
+          "ubiquitin": {
+            "bmrb_id": "6470",
+            "file": "version5_revision/data/bmrb/bmrb_6470.json",
+            "sha256": "76566f7004ed2f1bc054a581cbc4b7e624b1581e93aedab0b1690409df62c4a0"
+          },
+          "ubiquitin_bmrb18116": {
+            "bmrb_id": "18116",
+            "file": "version5_revision/data/bmrb/bmrb_18116.json",
+            "sha256": "49e4301084099bf453f51e2370488f70df719196e34b15590b2f3e720d13f235"
+          },
+          "lysozyme": {
+            "bmrb_id": "18304",
+            "file": "version5_revision/data/bmrb/bmrb_18304.json",
+            "sha256": "b7c0de40daa684683566fa17912a4a7f84f55a25fce8f368ee0492c256ce3141"
+          },
+          "barnase": {
+            "bmrb_id": "26619",
+            "file": "version5_revision/data/bmrb/bmrb_26619.json",
+            "sha256": "02d7e9396436905634ea6971697f872f86ee2ba83b1ddfb445728273f6be0a3d"
+          }
+        },
+        "output_json": "version5_revision/results/v5_07_verified_bmrb_nmr_s2.json",
+        "output_sha256": "bd7de0c9741dd26c59af7e071ebbc53c9224a0503bda731a57434ebed4e72ef4",
+        "manuscript_targets": [
+          "Table S7",
+          "Fig. 5b",
+          "Fig. 5c"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_08_lopo_fixed_null.py",
+        "script_sha256": "54bcfe89cb70d55927ad438873bd2cee39496409529da6878e8c9e4d435cee8b",
+        "inputs": "10 explicit-solvent proteins (static PDB features only, zero protocol covariates) at tau = 1 and 20 ps",
+        "input_manifest_count": 30,
+        "output_json": "version5_revision/results/v5_08_lopo_fixed_null.json",
+        "output_sha256": "6a5620bd4f0f3f731856868af9a07b49b292883c284bddf593412eba5612a290",
+        "manuscript_targets": [
+          "Table S8",
+          "Fig. 6"
+        ]
+      },
+      {
+        "analysis_script": "version5_revision/analysis/v5_09_fair_sota_and_macros.py",
+        "script_sha256": "2e650b6f87337331da37c3ea2ec4bbaa10800a3ecfc03e14fb9edf1492d07ae1",
+        "inputs": "v5_01..v5_08 JSON outputs + r40_fair_sota_benchmark_v4.json + manifests",
+        "output_json": "version5_revision/results/v5_master_audit.json",
+        "output_sha256": "52548ffd9d103a10751b656f68c0bc469849d4f1c693552f95e9e0ff9cff66e2",
+        "manuscript_targets": [
+          "Table 2",
+          "Fig. 8b",
+          "Fig. 8c",
+          "Table S12",
+          "v5_metrics_macros.tex"
+        ]
+      },
+      {
+        "analysis_script": "version6_revision/analysis/v6_02_sensitivity_and_provenance.py",
+        "script_sha256": "edd47a1bfa4353b5ff041a4504447e264b3d02389e10e21c14476c373b248b57",
+        "inputs": "V5 T-sweeps, BMRB JSONs (6470/18116/18304/26619), apo AdK/MBP 3x10 ns, all V4+V5 manifests, v5_01..v5_09 AST scan",
+        "output_json": "version6_revision/results/v6_02_sensitivity_and_provenance.json",
+        "output_sha256": "self (recorded externally after write)",
+        "manuscript_targets": [
+          "V6 revision sensitivity tables & SI provenance audit"
+        ]
+      }
+    ],
+    "v5_hardcoded_empirical_array_scan": {
+      "scripts_scanned": [
+        "v5_01_convergence_diagnostics.py",
+        "v5_02_lag_and_kinetics_audit.py",
+        "v5_03_apo_hinges_distal_ci.py",
+        "v5_04_hmr_and_lag_benchmark.py",
+        "v5_05_explicit_atlas_scaling_and_sparsity.py",
+        "v5_06_explicit_thermal_scaling.py",
+        "v5_07_verified_bmrb_nmr_s2.py",
+        "v5_08_lopo_fixed_null.py",
+        "v5_09_fair_sota_and_macros.py"
+      ],
+      "n_scripts_scanned": 9,
+      "total_suspicious_hardcoded_empirical_arrays": 0,
+      "passed": true,
+      "details": [
+        {
+          "script": "v5_01_convergence_diagnostics.py",
+          "n_numeric_literals_ge4": 0,
+          "n_suspicious": 0,
+          "hits": []
+        },
+        {
+          "script": "v5_02_lag_and_kinetics_audit.py",
+          "n_numeric_literals_ge4": 2,
+          "n_suspicious": 0,
+          "hits": [
+            {
+              "line": 27,
+              "context": "LAGS_PS",
+              "n_values": 10,
+              "values": [
+                1,
+                2,
+                5,
+                10,
+                20,
+                50,
+                100,
+                200,
+                400,
+                1000
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 144,
+              "context": "for_key",
+              "n_values": 4,
+              "values": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            }
+          ]
+        },
+        {
+          "script": "v5_03_apo_hinges_distal_ci.py",
+          "n_numeric_literals_ge4": 1,
+          "n_suspicious": 0,
+          "hits": [
+            {
+              "line": 232,
+              "context": "for_tau",
+              "n_values": 4,
+              "values": [
+                5,
+                20,
+                50,
+                100
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            }
+          ]
+        },
+        {
+          "script": "v5_04_hmr_and_lag_benchmark.py",
+          "n_numeric_literals_ge4": 3,
+          "n_suspicious": 0,
+          "hits": [
+            {
+              "line": 30,
+              "context": "LAGS_02PS",
+              "n_values": 12,
+              "values": [
+                1,
+                2,
+                5,
+                10,
+                25,
+                50,
+                100,
+                250,
+                500,
+                1000,
+                2000,
+                5000
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 31,
+              "context": "OP_LAGS_PS",
+              "n_values": 5,
+              "values": [
+                1,
+                5,
+                20,
+                50,
+                100
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 139,
+              "context": "for_r",
+              "n_values": 7,
+              "values": [
+                0.2,
+                1.0,
+                5.0,
+                20.0,
+                100.0,
+                400.0,
+                1000.0
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            }
+          ]
+        },
+        {
+          "script": "v5_05_explicit_atlas_scaling_and_sparsity.py",
+          "n_numeric_literals_ge4": 0,
+          "n_suspicious": 0,
+          "hits": []
+        },
+        {
+          "script": "v5_06_explicit_thermal_scaling.py",
+          "n_numeric_literals_ge4": 2,
+          "n_suspicious": 0,
+          "hits": [
+            {
+              "line": 40,
+              "context": "TEMPS_K",
+              "n_values": 4,
+              "values": [
+                280.0,
+                300.0,
+                320.0,
+                340.0
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 41,
+              "context": "LAGS_PS",
+              "n_values": 4,
+              "values": [
+                1,
+                5,
+                20,
+                50
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            }
+          ]
+        },
+        {
+          "script": "v5_07_verified_bmrb_nmr_s2.py",
+          "n_numeric_literals_ge4": 0,
+          "n_suspicious": 0,
+          "hits": []
+        },
+        {
+          "script": "v5_08_lopo_fixed_null.py",
+          "n_numeric_literals_ge4": 1,
+          "n_suspicious": 0,
+          "hits": [
+            {
+              "line": 30,
+              "context": "LAMBDAS",
+              "n_values": 8,
+              "values": [
+                0.01,
+                0.1,
+                1.0,
+                5.0,
+                10.0,
+                25.0,
+                50.0,
+                100.0
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            }
+          ]
+        },
+        {
+          "script": "v5_09_fair_sota_and_macros.py",
+          "n_numeric_literals_ge4": 9,
+          "n_suspicious": 0,
+          "hits": [
+            {
+              "line": 38,
+              "context": "msm_k_grid",
+              "n_values": 4,
+              "values": [
+                20,
+                50,
+                100,
+                200
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 39,
+              "context": "msm_tau_grid_ps",
+              "n_values": 5,
+              "values": [
+                5,
+                10,
+                20,
+                50,
+                100
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 40,
+              "context": "tica_rank_grid",
+              "n_values": 5,
+              "values": [
+                2,
+                3,
+                5,
+                8,
+                12
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 41,
+              "context": "tica_tau_grid_ps",
+              "n_values": 6,
+              "values": [
+                2,
+                5,
+                10,
+                20,
+                50,
+                100
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 44,
+              "context": "smoluchowski_tau_grid_ps",
+              "n_values": 5,
+              "values": [
+                10,
+                20,
+                50,
+                100,
+                200
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 46,
+              "context": "unconstrained_sde_lam_grid",
+              "n_values": 5,
+              "values": [
+                0.0001,
+                0.01,
+                0.1,
+                1.0,
+                10.0
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 53,
+              "context": "r40_M6_enm_rc_nm_grid",
+              "n_values": 4,
+              "values": [
+                0.7,
+                0.8,
+                1.0,
+                1.2
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 49,
+              "context": "lseq_grid",
+              "n_values": 4,
+              "values": [
+                1.5,
+                2.5,
+                4.0,
+                6.0
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            },
+            {
+              "line": 50,
+              "context": "bcont_grid",
+              "n_values": 4,
+              "values": [
+                0.0,
+                0.15,
+                0.3,
+                0.5
+              ],
+              "classification": "CONFIG_OR_GRID_CONSTANT"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

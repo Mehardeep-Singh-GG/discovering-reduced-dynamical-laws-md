@@ -1,0 +1,446 @@
+{
+  "analysis": "v5_08_lopo_fixed_null",
+  "note": "Uniform explicit-solvent cohort removes is_explicit leakage; M0_constant reports undefined per-protein Spearman rather than the legacy cross-fold LOO mean-shift artifact.",
+  "tau_1ps": {
+    "tau_ps": 1,
+    "n_proteins": 10,
+    "proteins": [
+      "chignolin",
+      "trpcage",
+      "bba",
+      "villin",
+      "gb1",
+      "ubiquitin",
+      "lysozyme",
+      "dhfr",
+      "adk",
+      "mbp"
+    ],
+    "summary": {
+      "M0_constant_fixed_null": {
+        "mean_per_protein_oos_r2": -0.0793,
+        "mean_per_protein_spearman": null,
+        "spearman_note": "Undefined for constant per-protein predictions; cross-fold pooled Spearman is an artifact of leave-one-protein-out mean shifting.",
+        "legacy_pooled_loo_artifact_spearman": -0.0709
+      },
+      "M1_ridge_12_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.3824,
+        "mean_per_protein_spearman": 0.6258,
+        "pooled_spearman_r": 0.587
+      },
+      "M2_gbdt_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.4355,
+        "mean_per_protein_spearman": 0.6503,
+        "pooled_spearman_r": 0.5967
+      },
+      "noise_floor_rep1": {
+        "mean_per_protein_oos_r2": 0.9506,
+        "mean_per_protein_spearman": 0.9754,
+        "pooled_spearman_r": 0.9757
+      }
+    },
+    "per_protein": {
+      "chignolin": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.7032,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.4942,
+          "spearman_r": 0.7895
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.6518,
+          "spearman_r": 0.8184
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9872,
+          "spearman_r": 0.9938
+        }
+      },
+      "trpcage": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0043,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3718,
+          "spearman_r": 0.5735
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.3255,
+          "spearman_r": 0.5927
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9737,
+          "spearman_r": 0.9893
+        }
+      },
+      "bba": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0291,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.5803,
+          "spearman_r": 0.785
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.596,
+          "spearman_r": 0.7745
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.957,
+          "spearman_r": 0.9759
+        }
+      },
+      "villin": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0103,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.252,
+          "spearman_r": 0.5146
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.4391,
+          "spearman_r": 0.6439
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.8616,
+          "spearman_r": 0.9221
+        }
+      },
+      "gb1": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0001,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.4672,
+          "spearman_r": 0.7333
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.5186,
+          "spearman_r": 0.7625
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9361,
+          "spearman_r": 0.9641
+        }
+      },
+      "ubiquitin": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0123,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3855,
+          "spearman_r": 0.6091
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.4755,
+          "spearman_r": 0.6535
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9933,
+          "spearman_r": 0.9969
+        }
+      },
+      "lysozyme": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0049,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3369,
+          "spearman_r": 0.5655
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.337,
+          "spearman_r": 0.5451
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9737,
+          "spearman_r": 0.9892
+        }
+      },
+      "dhfr": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0117,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.234,
+          "spearman_r": 0.5015
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.2961,
+          "spearman_r": 0.5327
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9691,
+          "spearman_r": 0.9867
+        }
+      },
+      "adk": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0013,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3966,
+          "spearman_r": 0.6222
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.4064,
+          "spearman_r": 0.6215
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9296,
+          "spearman_r": 0.9687
+        }
+      },
+      "mbp": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0161,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3055,
+          "spearman_r": 0.5639
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.3093,
+          "spearman_r": 0.558
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9249,
+          "spearman_r": 0.9675
+        }
+      }
+    }
+  },
+  "tau_20ps": {
+    "tau_ps": 20,
+    "n_proteins": 10,
+    "proteins": [
+      "chignolin",
+      "trpcage",
+      "bba",
+      "villin",
+      "gb1",
+      "ubiquitin",
+      "lysozyme",
+      "dhfr",
+      "adk",
+      "mbp"
+    ],
+    "summary": {
+      "M0_constant_fixed_null": {
+        "mean_per_protein_oos_r2": -0.1196,
+        "mean_per_protein_spearman": null,
+        "spearman_note": "Undefined for constant per-protein predictions; cross-fold pooled Spearman is an artifact of leave-one-protein-out mean shifting.",
+        "legacy_pooled_loo_artifact_spearman": -0.1051
+      },
+      "M1_ridge_12_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.352,
+        "mean_per_protein_spearman": 0.5836,
+        "pooled_spearman_r": 0.5626
+      },
+      "M2_gbdt_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.366,
+        "mean_per_protein_spearman": 0.6032,
+        "pooled_spearman_r": 0.5669
+      },
+      "noise_floor_rep1": {
+        "mean_per_protein_oos_r2": 0.9264,
+        "mean_per_protein_spearman": 0.9665,
+        "pooled_spearman_r": 0.9711
+      }
+    },
+    "per_protein": {
+      "chignolin": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.779,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.4959,
+          "spearman_r": 0.709
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.5187,
+          "spearman_r": 0.7193
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.982,
+          "spearman_r": 0.9794
+        }
+      },
+      "trpcage": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0657,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3343,
+          "spearman_r": 0.4999
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.2201,
+          "spearman_r": 0.4767
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9545,
+          "spearman_r": 0.988
+        }
+      },
+      "bba": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.1518,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.5897,
+          "spearman_r": 0.7882
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.566,
+          "spearman_r": 0.7727
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9364,
+          "spearman_r": 0.9678
+        }
+      },
+      "villin": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0978,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.1988,
+          "spearman_r": 0.432
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.3063,
+          "spearman_r": 0.5606
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.7152,
+          "spearman_r": 0.8715
+        }
+      },
+      "gb1": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0037,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3598,
+          "spearman_r": 0.7107
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.4199,
+          "spearman_r": 0.7331
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9247,
+          "spearman_r": 0.9615
+        }
+      },
+      "ubiquitin": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0209,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.409,
+          "spearman_r": 0.5656
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.4952,
+          "spearman_r": 0.6286
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9931,
+          "spearman_r": 0.9967
+        }
+      },
+      "lysozyme": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0018,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.353,
+          "spearman_r": 0.5731
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.3319,
+          "spearman_r": 0.5455
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9701,
+          "spearman_r": 0.9884
+        }
+      },
+      "dhfr": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0096,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.1819,
+          "spearman_r": 0.4533
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.2466,
+          "spearman_r": 0.5152
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.962,
+          "spearman_r": 0.9831
+        }
+      },
+      "adk": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0021,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.3214,
+          "spearman_r": 0.5581
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.3144,
+          "spearman_r": 0.5664
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9156,
+          "spearman_r": 0.9637
+        }
+      },
+      "mbp": {
+        "M0_constant_fixed_null": {
+          "oos_r2": -0.0637,
+          "spearman_r": null
+        },
+        "M1_ridge_12_pure_pdb": {
+          "oos_r2": 0.2763,
+          "spearman_r": 0.5461
+        },
+        "M2_gbdt_pure_pdb": {
+          "oos_r2": 0.2412,
+          "spearman_r": 0.5134
+        },
+        "noise_floor_rep1": {
+          "oos_r2": 0.9102,
+          "spearman_r": 0.9648
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "backup_root_id": "147mTkz06Q1xAEJZCsYYeMEgHlNusZrpF",
+  "timestamp_utc": "2026-12-20T02:53:02Z",
+  "n_intact_verified": 7,
+  "n_failed": 0,
+  "n_incomplete_stubs_on_drive": 11,
+  "verified_large_files": [
+    {
+      "system": "bpti",
+      "solvent": "implicit_gbn2",
+      "file": "bpti_rep2_chunk000.npz",
+      "drive_id": "14qXw-RyVgveUVl8CmW1Pktgc_UnKg_MJ",
+      "bytes": 160831351,
+      "sha256": "d11736e8ccf79d82d3d194800e045e5a02cacd3514381c77b4229dc193450c01",
+      "status": "CACHED_VERIFIED"
+    },
+    {
+      "system": "bpti",
+      "solvent": "implicit_gbn2",
+      "file": "bpti_rep3_chunk000.npz",
+      "drive_id": "1GDt86JGqKUmo-eAx1-AoEIqoh5abd05C",
+      "bytes": 160927046,
+      "sha256": "f00aa4009221e98b95702f085ecf32ad6e6cd4b4ff0ba4937028b8ce1097417a",
+      "status": "CACHED_VERIFIED"
+    },
+    {
+      "system": "barnase",
+      "solvent": "implicit_gbn2",
+      "file": "barnase_rep2_chunk000.npz",
+      "drive_id": "1cIGZIAuDUZ6kr2lKlZ4myOWE94R72Q03",
+      "bytes": 291093135,
+      "sha256": "e1c95d90a3c0bb6757609fbe7a58f99a3e38feeda2dd6f631ac3742f2012fb54",
+      "status": "CACHED_VERIFIED"
+    },
+    {
+      "system": "lysozyme",
+      "solvent": "explicit_pme",
+      "file": "lysozyme_rep2_chunk000.npz",
+      "drive_id": "1lUTcvmdzJS2WoiHsSF6T5Mfq1QkJJhZm",
+      "bytes": 135941143,
+      "sha256": "15ab867e814190bf7345ccf08b69e45766eefadf77514771dbaa7c73ea58ddd5",
+      "status": "DOWNLOADED_VERIFIED"
+    },
+    {
+      "system": "lysozyme",
+      "solvent": "explicit_pme",
+      "file": "lysozyme_rep3_chunk000.npz",
+      "drive_id": "1qVo0QbznxuipH3_9MiupuRbG6WJilVVr",
+      "bytes": 136295677,
+      "sha256": "a8b23975be62c2ac5c0f325093fc241d26c504a2745a00382ce5e1a8a23fecd6",
+      "status": "DOWNLOADED_VERIFIED"
+    },
+    {
+      "system": "dhfr",
+      "solvent": "explicit_pme",
+      "file": "dhfr_rep1_chunk000.npz",
+      "drive_id": "1i2iaZN7Jxq3dSMHDL1hOi6jVUT21e1Aj",
+      "bytes": 169426936,
+      "sha256": "bc8484ed6f67fb3f3f0dc2be22f2fcaa8b31cff50cf75ecee8979f03755a2667",
+      "status": "DOWNLOADED_VERIFIED"
+    },
+    {
+      "system": "mbp",
+      "solvent": "explicit_pme",
+      "file": "mbp_rep1_chunk000.npz",
+      "drive_id": "1KsMOhPQLrh-VYk0phK0iaYIHIFhnP7Ax",
+      "bytes": 381678919,
+      "sha256": "8e214b12686b3185f92f8c0242cc9184f9e255a01a6fbfee810fdad6c7bcb744",
+      "status": "DOWNLOADED_VERIFIED"
+    }
+  ],
+  "failed_files": [],
+  "incomplete_drive_stubs": [
+    {
+      "system": "bpti",
+      "solvent": "implicit_gbn2",
+      "file": "bpti_rep1_chunk000.npz",
+      "drive_id": "1m2s2sy4ACulTbmJvC659-KTSRD6lRfWA",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "barnase",
+      "solvent": "implicit_gbn2",
+      "file": "barnase_rep1_chunk000.npz",
+      "drive_id": "1IuGdTlMy3DpRbK2FLFjflD_u6j4y8LOL",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "barnase",
+      "solvent": "implicit_gbn2",
+      "file": "barnase_rep3_chunk000.npz",
+      "drive_id": "1R0aQMsKFh8i3XybgOJ0W11Je2sOnQvl0",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "lysozyme",
+      "solvent": "explicit_pme",
+      "file": "lysozyme_rep1_chunk000.npz",
+      "drive_id": "1ze7PwO6xEDlXAw3FclSXLZINn5yllss_",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "dhfr",
+      "solvent": "explicit_pme",
+      "file": "dhfr_rep2_chunk000.npz",
+      "drive_id": "1Ad3XPkvgdJ9SxCPbjfSf_a2uRNixxmty",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "dhfr",
+      "solvent": "explicit_pme",
+      "file": "dhfr_rep3_chunk000.npz",
+      "drive_id": "1Hd-yXvYW24lec3Q1YlQog3wmMCr-I1Wq",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "adk",
+      "solvent": "explicit_pme",
+      "file": "adk_rep1_chunk000.npz",
+      "drive_id": "1boJ6QzC0jYWPkCASfv1AhzUXP31PTRqj",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "adk",
+      "solvent": "explicit_pme",
+      "file": "adk_rep2_chunk000.npz",
+      "drive_id": "1zRaEk5uxiBsLwdpm4xHqy4qz9SRH4xds",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "adk",
+      "solvent": "explicit_pme",
+      "file": "adk_rep3_chunk000.npz",
+      "drive_id": "1BI3R3iWmq8lRQJbtxqxPsX-Cern2MWOW",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "mbp",
+      "solvent": "explicit_pme",
+      "file": "mbp_rep2_chunk000.npz",
+      "drive_id": "1AKUSKAtX0bQlIAsSR1CHA1yOOymQeWgZ",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    },
+    {
+      "system": "mbp",
+      "solvent": "explicit_pme",
+      "file": "mbp_rep3_chunk000.npz",
+      "drive_id": "1LAFD_qaS2j_5loXmkQ1zrElgf5a1J-Pl",
+      "status": "INCOMPLETE_UPLOAD_SIZE_NONE_0B"
+    }
+  ]
+}

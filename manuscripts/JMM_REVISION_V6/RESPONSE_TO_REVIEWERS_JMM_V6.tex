@@ -1,0 +1,124 @@
+\documentclass[9.5pt,letterpaper]{article}
+\usepackage[top=15mm,bottom=15mm,left=16mm,right=16mm]{geometry}
+\linespread{1.06}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{bm}
+\DeclareMathOperator{\Tr}{Tr}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=navyblue,urlcolor=navyblue]{hyperref}
+\urlstyle{rm}
+\definecolor{navyblue}{HTML}{002F6C}
+\definecolor{crimson}{HTML}{C53030}
+\definecolor{teal}{HTML}{0D9488}
+\definecolor{charcoal}{HTML}{1A202C}
+\definecolor{darkgray}{HTML}{4A5568}
+\definecolor{boxbg}{HTML}{F8FAFC}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\begin{document}
+\sloppy
+\fontsize{9.2pt}{11.0pt}\selectfont\color{charcoal}
+
+\noindent\textcolor{navyblue}{\rule{\textwidth}{2pt}}\vspace{2pt}\\
+{\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont\textcolor{crimson}{POINT-BY-POINT REVISION RESPONSE} \hfill \textcolor{darkgray}{JOURNAL OF MOLECULAR MODELING}}\\[5pt]
+{\sffamily\bfseries\fontsize{13.5pt}{16pt}\selectfont\textcolor{navyblue}{Response to Editor-in-Chief Prof.\ Tim Clark and Reviewers}}\\[3pt]
+\textbf{Submission ID:} \texttt{e7854994-cf82-45b3-8e51-e9bd5fa6b0fb} (v.2.0)\\
+\textbf{Revised Title:} Scalable Contact-Gated Stochastic Operators for Macromolecular Backbone Dynamics in Explicit Solvent\\
+\textbf{Previous Title:} Scalable Contact-Gated Stochastic Operators and Universal Reduction Laws for Macromolecular Protein Dynamics, Allostery, and Kinetics\\
+\textbf{Authors:} Mehardeep Singh (\href{mailto:mehardeep.sim@gmail.com}{mehardeep.sim@gmail.com}) and Gurarpit Singh (\href{mailto:gurarpit.sml@gmail.com}{gurarpit.sml@gmail.com})\\
+\textcolor{navyblue}{\rule{\textwidth}{0.8pt}}
+
+Dear Prof.\ Clark, Reviewer 1, and Reviewer 2,
+
+We sincerely thank you for your thorough, constructive, and deeply incisive evaluation of our manuscript. Your critiques identified real methodological gaps, reporting inconsistencies, statistical-uncertainty omissions, and overstated claims that warranted substantial new simulations, deeper sensitivity analyses, and careful rewriting rather than cosmetic polishing.
+
+To state the exact unique sampling accounting transparently: our \textbf{unique combined corpus totals 1,425.0 ns (1.425 $\mu$s)}, comprising (i) a 15-system reference cohort of \textbf{890.0 ns} (\textbf{770.0 ns} implicit \texttt{GBn2}/\texttt{OBC2} across 11 systems + \textbf{120.0 ns} explicit \texttt{TIP3P-FB} enzymes across 4 systems) plus (ii) \textbf{535.0 ns} of new explicit \texttt{TIP3P-FB} runs (420.0 ns explicit atlas across seven $d\le 150$ systems, 40.0 ns matched HMR controls, and 75.0 ns temperature sweeps at $280, 320,$ and $340\text{ K}$ reusing $300\text{ K}$ Replica 1), yielding \textbf{655.0 ns} of unique explicit-solvent sampling overall. Separate from this unique corpus, \textbf{110.0 ns} of exact-seed regenerations were executed during revision compute (giving 45 runs / \textbf{645.0 ns} newly executed compute / 805,000 frames) solely to restore previously truncated files inside the 890.0 ns reference cohort and are \textbf{not double-counted} (complete reconciliation in \texttt{SI\_APPENDIX\_JMM\_V6.pdf}, Table S1c).
+
+Every simulation ran under a single force field (\texttt{AMBER ff99SB-ILDN}). In addition, all analysis scripts are now automated JSON-to-LaTeX pipelines audited by an AST zero-hardcoding scan (\textbf{9/9 scripts passed, 0 hardcoded empirical arrays}) and verified end-to-end by \texttt{version6\_revision/verify\_all\_provenance.py}, archived under the versioned GitHub release tag \texttt{v6.0-jmm-revision}.
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Executive Summary of Major Revision}}
+\begin{table}[!htbp]
+\centering\scriptsize
+\begin{tabular}{@{}p{0.23\textwidth} p{0.34\textwidth} p{0.36\textwidth}@{}}
+\toprule
+\textbf{Issue Raised} & \textbf{New Computation / Sensitivity Analysis} & \textbf{Outcome \& Manuscript Location} \\
+\midrule
+Solvent--size confound, sampling accounting \& matched 10 ns check (C2, Q1, Q2) & Uniform explicit \texttt{TIP3P-FB} atlas ($d=2\to 738$, 3$\times$20 ns for $d\le 150$, 3$\times$10 ns for enzymes); matched $3\times 10\text{ ns}$ truncation sensitivity; full 1,425 ns reconciliation & Extensive linear rank holds in explicit water (6.2\% vs.\ 24.9\% MAPE) and matched 10 ns windows (\texttt{first\_10ns}: $d^{0.917}, d^{0.415}$; \texttt{second\_10ns}: $d^{0.934}, d^{0.421}$); Table 1, Fig.\ 2, SI Tables S1c, S4b, Fig.\ S7 \\
+Sampling convergence \& unstable GB replicas (C1, Q5, Q6) & Regenerated 11 incomplete reference replicas w/ exact original seeds (110 ns inside 890 ns cohort); ran 3$\times$20 ns explicit \texttt{TIP3P-FB} on $d\le 150$ systems & Chignolin $\langle Q\rangle$: $0.606\to 0.966$; BBA5: $0.644\to 0.827$; $\mathrm{RMSIP}_{5/10/20}$ reported alongside spectral $R^2$ (SI Table S2, Figs.\ S1--S4) \\
+Paired precision CIs, CV, OU finite-lag check, HMR \& crossings (C3, Q7) & 20-block paired bootstrap \& 3-fold replica CV across 6 larger proteins $\times$ 5 lags; exact continuous-time FDT OU check (Proposition S2b); combined 4 fs + 1.5 amu HMR controls; $U\leftrightarrow F$ counts & MBP 1 ps beats band ($+0.00149$, 20/20, 3/3), LW ($+0.01571$, 20/20, 3/3), GL ($+0.00471$, 20/20), dense ($+0.00180$, 19/20, 3/3); OU trace mismatch matches dense-FDT OU; HMR $\le 2.1\%$ (0.2--10 ps) on 2 small proteins (Fig.\ 4, Fig.\ 8a, SI Tables S3, S5b--d, S11, Fig.\ S8) \\
+Thermal sweep \& friction provenance (Q4) & Withdrew erroneous prior thermal exponents \& original friction-sweep claims; ran explicit \texttt{TIP3P-FB} 280--340 K sweeps w/ system-FE \& 3-res block-bootstrap CIs & Exploratory only ($n=130$, 3 systems): 1 ps FE $+0.822$ $[0.337, 1.202]$; 5 ps $+1.064$ $[0.387, 1.491]$; spans zero at 20--50 ps; AST scan 9/9 clean (Fig.\ 5a, Fig.\ S6, SI Table S6b) \\
+Apo-only DHFR, exploratory hinges \& distal CIs (C4, Q3) & Confirmed \texttt{PDBFixer} stripped folate/NADP$^+$ from \texttt{1RX2}; paired 5-res block-bootstrap $\Delta\mathrm{AUROC}$ on AdK/MBP; multi-lag distal CIs & AdK: all 4 pairs span zero; MBP DynDom beats PCA ($+0.157, p=0.026$) \& ANM ($+0.442$); MBP xtal beats static ($+0.244, p=0.001$); Ubq $100\text{ ps}$ $+0.303$ vs.\ inter-replica MD $+0.307$ (Fig.\ 7, SI Tables S9b, S10) \\
+NMR $S^2$ metadata, constant null, proofs \& readability (C5, Q8--Q10) & Official BMRB \texttt{6470, 18116, 18304, 26619} w/ saveframe metadata; corrected Propositions S4--S5; \texttt{symlog} Fig.\ 8a fix; tightened Abstract \& ESM & \texttt{BMRB 18116}: ambient 1 bar, 273 K (\texttt{order\_parameter\_list\_1}); $\dot{S}_{\mathrm{irr}}\equiv 0$ by construction; ~259-word Abstract; \texttt{v6.0-jmm-revision} (Figs.\ 5--6, 8, Table 2, SI Tables S7b, S8, S12) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Response to Editor-in-Chief Prof.\ Tim Clark}}
+We have ensured that every numerical value is generated programmatically from real trajectories and official BMRB depositions without hardcoded arrays; every overstated claim (``universal reduction laws'', ``GENERIC'' rebranding, ``cryptographic governance'', ``seven-gate verification'', tautological entropy discovery, holo allostery, and original friction/thermal claims) has been rewritten or withdrawn; and a dedicated \textit{Limitations and Scope} subsection explicitly bounds our conclusions. We have uploaded: (1) a \textbf{clean} revised manuscript (\texttt{MANUSCRIPT\_JMM\_V6.pdf/.docx}, zero tracked changes), (2) a separate \textbf{marked-up revision} (\texttt{MANUSCRIPT\_JMM\_V6\_HIGHLIGHTED.pdf}) if applicable, (3) expanded Electronic Supplementary Material (\texttt{SI\_APPENDIX\_JMM\_V6.pdf}, including new Tables S1c, S4b, S5b--d, S6b, S7b, S9b, corrected Propositions S4--S5, Proposition S2b, and Figs.\ S7--S8), (4) standalone vector figures (\texttt{Fig1}--\texttt{Fig8} in \texttt{.eps/.pdf/.png}, with \texttt{Fig.\ 8a} corrected using a \texttt{symlog} zero-height baseline so $0/0$ Ubiquitin counts render accurately), (5) flat LaTeX archive (\texttt{JMM\_V6\_LATEX\_SOURCE\_FLAT.zip}), (6) pure 7-bit ASCII SNAPP abstract (\texttt{SNAPP\_PORTAL\_ABSTRACT\_ASCII.txt}), and (7) this point-by-point response letter (\texttt{RESPONSE\_TO\_REVIEWERS\_JMM\_V6}). All JMM house-style rules are strictly enforced (two-heading Abstract with zero citations; sequential [1]--[72] references with 100\% full author lists, zero \textit{et al.}, zero italics/bold, verified DOIs).
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Response to Reviewer 1}}
+\textit{Comment: ``acceptable''}\\
+\textbf{Response:} Thank you for evaluating our work favorably. All methodological strengthening, paired statistical tests, sensitivity analyses, and conservative reframing implemented below preserve and sharpen the core scalable sparse precision contribution.
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Point-by-Point Response to Reviewer 2 and Additional Referee Audit Items}}
+
+\subsection*{\textcolor{navyblue}{Comment 1: Sampling length, convergence, RMSIP vs.\ log-eigenvalue $R^2$, and unstable replicas}}
+\textbf{Response:} We agree completely with this critique. First, our local compute (Apple M4 + RTX 4060) does not allow extending the four solvated enzymes ($d=256\text{--}738$) to microsecond timescales; we state this prominently as Limitation (1) in the revised \textit{Discussion} and scope all enzyme results strictly to \textit{short-time native-basin apo fluctuations}. Second, we regenerated 11 incomplete reference trajectories using exact original seeds (110.0 ns, already counted inside the 890.0 ns reference cohort) and ran \textbf{new $3\times 20\text{ ns}$ explicit \texttt{TIP3P-FB} production ensembles} for all seven $d\le 150$ systems (420.0 ns). Explicit water stabilizes the peptides cleanly: Chignolin mean $\langle Q\rangle$ rises from $0.606$ ($0.886/0.504/0.427$ implicit) to $\mathbf{0.966}$ ($0.974/0.934/0.989$, $\mathrm{RMSIP}_{10}: 0.849\to 0.995$); Trp-cage $0.868\to 0.976$ ($\mathrm{RMSD}\ 0.219\to 0.098\text{ nm}$); BBA5 $0.644$ (unfolded implicit Rep.\ 3 at $Q=0.454$) $\to \mathbf{0.827}$ ($98.0\text{--}100.0\%$ folded, $\mathrm{RMSIP}_{10}: 0.651\to 0.733$); Villin $0.720\to 0.804$; GB1 and Ubiquitin remain $100\%$ folded ($\langle Q\rangle=0.972$). Third, we report 5-block non-overlapping block averaging, full per-replica $\mathrm{RMSD}_{C_\alpha}(t)$ and $Q_{\mathrm{BHE}}(t)$ traces (SI Figs.\ S1--S3), and side-by-side spectral $R^2$ versus directional $\mathrm{RMSIP}_{5/10/20}$ (SI Table S2, Fig.\ S4).
+
+\subsection*{\textcolor{navyblue}{Comment 2: Incomplete setup, exact sampling accounting, solvent--size confound, and matched 10 ns scaling}}
+\textbf{Response:} Thank you for catching these reporting inconsistencies. Our uniform explicit-solvent 11-system dataset (\texttt{AMBER ff99SB-ILDN} + \texttt{TIP3P-FB} PME, $d=2\to 738$, Table 1) eliminates the solvent--size confound, and we now state exact unique sampling unambiguously in the \textit{Introduction}, \textit{Methods}, and SI Table S1c: \textbf{770.0 ns} implicit + \textbf{120.0 ns} explicit enzymes + \textbf{420.0 ns} explicit atlas + \textbf{40.0 ns} HMR controls + \textbf{75.0 ns} explicit temperature sweeps = \textbf{1,425.0 ns (1.425 $\mu$s) unique combined corpus} (\textbf{655.0 ns} unique explicit water; 110.0 ns exact-seed regenerations lie inside the 890.0 ns reference cohort and are excluded from double-counting; 645.0 ns refers solely to newly executed revision compute). Four tiny smoke/pilot manifests ($0.004\text{--}0.01\text{ ns}$) are documented separately and excluded from all production totals.
+
+To test whether unequal trajectory lengths ($3\times 20\text{ ns}$ for $d\le 150$ vs.\ $3\times 10\text{ ns}$ for enzymes) bias scaling, we added matched $3\times 10\text{ ns}$ truncation fits (SI Table S4b, Fig.\ S7):
+\begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=1pt]
+\item \textbf{Full windows:} $r_{90}^{\mathrm{cont}} \propto d^{0.918}$ ($[0.861, 1.086], R^2=0.987$), $PR \propto d^{0.406}$ ($[0.234, 0.477], R^2=0.848$), $r_{90}^D \propto d^{0.937}$; out-of-scale extrapolation MAPE (excl.\ dialanine) \textbf{6.2\% linear vs.\ 24.9\% power-law} (incl.\ dialanine: $5.5\%$ vs.\ $31.9\%$).
+\item \textbf{Matched \texttt{first\_10ns}:} $r_{90}^{\mathrm{cont}} \propto d^{0.917}$, $PR \propto d^{0.415}$, $r_{90}^D \propto d^{0.937}$; extrapolation MAPE \textbf{5.2\% vs.\ 21.7\%} (excl.\ dialanine) and \textbf{6.2\% vs.\ 30.2\%} (incl.\ dialanine).
+\item \textbf{Matched \texttt{second\_10ns}:} $r_{90}^{\mathrm{cont}} \propto d^{0.934}$, $PR \propto d^{0.421}$, $r_{90}^D \propto d^{0.937}$; extrapolation MAPE \textbf{11.9\% vs.\ 34.6\%} (excl.\ dialanine) and \textbf{4.8\% vs.\ 36.1\%} (incl.\ dialanine).
+\end{itemize}
+All force-field, solvation, HMR, minimization, heating, equilibration, barostat, and discarded-frame details appear per system in \textit{Methods} and SI Table S1a--c.
+
+\subsection*{\textcolor{navyblue}{Comment 3: Paired precision uncertainty, OU finite-lag check, HMR qualification, and auxiliary kinetics}}
+\textbf{Response:} Every aspect of this critique is now addressed quantitatively:
+\begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=1pt]
+\item \textbf{Paired 20-block bootstrap and 3-fold replica CV for sparse precision (SI Tables S5b--c, Fig.\ S8a):} On MBP ($d=738$) at $\tau=1\text{ ps}$, contact-graph Cholesky exceeds sequence-band by $\mathbf{+0.00149}$ ($[0.00141, 0.00158]$, \textbf{20/20 blocks, 3/3 folds}), Ledoit--Wolf by $\mathbf{+0.01571}$ ($[0.01552, 0.01592]$, \textbf{20/20 blocks, 3/3 folds}), Graphical LASSO by $\mathbf{+0.00471}$ ($[0.00458, 0.00485]$, \textbf{20/20 blocks}), and regularized dense by $\mathbf{+0.00180}$ ($[0.00129, 0.00231]$, \textbf{19/20 blocks, 3/3 folds}; widening to $+0.01216$, 20/20 blocks at $100\text{ ps}$), while using $31\times$ less memory than dense/LW ($135.1$ vs.\ $4,255.0\text{ KB}$) and running $196\times$ faster than GL ($0.047$ vs.\ $9.161\text{ s}$). Across all 6 larger proteins $\times$ 5 lags (\textbf{30/30 cases}), contact-graph beats sequence-band in \textbf{20/20 blocks}. We state plainly that BLAS-vectorized dense inversion runs faster at $d=738$ ($0.027\text{ s}$), dense/LW retain higher $\mathrm{LL}/d$ on GB1--AdK (except the AdK $1\text{ ps}$ tie vs.\ LW: $+0.00023$, 13/20 blocks, $p=0.11$), and GL achieves lower Frobenius error on $d\ge 64$ (e.g., MBP $0.3025$ vs.\ $0.3245$).
+\item \textbf{Phenomenological finite-lag OU vs.\ equilibrium precision (SI Proposition S2b, Table S5d, Fig.\ S8b):} We distinguish equilibrium precision estimation ($\hat{\bm{\Omega}}$) explicitly from the phenomenological finite-lag generator $\mathbf{A}_{\mathrm{phen}} = -\hat{\mathbf{D}}(1\text{ ps})\hat{\bm{\Omega}}$. Evaluating exact continuous-time FDT OU increment covariances across Chignolin--MBP shows $21\text{--}27\%$ trace attenuation at $\tau=1\text{ ps}$ ($\Tr(\mathrm{OU}/\mathrm{MD}) = 0.733\text{--}0.794$) and over-spreading at $5\text{--}100\text{ ps}$ ($1.21\text{--}2.32$ at $100\text{ ps}$). The dense-FDT OU comparator matches this behavior ($0.704\text{--}0.779$ at $1\text{ ps}$, $1.12\text{--}1.90$ at $100\text{ ps}$), proving the mismatch arises from the Markovian linear-OU approximation rather than contact-graph sparsity.
+\item \textbf{Combined HMR+timestep control qualification:} Matched $10\text{ ns}$ explicit controls ($4.0\text{ fs} + 1.5\text{ amu}$ vs.\ $2.0\text{ fs} + 1.008\text{ amu}$, $0.2\text{ ps}$ stride) are explicitly qualified as testing the \emph{combined} integration protocol on \emph{two small proteins} (Chignolin, GB1) and mean mobility ($\le 2.1\%$ shift across $0.2\text{--}10\text{ ps}$; within $\pm 5.2\%$ across $0.2\text{--}400\text{ ps}$; all 95\% CIs bracket $1.0$ for $\tau \ge 10\text{ ps}$; Fig.\ 4a, SI Table S3a).
+\item \textbf{Bounded-well lag decay and auxiliary 1D kinetics:} Explicit $\bar{D}(\tau)$ falls $37.2\times$ (dialanine) to $255.5\times$ (MBP) between $1$ and $400\text{ ps}$ (Fig.\ 4b, SI Table S3b). The 1D $Q_{\mathrm{BHE}}$ kinetics projection is clearly scoped as an \emph{auxiliary} benchmark (Table 2, Fig.\ 8a with corrected \texttt{symlog} zero baseline, SI Table S11; GB1 $1/1$, Ubiquitin $0/0$, Villin/WW narrow $\Delta Q < 0.04$ thresholds, mean MFPT log-error $1.76$ corresponding to $e^{1.76}=5.8\times$ typical multiplicative error).
+\end{itemize}
+
+\subsection*{\textcolor{navyblue}{Comment 4: Exploratory apo hinges, paired block-bootstrap CIs, and distal correlations}}
+\textbf{Response:} All claims of ``ligand-induced allostery'' and ``enzymatic turnover'' are removed. Hinges are explicitly framed as \textbf{exploratory}, and we added paired 5-residue contiguous block-bootstrap $\Delta\mathrm{AUROC}$ (2,000 resamples; SI Table S9b):
+\begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=1pt]
+\item \textbf{AdK ($n=212$, \texttt{4AKE}$\to$\texttt{1AKE}):} All four pairwise differences involving the apo MD toroidal operator span zero on both crystallographic strain (AUROC $0.699$ vs.\ static $0.644$ [$+0.055, p=0.476$], PCA $0.627$ [$+0.072, p=0.489$], ANM $0.583$ [$+0.115, p=0.331$], seq-strain [$+0.154, p=0.166$]) and DynDom labels (seq-strain $0.606$ vs.\ apo toroidal $0.538$ [$-0.068, p=0.523$]; all others also span zero).
+\item \textbf{MBP ($n=368$, \texttt{1OMP}$\to$\texttt{1ANF}):} On DynDom labels, apo MD toroidal ($0.683$) exceeds PCA ($0.526$; $\Delta=+0.157, p=0.026$), ANM ($0.241$; $+0.442, p<0.0005$), and seq-strain ($+0.360, p<0.0005$), while vs.\ static ($0.619$; $+0.065, p=0.667$) spans zero. On crystallographic strain, apo MD toroidal ($0.665$) exceeds static ($0.421$; $\Delta=+0.244, p=0.001$), while vs.\ PCA ($+0.018, p=0.821$), ANM ($+0.119, p=0.242$), and seq-strain ($+0.147, p=0.095$) span zero.
+\end{itemize}
+On uniform explicit-solvent apo distal correlations (Fig.\ 7b, SI Table S10), Ubiquitin $100\text{ ps}$ contact-gated reaches $+0.303$ $[0.273, 0.331]$ (plainly compared to the inter-replica MD reference of $+0.307$, dropping the earlier percentage-ceiling phrasing). Finite-sample magnitude inflation on apo DHFR ($\mathrm{RMSE}=0.393$) and low Lysozyme Pearson $r$ ($0.068\text{--}0.070$) remain transparently reported.
+
+\subsection*{\textcolor{navyblue}{Comment 5: Overstatements, tautological reversibility, NMR $S^2$, proofs, and concise Abstract}}
+\textbf{Response:} Every item has been completed: (i) Reversibility ($\dot{S}_{\mathrm{irr}}\equiv 0.000$) is stated explicitly as holding \textbf{by construction} for every reversible model class. (ii) Overstated phrasing (``Universal Reduction Laws'', ``GENERIC'', ``cryptographic governance'', ``seven-gate verification'') and internal jargon are fully removed. (iii) Electronic Supplementary Material \textbf{Propositions S4 and S5} have been corrected rigorously, and \textbf{Proposition S2b} was added. (iv) Prior crankshaft literature [59, 70--72] is credited explicitly. (v) The structured Abstract was tightened to 259 words (193 Context + 66 Methods) (zero citations), paired with an exact pure 7-bit ASCII copy (\texttt{SNAPP\_PORTAL\_ABSTRACT\_ASCII.txt}), and \texttt{Dynamics} is protected with \texttt{\textbackslash mbox\{Dynamics\}} so it never hyphenates on page 1. (vi) All 72/72 references preserve JMM house style with full author lists and verified DOIs.
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Direct Answers to Questions 1--10}}
+\begin{enumerate}[leftmargin=16pt, itemsep=3pt, topsep=2pt]
+\item \textbf{Force field, solvent, timestep, and HMR per system:} Every simulation used \textbf{\texttt{AMBER ff99SB-ILDN}} exclusively; \texttt{ff14SB} was never run. Complete per-system registry and exact 1,425.0 ns unique-sampling reconciliation: SI Table S1a--c.
+\item \textbf{Preparation and equilibration protocol:} Explicit-solvent: 500-step L-BFGS $\to$ $50\text{ ps}$ NVT $\to$ $150\text{ ps}$ NPT (MC barostat, $1.0\text{ bar}$) $\to$ NVT production ($0$ discarded frames post-equilibration). Implicit-solvent: 500-step minimization $\to$ $10\text{ ps}$ NVT $\to$ NVT production ($0$ discarded frames).
+\item \textbf{DHFR \texttt{1RX2} ligands (folate and NADP$^+$):} \texttt{PDBFixer} stripped both heterogens; all DHFR runs are strictly \textbf{apo}, labeled accordingly throughout text, Table 1, Figs.\ 1b and 7b, and SI Table S10.
+\item \textbf{Origin of prior erroneous thermal exponents and friction-sweep claims:} During forensic review, we determined that a legacy prototype script substituted exploratory implicit-run summary constants ($\alpha = 1.00/1.28/1.57$) rather than computing explicit-solvent slopes from trajectory data. We \textbf{withdrew both those original erroneous thermal exponents and the original Langevin friction-sweep claims completely}. Every replacement analysis script is now an automated JSON-to-LaTeX pipeline verified by an AST zero-hardcoding audit (\textbf{9/9 scripts passed, 0 hardcoded empirical arrays}) and \texttt{version6\_revision/verify\_all\_provenance.py}, released under GitHub tag \texttt{v6.0-jmm-revision}. On genuine explicit \texttt{TIP3P-FB} $280\text{--}340\text{ K}$ sweeps (exploratory, $n=130$ dihedrals across 3 systems; Fig.\ 5a, SI Fig.\ S6, Table S6b), system-fixed-effects slopes with 3-residue contiguous block-bootstrap 95\% CIs are $+0.822\ [0.337, 1.202]$ at $1\text{ ps}$ and $+1.064\ [0.387, 1.491]$ at $5\text{ ps}$, attenuating to span zero at $20\text{ ps}$ ($+0.811\ [-0.017, 1.320]$; pooled $p=0.052$) and $50\text{ ps}$ ($+0.738\ [-0.142, 1.311]$; pooled $p=0.230$).
+\item \textbf{Why replicas differed (Chignolin, BBA5):} Implicit \texttt{GBn2} over-destabilized both motifs; explicit \texttt{TIP3P-FB} ($3\times 20\text{ ns}$) yields Chignolin $\langle Q\rangle = 0.974/0.934/0.989$ and BBA5 $\langle Q\rangle = 0.804/0.863/0.815$ ($98.0\text{--}100.0\%$ folded; Fig.\ 2c, SI Fig.\ S3).
+\item \textbf{Reconciling spectral $R^2=0.996$ with low slow-subspace overlap:} Sorted log-eigenvalue $R^2$ measures amplitude distribution only; $\mathrm{RMSIP}_{5/10/20}$ measures directional eigenvector overlap ($0.287/0.345/0.443$ MBP, $0.486/0.565/0.668$ AdK, $0.500/0.611/0.676$ DHFR, $0.740/0.826/0.826$ Lysozyme). Both are reported side by side (Table 1, SI Table S2, Fig.\ S4).
+\item \textbf{Dihedral $D(\tau)$ lag curve and combined HMR control:} Apparent $D(\tau)$ falls $37.2\times$--$255.5\times$ ($1\to 400\text{ ps}$; Fig.\ 4b, SI Table S3b). Combined $4\text{ fs} + 1.5\text{ amu}$ vs.\ $2\text{ fs} + 1.008\text{ amu}$ controls on Chignolin and GB1 stay within $\le 2.1\%$ ($0.2\text{--}10\text{ ps}$) and $\pm 5.2\%$ ($0.2\text{--}400\text{ ps}$; Fig.\ 4a, SI Table S3a).
+\item \textbf{NMR $S^2$ / BMRB provenance and experimental metadata:} All prior mismatched entries (including the mislabeled GB3 citation) were purged and replaced by four official, SHA-256-verified BMRB JSON files with $100\%$ sequence-index match (SI Table S7b): Ubiquitin \texttt{BMRB 6470} ($n=63$, $300\text{ K}$, pH $4.7$, $600\text{ MHz}$: crankshaft $r_s=+0.597, r=+0.746$), Ubiquitin \texttt{BMRB 18116} ($n=52$, \texttt{order\_parameter\_list\_1}, explicitly selecting the ambient \textbf{1 bar, 273 K}, pH $5.0$, $100\text{ mM}$ ionic strength, $600/750\text{ MHz}$ backbone $^{15}$N list from six measured pressures $1\text{--}2500\text{ bar}$: crankshaft $r_s=+0.677$ vs.\ MD $+0.637$, GNM $+0.479$), Lysozyme \texttt{BMRB 18304} ($n=122$, $308.15\text{ K}$, pH $4.7$, $1\text{ atm}$: intra $+0.444$, MD $+0.413$, GNM $+0.339$), and Barnase \texttt{BMRB 26619} ($n=102$, $308.15\text{ K}$, pH $6.2$, $1\text{ atm}$, implicit GBn2: GNM $+0.495$ beats flank $+0.323$ and MD $+0.411$).
+\item \textbf{``Constant Mean Null Predictor'' Spearman $-0.436$:} Removed as a cross-fold pooling artifact; per-protein constant-null Spearman is undefined (\texttt{None}), with mean per-protein OOS $R^2 = -0.079$ ($1\text{ ps}$) and $-0.120$ ($20\text{ ps}$; Fig.\ 6, SI Table S8).
+\item \textbf{Unified hyperparameter grids:} All multi-method grids come from a single shared dictionary matching every benchmark script identically (Table 2, SI Table S12).
+\end{enumerate}
+
+We are deeply grateful to Prof.\ Clark, Reviewer 1, and Reviewer 2 for holding this work to the highest standard of rigor, reproducibility, and restraint. We believe the revised package (\texttt{v6.0-jmm-revision}) now delivers a transparent, tightly scoped, and thoroughly verified contribution centered squarely on its strongest empirical result.
+
+Respectfully submitted,\\[4pt]
+\textbf{Mehardeep Singh} (Corresponding Author) and \textbf{Gurarpit Singh}
+\end{document}

@@ -1,144 +1,113 @@
-# Scalable Contact-Gated Stochastic Operators and Universal Reduction Laws for Macromolecular Protein Dynamics, Allostery, and Kinetics
+# Scalable Contact-Gated Stochastic Operators for Macromolecular Backbone Dynamics in Explicit Solvent
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![OpenMM 8.4/8.6](https://img.shields.io/badge/MD_Engine-OpenMM_8.4%2F8.6-2E8B57.svg)](https://openmm.org/)
-[![Atlas Scale](https://img.shields.io/badge/Atlas-15_Systems_%7C_890%2C000_Frames_%7C_d%3D2--738-002F6C.svg)](version4_godtier/manifests/trajectory_manifest_v4.json)
-[![Manuscript PDF](https://img.shields.io/badge/Manuscript-JCTC_Main_PDF_(8_pp)-C53030.svg)](manuscripts/MANUSCRIPT_GENERAL_V4.pdf)
-[![SI Appendix](https://img.shields.io/badge/Supporting_Info-20_pp_PDF-4A5568.svg)](manuscripts/SI_APPENDIX_V4.pdf)
+[![Release](https://img.shields.io/badge/JMM_Revision-v6.0--jmm--revision-002F6C.svg)](manuscripts/JMM_REVISION_V6/MANUSCRIPT_JMM_V6.pdf)
+[![Unique Sampling](https://img.shields.io/badge/Sampling-1.425_%CE%BCs_Unique_(655_ns_Explicit)-2E8B57.svg)](manuscripts/JMM_REVISION_V6/SI_APPENDIX_JMM_V6.pdf)
+[![Manuscript PDF](https://img.shields.io/badge/Manuscript-JMM_V6_(8_pp)-C53030.svg)](manuscripts/JMM_REVISION_V6/MANUSCRIPT_JMM_V6.pdf)
+[![ESM PDF](https://img.shields.io/badge/ESM_Appendix-31_pp-4A5568.svg)](manuscripts/JMM_REVISION_V6/SI_APPENDIX_JMM_V6.pdf)
 
 **Authors:** Mehardeep Singh<sup>a,\*</sup> (`mehardeep.sim@gmail.com`) and Gurarpit Singh<sup>b</sup> (`gurarpit.sml@gmail.com`)  
-<sup>a</sup>*Sri Chaitanya Educational Institutions, Chandigarh, India* · <sup>b</sup>*Vivekananda Institute of Professional Studies (VIPS), Guru Gobind Singh Indraprastha University (GGSIPU), Delhi, India*
+<sup>a</sup>*Sri Chaitanya Educational Institutions, Chandigarh, India* · <sup>b</sup>*Vivekananda Institute of Professional Studies (VIPS), Guru Gobind Singh Indraprastha University (GGSIPU), Delhi, India*  
+**Journal:** *Journal of Molecular Modeling* (Springer Nature), Submission ID `e7854994-cf82-45b3-8e51-e9bd5fa6b0fb` (v.2.0, Release `v6.0-jmm-revision`)
 
 ---
 
 <p align="center">
-  <img src="version4_godtier/figures/fig30_3d_macromolecular_mechanisms.png" alt="Three-dimensional macromolecular contact-gating topology, distal catalytic loop routing, and mechanical domain-closure hinges" width="100%"/>
+  <img src="manuscripts/JMM_REVISION_V6/Fig1.png" alt="Three-dimensional representations of explicit-solvent Ubiquitin, apo E. coli DHFR, and apo Maltose-Binding Protein contact topologies" width="100%"/>
 </p>
 
-> **Overview (Figure 1 of Main Text):** **(A)** Human Ubiquitin (`1UBQ`, $N_{\mathrm{res}}=76, d=150$): sparse 3D tertiary $C_\alpha$ contact-gating chords ($94.7\%$ off-diagonal sparsity, $\bar{k}_{\mathrm{eff}} = 5.97$), parameter-free BMRB 6457 solution NMR Lipari–Szabo $S^2$ fidelity ($r = +0.921$), and $\beta_1\text{–}\beta_2 \leftrightarrow \text{Ile44}$ allosteric relay ($7.1\times$ held-out amplification). **(B)** Explicit-PME *E. coli* DHFR (`1RX2`, $d=316$, $20,837$ atoms): 3D heavy-atom contact bridges ($r_c^{\mathrm{heavy}} < 0.50\text{ nm}$) routing dynamics between the active-site Met20 loop (`res 9–24`) and distal $\beta\text{F–}\beta\text{G}$ loop (`res 116–132`, Gly121 $>15\text{ Å}$ away; $71.6\%$ blind held-out recovery at $93.2\%$ sparsity). **(C)** Explicit-PME apo Maltose-Binding Protein (`1OMP` open $\to$ `1ANF` closed, $370$ residues, $d=738$, $49,215$ atoms): central $\beta/\alpha$ mechanical hinge linkers (`res 110–114, 258–264, 311–318`) localized directly from apo toroidal slow modes ($\mathrm{AUROC} = 0.690$ vs. $0.446$ Cartesian ANM).
+> **Figure 1 (Main Manuscript V6):** **(a)** Human Ubiquitin (`1UBQ`, `d = 150`, explicit `TIP3P-FB` `3 × 20 ns`): sparse 3D Cα contact chords (`r_c = 0.65 nm`, `k_eff = 5.72`) and solution NMR Lipari–Szabo `S²` comparison against official `BMRB 6470` (`r_s = +0.597`, `r = +0.746`). **(b)** Apo *E. coli* DHFR (`1RX2`, `d = 316`, `20,837` atoms, explicit `TIP3P-FB` `3 × 10 ns`, folate/NADP⁺ removed by `PDBFixer`). **(c)** Apo Maltose-Binding Protein (`1OMP` open → `1ANF` closed reference, `d = 738`, `49,215` atoms, explicit `TIP3P-FB` `3 × 10 ns`) showing exploratory apo toroidal hinge scores (`AUROC = 0.665` xtal strain, `0.683` DynDom).
 
 ---
 
-## Abstract
+## Notice on Revision `v6.0-jmm-revision` (Superseding Earlier Versions)
 
-Constructing continuous, thermodynamically reversible reduced equations of motion from atomistic molecular dynamics (MD) that scale from fast-folding miniproteins to multi-domain allosteric enzymes in explicit water remains a foundational problem in computational biophysics. Across **15 molecular systems** (**890,000 SHA-256-verified frames**, $0.89\,\mu\text{s}$ cumulative sampling at $1.0\text{ ps}$ stride) spanning **13 structurally diverse proteins** from Chignolin ($d=18$) to explicit-solvent Adenylate Kinase ($d=426$, $40,110$ particles) and Maltose-Binding Protein ($d=738$, $49,215$ particles), plus two analytical verification peptides ($d=2, 4$), we formulate a **contact-gated, GENERIC-regularized stochastic operator** on the backbone torus $\mathbb{T}^d$.
+This release (`v6.0-jmm-revision`) completely supersedes the initial submission (`v1.0` / `V4`). Every figure, table, and reported statistic in the revised manuscript (`MANUSCRIPT_JMM_V6.pdf`), 31-page Electronic Supplementary Material (`SI_APPENDIX_JMM_V6.pdf`), and point-by-point response (`RESPONSE_TO_REVIEWERS_JMM_V6.pdf`) is generated **programmatically from verified JSON analysis outputs** with zero hardcoded empirical numbers (verified by automated AST scan: `9/9` scripts clean).
 
-Every empirical claim is governed by a strict **three-way prospective protocol**—**Replica 1 (Discovery)** $\to$ **Replica 2 (Hyperparameter Validation)** $\to$ **Replica 3 (Single-Shot Frozen Blind Test)**—with full 64-character SHA-256 checksums across all 45 trajectory ensembles.
-
----
-
-## Key Scientific Advances
-
-1. **Dual Macromolecular Scaling & $\mathcal{O}(d^{0.92})$ Contact-Graph Estimation ($d = 18 \to 738$):** Collective slow modes compress sub-linearly across two orders of magnitude—participation ratio $PR(d) = 1.061\,d^{0.494}$ ($\Delta\mathrm{AIC}_c = -18.15$) and short-time diffusion rank $r_{90}^D(d) = 0.799\,d^{0.930}$ ($\Delta\mathrm{AIC}_c = -14.39$)—whereas cumulative $90\%$ native-basin variance in large $300\text{ K}$ enzymes transitions to extensive proportionality ($10.0\%$ linear blind extrapolation MAPE vs. $35.7\%$ for small-protein power laws). Universal peptide-bond crankshaft counter-rotation ($\bar{R}(\Delta\psi_i, \Delta\phi_{i+1}) = -0.603 \pm 0.054$) and sparse 3D tertiary contact gating ($\bar{k}_{\mathrm{eff}} = 5.97$, reaching **$99.3\%$ sparsity** on MBP) enable a sparse directed acyclic contact-graph Cholesky estimator scaling empirically as $\mathcal{O}(d^{0.92})$ in time and $\mathcal{O}(d^{1.06})$ in memory (**$65.8\times$ memory compression**, **$99.6\times$ speedup over Graphical LASSO**, and higher blind held-out log-likelihood $+0.303/d$ vs. dense $+0.205/d$ on MBP).
-2. **SASA-Shielded Internal Friction & Parameter-Free Solution NMR $S^2$ Order Parameters:** Relative solvent-accessible surface area ($\mathrm{rSASA}_i$) unifies zero-parameter linear Einstein equipartition in dry protein cores ($\alpha_{\mathrm{core}} = 1.00$, $12.33\%$ blind thermal MAPE) with viscosity-coupled loops ($\alpha_{\mathrm{loop}} = 1.28$) and peptides ($\alpha_{\mathrm{peptide}} = 1.57$). Analytical second-order kinematic Jacobian projection predicts experimental BMRB solution NMR Lipari–Szabo $S^2$ order parameters without fitted scaling parameters ($\bar{r}_s = +0.483$ across 4 enzymes vs. $+0.462$ diagonal variance and $+0.408$ tuned GNM; Ubiquitin Pearson $r = +0.921, \mathrm{RMSE} = 0.110$) and crystallographic $B$-factors across 8 structures ($\bar{r}_s = +0.276$).
-3. **13-Fold Zero-Shot PDB-to-Operator Transfer:** Training strictly on 12 proteins predicts the $d\times d$ stochastic operator of the held-out 13th protein from static PDB coordinates alone ($r_s = +0.706, R^2 = +0.359$ linear ridge; $r_s = +0.721, R^2 = +0.410$ GBDT, reducing full-matrix Frobenius error from $60.0\%$ null to $44.8\%$).
-4. **Functional Allosteric Hinges, Distal Catalytic Loop Routing, & Reaction-Coordinate Memory:** Explicit-PME apo toroidal slow modes localize mechanical hinges in 370-residue MBP ($\mathrm{AUROC} = 0.690$ vs. $0.446$ Cartesian ANM; DynDom $\mathrm{AUROC} = 0.619$ vs. $0.306$ ANM) and AdK ($\mathrm{PR\text{-}AUC} = 0.348$ vs. $0.230$ ANM), recover **$71.6\%$** of blind held-out Met20 $\leftrightarrow$ FG catalytic loop coupling in DHFR at $93.2\%$ sparsity (RMSE $0.0470$ vs. $0.1289$ Cartesian DCCM), and characterize sub-diffusive Mori–Zwanzig $Q_{\mathrm{BHE}}$ reaction-coordinate memory ($\bar{\gamma}_M = 0.593 \pm 0.126$) across 7 proteins (global folding on $150\text{ ns}$ miniproteins and local native/sub-basin excursions on $2.5\text{–}10\text{ ns}$ larger folds).
-5. **Validation-Tuned 6-Paradigm Benchmark:** Across all 13 proteins, Contact-Gated GENERIC operators (reversible linear Ornstein–Uhlenbeck GENERIC in full $d = 18 \to 738$ native-basin space paired with nonlinear position-dependent GENERIC on projected 1D/2D reaction coordinates) win blind diffusion tensor Frobenius error on **13/13 proteins** ($0.288$), guarantee **exact $0.000$ spurious entropy production** (vs. median **$65.79\,k_B/\text{ns}/d$**, IQR $53.76\text{–}104.66$, mean $346.17$ for unconstrained SDEs), win zero-shot PDB transfer ($+0.706$ vs. $+0.328$ ENM), and tie calibrated 1D Smoluchowski on blind $Q_{\mathrm{BHE}}$ MFPT log-error ($1.76$).
+The following earlier `v1.0` claims have been **explicitly withdrawn or replaced**:
+- Previous BMRB order-parameter entries (including `BMRB 6457` and the mislabeled GB1/GB3 entry) were purged and replaced by four official, SHA-256-verified BMRB JSON depositions (`6470`, `18116`, `18304`, `26619`) with exact sequence matching and full experimental condition metadata (including `BMRB 18116` `order_parameter_list_1` at ambient `1 bar, 273 K`).
+- Previous implicit-only/hardcoded thermal summary exponents (`1.00 / 1.28 / 1.57`) and original Langevin friction-sweep claims were withdrawn completely and replaced by genuine explicit `TIP3P-FB` `280–340 K` sweeps (`n = 130` dihedrals across 3 systems; exploratory sensitivity in `SI Table S6b`).
+- Previous `"71.6% catalytic-loop recovery"` and holo-allostery framing were withdrawn; DHFR `1RX2` is explicitly documented as **apo** (`PDBFixer` removed folate and NADP⁺), and analyses are scoped to short-time apo native-basin fluctuations.
+- Previous `"universal reduction laws"`, `"GENERIC"` rebranding, and `"zero spurious entropy production"` discovery claims were retired (`Ṡ_irr ≡ 0` holds **by construction** for every reversible linear OU, reversible MSM, TICA OU, and 1D Smoluchowski model).
 
 ---
 
-## 15-System Master Macromolecular Atlas (`890,000` Verified Frames)
+## Exact Unique Sampling Accounting (`1,425.0 ns` = `1.425 µs`)
 
-| System (PDB) | Fold / Class | $N_{\text{res}}$ | Dim $d$ | Frames (Solvent) | $r_{90}$ ($r_{90}^{\text{cont}}$) | $PR(d)$ | Crank $\bar{R}$ | Sparsity $S_{0.05}$ | Experimental NMR $S^2$ / Hinge / X-Ray | Zero-Shot LOPO Err. ($r_s$) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Chignolin (`1UAO`)** | $\beta$-hairpin folder | 10 | 18 | 150,000 (GBn2/OBC2) | 8 (7.81) | 5.08 | $-0.512$ | 71.2% | Memory $\gamma_M = 0.716, \tau^* = 50\text{ ps}$ | 65.7% ($+0.761$) |
-| **Trp-cage (`1L2Y`)** | $\alpha$/PPII miniprotein | 20 | 38 | 150,000 (GBn2/OBC2) | 14 (13.72) | 7.94 | $-0.469$ | 85.5% | $\Delta\mathrm{AIC}_c = -11.39$ (power decay) | 57.3% ($+0.504$) |
-| **BBA5 (`1FME`)** | $\beta\beta\alpha$ zinc-finger | 28 | 54 | 30,000 (GBn2) | 16 (15.23) | 6.26 | $-0.605$ | 91.1% | $\Delta\mathrm{AIC}_c = -10.00$ (power decay) | 29.9% ($+0.728$) |
-| **Villin HP35 (`2F4K`)** | 3-helix bundle | 33 | 64 | 30,000 (GBn2/OBC2) | 22 (21.47) | 6.03 | $-0.566$ | 92.5% | $\Delta\mathrm{AIC}_c = -11.21$ (power decay) | 38.1% ($+0.475$) |
-| **WW-FiP35 (`2F21`)** | 3-stranded $\beta$-sheet | 35 | 68 | 30,000 (GBn2) | 23 (22.64) | 9.60 | $-0.616$ | 89.8% | $\Delta\mathrm{AIC}_c = -14.47$ (power decay) | 51.8% ($+0.587$) |
-| **GB1 Domain (`1PGA`)** | $4\beta + 1\alpha$ IgG-binding | 56 | 110 | 7,500 (OBC2) | 52 (51.09) | 17.43 | $-0.641$ | 92.8% | NMR $S^2$: $r_s = +0.746$; $B$: $+0.221$ | 46.2% ($+0.693$) |
-| **BPTI (`5PTI`)** | Disulfide Kunitz fold | 58 | 114 | 30,000 (GBn2) | 34 (33.18) | 8.79 | $-0.623$ | 94.4% | X-ray $B$-factor: $r_s = +0.346$ | 46.0% ($+0.496$) |
-| **Ubiquitin (`1UBQ`)** | $\alpha+\beta$ signaling hub | 76 | 150 | 7,500 (OBC2) | 55 (54.34) | 11.53 | $-0.613$ | 94.7% | NMR $S^2$: $r_s = +0.512$ ($r = +0.921$) | 50.0% ($+0.551$) |
-| **Barnase (`1BNI`)** | $\alpha+\beta$ microbial RNase | 110 | 218 | 30,000 (GBn2) | 75 (74.15) | 10.74 | $-0.614$ | 96.9% | X-ray $B$-factor: $r_s = +0.322$ | 46.8% ($+0.529$) |
-| **HEW Lysozyme (`1AKI`)** | Two-domain glycosidase | 129 | 256 | 30,000 (PME: 17,110 atoms) | 106 (105.41) | 13.29 | $-0.642$ | 97.9% | NMR $S^2$: $r_s = +0.491$; $B$: $+0.467$ | 37.4% ($+0.562$) |
-| **E. coli DHFR (`1RX2`)** | Catalytic $\alpha/\beta$ Rossmann | 159 | 316 | 30,000 (PME: 20,837 atoms) | 161 (160.58) | 79.15 | $-0.663$ | 98.0% | Distal $r_s = +0.229$; $71.6\%$ loop relay | 45.8% ($+0.480$) |
-| **Adenylate Kinase (`4AKE`)** | 3-domain allosteric enzyme | 214 | 426 | 30,000 (PME: 40,110 atoms) | 178 (177.57) | 13.41 | $-0.635$ | 98.8% | Hinge PR-AUC: $0.348$ (AUC $0.644$) | 37.0% ($+0.630$) |
-| **Maltose-Binding (`1OMP`)** | 2-lobe periplasmic receptor | 370 | 738 | 30,000 (PME: 49,215 atoms) | 312 (311.86) | 17.83 | $-0.643$ | 99.3% | Hinge AUROC: $0.690$ (DynDom $0.619$) | 39.4% ($+0.556$) |
-| *Dialanine (`ACE-Ala-NME`)* | *Analytical peptide control* | $1^\dagger$ | 2 | 155,000 (GBn2/PME) | 2 (1.48) | 1.45 | --- | 0.0% | Exact 5-tier barrier MFPT err: $+7.8\%$ | Extended VACF $R^2 \ge 0.995$ |
-| *Trialanine (`ACE-Ala2-NME`)* | *Analytical peptide control* | $2^\dagger$ | 4 | 150,000 (GBn2/OBC2) | 3 (2.44) | 1.83 | $+0.171$ | 50.0% | Contact Frob: $0.092$ ($\ell/d = -0.778$) | Top-1 solvent SVD: $100\%$ |
+All simulations used a single uniform protein force field (**`AMBER ff99SB-ILDN`**) in OpenMM `8.4/8.6` with zero discarded production frames after equilibration (`SI Table S1c`):
+
+| Component | Systems / Runs | Solvent Model | Duration (ns) | Notes |
+|---|---|---|---:|---|
+| Reference cohort (`Table S1a`, implicit) | 11 systems (`d = 2–218`) | `GBn2` / `OBC2` | **770.0** | `755.0 ns` `GBn2` + `15.0 ns` `OBC2` |
+| Reference cohort (`Table S1a`, explicit enzymes) | 4 enzymes (`d = 256–738`) | `TIP3P-FB` PME | **120.0** | `3 × 10 ns` each (apo) |
+| *Table S1a subtotal* | *15 systems* | *Mixed reference* | ***890.0*** | *Excludes 2 tiny `0.004 ns` pilot logs* |
+| New explicit atlas (`Table S1b`) | 21 runs (`7 × 3 × 20 ns`) | `TIP3P-FB` PME | **420.0** | `ala1` through `ubiquitin` (`d = 2–150`) |
+| Combined HMR+timestep controls (`Table S1b`) | 4 runs (`2 × 2 × 10 ns`, `0.2 ps`) | `TIP3P-FB` PME | **40.0** | Chignolin & GB1 (`4 fs/1.5 amu` vs `2 fs/1.008 amu`) |
+| Explicit temperature sweeps (`Table S1b`) | 9 runs (`280, 320, 340 K`) | `TIP3P-FB` PME | **75.0** | Reuses `300 K` Replica 1 |
+| **Unique Explicit `TIP3P-FB` Total** | **38 explicit runs** | **`TIP3P-FB` PME** | **655.0** | `120.0 + 420.0 + 40.0 + 75.0` |
+| **Unique Implicit `GBn2`/`OBC2` Total** | **11 implicit systems** | **`GBn2` / `OBC2`** | **770.0** | Reference cohort only |
+| **GRAND TOTAL UNIQUE COMBINED** | **15 systems** | **Explicit + Implicit** | **1,425.0 (1.425 µs)** | Exact-seed recoveries (`110.0 ns`) **not double-counted** |
+
+*Note:* During revision compute, `45` runs (`645.0 ns`, `805,000` frames) were executed (`535.0 ns` new explicit runs + `110.0 ns` exact-seed regenerations restoring truncated files inside the `890.0 ns` reference cohort).
 
 ---
 
-## Validation-Tuned 6-Paradigm Benchmark Across All 13 Proteins
+## Core Empirical Results Summary
 
-| Method Family | Validation (Replica 2) Grid | $Q_{\text{BHE}}$ MFPT Log-Err | $\dot{S}_{\text{irr}}$ Med. / Mean ($k_B$/ns/$d$) | Blind $\mathbf{D}$ Frob. Err | 13-Fold LOPO ($r_s$) | Direct Disorder / Cal. $S^2$ | Optimal Physical Regime |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Contact-Gated GENERIC (Ours)** | $r_c=0.65\text{ nm}, \beta_c \in [0, 0.5], \tau^*$ | **1.76 (Tie #1)** | **0.000 / 0.000 (13/13)** | **0.288 (#1 on 13/13)** | **+0.706 (#1)** | **+0.348 (#1)** / +0.255 | Full $d$-dim reversible OU + 1D GENERIC, hinges, allostery, LOPO |
-| **VAMP-2 Reversible MSM** | $k \in [20, 200], \tau \in [2, 50]\text{ ps}$ | 3.68 | **0.000** (0.79 non-rev) | N/A (discrete $k\times k$) | N/A (traj-only) | +0.307 / +0.307 | Coarse multi-basin populations & flux networks with long sampling |
-| **TICA Linear Langevin** | $r \in [3, 12], \tau \in [2, 20]\text{ ps}$ | 3.34 | **0.000** (Gaussian OU) | 1.759 | N/A (traj-only) | +0.145 / +0.145 | Optimal linear slow-subspace basis; underfits anharmonic barriers |
-| **Calibrated 1D Smoluchowski** | $M \in [20, 40], \tau^* \in [1, 100]\text{ ps}$ | **1.76 (Tie #1)** | **0.000** (1D exact) | 0.754 (diag null) | N/A (1D $Q$ only) | $-0.110$ / $-0.110$ | Fast, exact 1D barrier kinetics once reaction coordinate $Q$ is known |
-| **Unconstrained Basis/Poly SDE** | $B \in [1, 3], \lambda \in [10^{-4}, 10^{-1}]$ | 2.19 | **65.79 / 346.17** ($J_{\text{ss}} \ne 0$) | 0.497 | N/A (overfits fold) | +0.250 / +0.250 | Flexible drift regression, but violates detailed balance ($\dot{S}_{\text{irr}} \gg 0$) |
-| **Calibrated GNM / ENM** | $r_c \in [0.7, 1.5]\text{ nm}$ | N/A (harmonic) | **0.000** (static eq.) | N/A (unscaled $C_\alpha$) | +0.328 | +0.169 / **+0.378 (#1 cal.)** | $<0.2\text{ s}$ zero-MD crystal $B$-factors & linearly rescaled pooled $S^2$ |
+1. **Scalable Contact-Graph Cholesky Precision Estimation (Uniform Explicit Solvent, `d = 18 → 738`):**
+   - On held-out **Maltose-Binding Protein (`d = 738`)** at `τ = 1 ps`, contact-graph Cholesky (`r_c = 0.65 nm`) achieves `LL/d = +0.3010`, beating sequence-band (`+0.00149`, `[0.00141, 0.00158]`, `20/20` blocks, `3/3` folds), Ledoit–Wolf (`+0.01571`, `20/20`, `3/3`), Graphical LASSO (`+0.00471`, `20/20`), and regularized dense (`+0.00180`, `[0.00129, 0.00231]`, `19/20`, `3/3`; widening to `+0.01216`, `20/20` at `100 ps`), using **31× less memory** than dense/Ledoit–Wolf (`135.1` vs `4,255.0 KB`) and running **196× faster** than Graphical LASSO (`0.047` vs `9.161 s`).
+   - Competing baseline advantages reported plainly: BLAS-vectorized dense inversion runs faster at `d = 738` (`0.027 s`) and leads AdK `LL/d` (`+0.3099` vs `+0.3009`), Graphical LASSO achieves lower covariance Frobenius error on `d ≥ 64` (and fails with `Non SPD` on Chignolin `d = 18`), and Ledoit–Wolf/dense lead smaller proteins.
+2. **Matched-Window Explicit Scaling (`3 × 10 ns` & `3 × 20 ns`):**
+   - Cumulative `90%` variance scales nearly extensively (`r₉₀^cont ~ d^0.918`, `R² = 0.987`) while participation ratio grows sub-linearly (`PR ~ d^0.406`, `R² = 0.848`). Both remain invariant when truncating all `20 ns` systems to matched `3 × 10 ns` windows (`first_10ns`: `d^0.917`, `d^0.415`; `second_10ns`: `d^0.934`, `d^0.421`), with linear extensive extrapolation strongly beating sub-linear power laws across every window (`5.2%–11.8%` vs `21.7%–34.6%` excluding dialanine).
+3. **Combined HMR Control, Bounded-Well Decay & Continuous-Time OU Discrepancy:**
+   - Combined `4.0 fs + 1.5 amu HMR` vs `2.0 fs + 1.008 amu` controls on Chignolin & GB1 shift short-lag mobility by `≤ 2.1%` (`τ = 0.2–10 ps`; within `±5.2%` to `400 ps`, all 95% CIs bracket `1.0` for `τ ≥ 10 ps`).
+   - Bounded intrabasin confinement lowers apparent diffusivity `37.2×–255.5×` from `1` to `400 ps` in explicit `TIP3P-FB`. Exact continuous-time FDT OU increment covariance exhibits `21%–27%` trace attenuation already at `τ = 1 ps` and over-spreading at `5–100 ps` (`Tr(OU/MD) = 1.21–2.32` at `100 ps`), matching the dense-FDT OU comparator (`SI Proposition S2b`, `Table S5d`, `Fig. S8b`).
+4. **Experimental BMRB `¹⁵N S²`, Zero-Shot LOPO Transfer & Exploratory Apo Hinges:**
+   - Official deposited BMRB `S²` datasets (`6470`, `18116` at `1 bar / 273 K`, `18304`, `26619`): Ubiquitin `r_s = 0.60–0.68`, Lysozyme `0.33–0.44`, Barnase (implicit `GBn2`) GNM leads (`0.495`).
+   - Zero-shot static-PDB LOPO transfer across 10 explicit proteins: `r_s = 0.650` (mean per-protein), `0.597` (pooled); constant-null Spearman properly undefined (`OOS R² = -0.079`).
+   - Exploratory apo hinges with paired 5-residue block-bootstrap `ΔAUROC`: AdK pairs span zero; MBP DynDom exceeds PCA (`+0.157`, `p = 0.026`), ANM (`+0.442`, `p < 0.0005`), and sequence strain (`+0.360`, `p < 0.0005`).
 
 ---
 
-## Repository Structure
+## Reproducibility & Repository Layout
 
 ```text
-discovering-reduced-dynamical-laws-md/
-├── manuscripts/
-│   ├── MANUSCRIPT_GENERAL_V4.pdf       # Main JCTC Manuscript (8 pages, Figures 1–9, Tables 1–2)
-│   ├── MANUSCRIPT_GENERAL_V4.tex       # LaTeX source bound to 540 verified metrics macros
-│   ├── MANUSCRIPT_GENERAL_V4.docx      # Native editable Word manuscript
-│   ├── SI_APPENDIX_V4.pdf              # Comprehensive Supporting Information (20 pages, Tables S1–S15, Theorems S1–S7)
-│   └── SI_APPENDIX_V4.tex              # Supporting Information LaTeX source
-├── version4_godtier/
-│   ├── structures/                     # Curated atomic PDB coordinates (Chignolin 1UAO -> MBP 1OMP/1ANF)
-│   ├── manifests/                      # 45-chunk full 64-character SHA-256 trajectory manifest & provenance
-│   ├── sims/                           # Explicit TIP3P-FB PME & GBn2/OBC2 OpenMM 8.4/8.6 production runners
-│   ├── lib/                            # Toroidal dPCA+, sparse contact-graph Cholesky, GENERIC & NMR Jacobian library
-│   ├── analysis/                       # Automated scaling, NMR S2, LOPO, allostery, benchmark, & LaTeX/DOCX pipelines
-│   ├── results/                        # Machine-readable JSON evaluations, frozen SHA-256 locks, & v4_metrics_macros.tex
-│   └── figures/                        # Publication vector PDFs and 300-DPI PNG plates (Figures 1–9 & S1–S4)
-├── src/                                # Core analytical peptide & Kramers/GENERIC utilities
-├── data/                               # Reference peptide structures and lightweight benchmark summaries
-├── CITATION.cff                        # Citation metadata (v4.0.0)
-├── environment.yml                     # Conda/Python scientific environment specification
-└── LICENSE                             # MIT License
+manuscripts/JMM_REVISION_V6/
+  MANUSCRIPT_JMM_V6.pdf               # Clean 8-page revised manuscript (v.2.0)
+  SI_APPENDIX_JMM_V6.pdf              # 31-page Electronic Supplementary Material (Tables S1a–S13, Figs S1–S8)
+  RESPONSE_TO_REVIEWERS_JMM_V6.pdf    # Point-by-point response to Editor & Reviewers
+  SNAPP_PORTAL_ABSTRACT_ASCII.txt     # Pure 7-bit ASCII structured abstract (259 body words)
+  Fig1.png .. Fig8.png                # 600-DPI main manuscript figures
+
+version5_revision/
+  analysis/                           # v5_01..v5_09 + explicit extensions (zero hardcoded arrays)
+  data/bmrb/                          # Official SHA-256-verified BMRB JSON depositions
+  manifests/                          # SHA-256 run manifests for all 45 revision runs
+  results/                            # Verified JSON outputs consumed directly by manuscript & SI
+
+version6_revision/
+  analysis/v6_01_matched_10ns_and_paired_ci.py
+  analysis/v6_02_sensitivity_and_provenance.py
+  figures/build_v6_figures.py
+  scripts/build_si_v6_tex.py
+  scripts/make_highlighted_diff_v6.py
+  scripts/build_docx_and_md_v6.py
+  results/                            # Verified V6 JSON outputs (0 non-finite floats)
+  verify_all_provenance.py            # Automated end-to-end provenance & integrity verifier
 ```
+
+### Run End-to-End Automated Verification
+```bash
+python3 version6_revision/verify_all_provenance.py
+```
+
+Raw simulation trajectories (`*.npz` / `*.dcd`) are archived externally due to size; all trajectory SHA-256 checksums are recorded in `version5_revision/manifests/` and `SI Table S1b`.
 
 ---
 
-## Reproducibility & Quickstart
+## Citation & License
 
-### 1. Environment Setup
-```bash
-conda env create -f environment.yml
-conda activate reduced-md-laws
-```
-
-### 2. Verify SHA-256 Manifests, Regenerate Macros, & Compile Manuscripts
-All empirical tables, macro bindings (`version4_godtier/results/v4_metrics_macros.tex`), figures, and compiled PDFs can be audited and rebuilt directly from the verified JSON results:
-```bash
-# Regenerate all 540 verified LaTeX metrics macros & run 7 fail-closed audits from results/*.json
-python3 version4_godtier/analysis/r41_master_synthesis.py
-
-# Regenerate Supporting Information TeX and compile Main Manuscript + 19-page SI PDF
-python3 version4_godtier/analysis/generate_si_and_letters_tex.py
-python3 version4_godtier/analysis/build_latex_v4.py
-```
-
-### 3. Run Explicit-Solvent PME or Implicit-Solvent OpenMM Production Replicas
-```bash
-# Example: Explicit TIP3P-FB PME production ensembles (Lysozyme, DHFR, AdK, MBP)
-python3 version4_godtier/sims/run_explicit_pme_proteins.py --help
-```
-
----
-
-## Citation
-
-```bibtex
-@article{singh2026scalable,
-  title   = {Scalable Contact-Gated Stochastic Operators and Universal Reduction Laws for Macromolecular Protein Dynamics, Allostery, and Kinetics},
-  author  = {Singh, Mehardeep and Singh, Gurarpit},
-  journal = {Journal of Chemical Theory and Computation},
-  year    = {2026},
-  url     = {https://github.com/Mehardeep-Singh-GG/discovering-reduced-dynamical-laws-md}
-}
-```
-
-## License
-
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). If you use this code or verified dataset, please cite:
+> Singh M, Singh G (2026) *Scalable Contact-Gated Stochastic Operators for Macromolecular Backbone Dynamics in Explicit Solvent.* Journal of Molecular Modeling (Submission ID `e7854994-cf82-45b3-8e51-e9bd5fa6b0fb`, release `v6.0-jmm-revision`).

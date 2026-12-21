@@ -184,8 +184,8 @@ def main():
 
         # Non-local contact enrichment sensitivity across {0.65, 0.75, 0.85} nm
         res_idx = meta['all_res']
-        nonlocal = np.abs(res_idx[:, None] - res_idx[None, :]) >= 4
-        tri_nl = np.triu(nonlocal, k=1)
+        nonlocal_mask = np.abs(res_idx[:, None] - res_idx[None, :]) >= 4
+        tri_nl = np.triu(nonlocal_mask, k=1)
         enr_by_rc = {}
         for rc in CONTACT_CUTOFFS_NM:
             A_c = V5.contact_matrix_from_pdb(key, cutoff_nm=rc, min_seq_sep=4)

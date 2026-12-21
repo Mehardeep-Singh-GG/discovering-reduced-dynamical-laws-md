@@ -1,0 +1,662 @@
+{
+  "analysis": "v5_07_verified_bmrb_nmr_s2",
+  "provenance": "100% verbatim official BMRB API JSON depositions (zero hardcoded values). Hall & Fushman (2003) GB3-as-GB1 and non-order-parameter BMRB IDs 7280/4562/4939 completely removed.",
+  "benchmarks": {
+    "ubiquitin": {
+      "system_key": "ubiquitin",
+      "bmrb_id": "6470",
+      "bmrb_file_sha256": "76566f7004ed2f1bc054a581cbc4b7e624b1581e93aedab0b1690409df62c4a0",
+      "saveframe": "S2_parameters_1",
+      "citation": "Tjandra N, Feller SE, Pastor RW, Bax A (1995) J Am Chem Soc 117:12562-12566 (BMRB 6470, 300 K, pH 4.7)",
+      "solvent": "explicit_tip3pfb_v5",
+      "n_matched_full": 63,
+      "n_matched_core": 62,
+      "full_chain": {
+        "flank_diag": {
+          "n": 63,
+          "spearman_r": 0.5647,
+          "spearman_ci95": [
+            0.3528,
+            0.7272
+          ],
+          "spearman_p": 1.4325802146558863e-06,
+          "pearson_r": 0.6919,
+          "pearson_ci95": [
+            0.4138,
+            0.8318
+          ],
+          "pearson_p": 3.3807774150581737e-10
+        },
+        "intra_diag": {
+          "n": 63,
+          "spearman_r": 0.4939,
+          "spearman_ci95": [
+            0.2659,
+            0.6815
+          ],
+          "spearman_p": 3.8923616871385536e-05,
+          "pearson_r": 0.7063,
+          "pearson_ci95": [
+            0.4049,
+            0.8443
+          ],
+          "pearson_p": 1.0044302065829936e-10
+        },
+        "crankshaft_2x2": {
+          "n": 63,
+          "spearman_r": 0.5968,
+          "spearman_ci95": [
+            0.3934,
+            0.7678
+          ],
+          "spearman_p": 2.4337008549216037e-07,
+          "pearson_r": 0.7459,
+          "pearson_ci95": [
+            0.5072,
+            0.8859
+          ],
+          "pearson_p": 2.3056803611551232e-12
+        },
+        "direct_md_nh_s2": {
+          "n": 63,
+          "spearman_r": 0.6738,
+          "spearman_ci95": [
+            0.4655,
+            0.8179
+          ],
+          "spearman_p": 1.434560336802629e-09,
+          "pearson_r": 0.8046,
+          "pearson_ci95": [
+            0.6221,
+            0.8925
+          ],
+          "pearson_p": 1.947317578774058e-15
+        },
+        "gnm_rc075": {
+          "n": 63,
+          "spearman_r": 0.4876,
+          "spearman_ci95": [
+            0.2645,
+            0.6568
+          ],
+          "spearman_p": 5.0502818899238064e-05,
+          "pearson_r": 0.5049,
+          "pearson_ci95": [
+            0.3387,
+            0.6499
+          ],
+          "pearson_p": 2.442616065377361e-05
+        }
+      },
+      "structured_core_only": {
+        "flank_diag": {
+          "n": 62,
+          "spearman_r": 0.5432,
+          "spearman_ci95": [
+            0.3126,
+            0.7074
+          ],
+          "spearman_p": 5.060002304573785e-06,
+          "pearson_r": 0.5828,
+          "pearson_ci95": [
+            0.348,
+            0.7362
+          ],
+          "pearson_p": 6.699225084728609e-07
+        },
+        "intra_diag": {
+          "n": 62,
+          "spearman_r": 0.469,
+          "spearman_ci95": [
+            0.2239,
+            0.655
+          ],
+          "spearman_p": 0.00012044550261560428,
+          "pearson_r": 0.5785,
+          "pearson_ci95": [
+            0.3239,
+            0.7262
+          ],
+          "pearson_p": 8.47143920390984e-07
+        },
+        "crankshaft_2x2": {
+          "n": 62,
+          "spearman_r": 0.577,
+          "spearman_ci95": [
+            0.3718,
+            0.7387
+          ],
+          "spearman_p": 9.151876737039851e-07,
+          "pearson_r": 0.6131,
+          "pearson_ci95": [
+            0.4463,
+            0.7564
+          ],
+          "pearson_p": 1.1764360168875836e-07
+        },
+        "direct_md_nh_s2": {
+          "n": 62,
+          "spearman_r": 0.6578,
+          "spearman_ci95": [
+            0.4644,
+            0.8001
+          ],
+          "spearman_p": 6.28424438041407e-09,
+          "pearson_r": 0.7446,
+          "pearson_ci95": [
+            0.5706,
+            0.8438
+          ],
+          "pearson_p": 3.98093585704008e-12
+        },
+        "gnm_rc075": {
+          "n": 62,
+          "spearman_r": 0.4651,
+          "spearman_ci95": [
+            0.2415,
+            0.6397
+          ],
+          "spearman_p": 0.0001396914509234179,
+          "pearson_r": 0.4743,
+          "pearson_ci95": [
+            0.2816,
+            0.6273
+          ],
+          "pearson_p": 9.843866635525667e-05
+        }
+      }
+    },
+    "ubiquitin_bmrb18116": {
+      "system_key": "ubiquitin",
+      "bmrb_id": "18116",
+      "bmrb_file_sha256": "49e4301084099bf453f51e2370488f70df719196e34b15590b2f3e720d13f235",
+      "saveframe": "order_parameter_list_1",
+      "citation": "Fu Y, Kasinath V, Moorman VR, Nucci NV, Hilser VJ, Wand AJ (2012) J Am Chem Soc 134:8543-8550 (BMRB 18116, 1 bar)",
+      "solvent": "explicit_tip3pfb_v5",
+      "n_matched_full": 52,
+      "n_matched_core": 52,
+      "full_chain": {
+        "flank_diag": {
+          "n": 52,
+          "spearman_r": 0.5707,
+          "spearman_ci95": [
+            0.2886,
+            0.7718
+          ],
+          "spearman_p": 9.9971539850528e-06,
+          "pearson_r": 0.6279,
+          "pearson_ci95": [
+            0.3345,
+            0.8148
+          ],
+          "pearson_p": 6.25990878499163e-07
+        },
+        "intra_diag": {
+          "n": 52,
+          "spearman_r": 0.4761,
+          "spearman_ci95": [
+            0.1793,
+            0.7016
+          ],
+          "spearman_p": 0.00035981861423644077,
+          "pearson_r": 0.6278,
+          "pearson_ci95": [
+            0.3342,
+            0.7943
+          ],
+          "pearson_p": 6.310779550039667e-07
+        },
+        "crankshaft_2x2": {
+          "n": 52,
+          "spearman_r": 0.6773,
+          "spearman_ci95": [
+            0.465,
+            0.8188
+          ],
+          "spearman_p": 3.503544470679026e-08,
+          "pearson_r": 0.7641,
+          "pearson_ci95": [
+            0.6095,
+            0.8658
+          ],
+          "pearson_p": 4.3724641195101135e-11
+        },
+        "direct_md_nh_s2": {
+          "n": 52,
+          "spearman_r": 0.6366,
+          "spearman_ci95": [
+            0.3926,
+            0.829
+          ],
+          "spearman_p": 3.91301658417155e-07,
+          "pearson_r": 0.7203,
+          "pearson_ci95": [
+            0.4944,
+            0.8661
+          ],
+          "pearson_p": 1.7505505370023666e-09
+        },
+        "gnm_rc075": {
+          "n": 52,
+          "spearman_r": 0.4793,
+          "spearman_ci95": [
+            0.2311,
+            0.6917
+          ],
+          "spearman_p": 0.00032487172558091253,
+          "pearson_r": 0.4555,
+          "pearson_ci95": [
+            0.2355,
+            0.6603
+          ],
+          "pearson_p": 0.0006908537675606424
+        }
+      },
+      "structured_core_only": {
+        "flank_diag": {
+          "n": 52,
+          "spearman_r": 0.5707,
+          "spearman_ci95": [
+            0.2886,
+            0.7718
+          ],
+          "spearman_p": 9.9971539850528e-06,
+          "pearson_r": 0.6279,
+          "pearson_ci95": [
+            0.3345,
+            0.8148
+          ],
+          "pearson_p": 6.25990878499163e-07
+        },
+        "intra_diag": {
+          "n": 52,
+          "spearman_r": 0.4761,
+          "spearman_ci95": [
+            0.1793,
+            0.7016
+          ],
+          "spearman_p": 0.00035981861423644077,
+          "pearson_r": 0.6278,
+          "pearson_ci95": [
+            0.3342,
+            0.7943
+          ],
+          "pearson_p": 6.310779550039667e-07
+        },
+        "crankshaft_2x2": {
+          "n": 52,
+          "spearman_r": 0.6773,
+          "spearman_ci95": [
+            0.465,
+            0.8188
+          ],
+          "spearman_p": 3.503544470679026e-08,
+          "pearson_r": 0.7641,
+          "pearson_ci95": [
+            0.6095,
+            0.8658
+          ],
+          "pearson_p": 4.3724641195101135e-11
+        },
+        "direct_md_nh_s2": {
+          "n": 52,
+          "spearman_r": 0.6366,
+          "spearman_ci95": [
+            0.3926,
+            0.829
+          ],
+          "spearman_p": 3.91301658417155e-07,
+          "pearson_r": 0.7203,
+          "pearson_ci95": [
+            0.4944,
+            0.8661
+          ],
+          "pearson_p": 1.7505505370023666e-09
+        },
+        "gnm_rc075": {
+          "n": 52,
+          "spearman_r": 0.4793,
+          "spearman_ci95": [
+            0.2311,
+            0.6917
+          ],
+          "spearman_p": 0.00032487172558091253,
+          "pearson_r": 0.4555,
+          "pearson_ci95": [
+            0.2355,
+            0.6603
+          ],
+          "pearson_p": 0.0006908537675606424
+        }
+      }
+    },
+    "lysozyme": {
+      "system_key": "lysozyme",
+      "bmrb_id": "18304",
+      "bmrb_file_sha256": "b7c0de40daa684683566fa17912a4a7f84f55a25fce8f368ee0492c256ce3141",
+      "saveframe": "order_parameter_list_1",
+      "citation": "Moorman VR, Valentine KG, Wand AJ (2012) Protein Sci 21:1066-1073 (BMRB 18304, 308.15 K, pH 4.7)",
+      "solvent": "explicit_pme",
+      "n_matched_full": 122,
+      "n_matched_core": 118,
+      "full_chain": {
+        "flank_diag": {
+          "n": 122,
+          "spearman_r": 0.388,
+          "spearman_ci95": [
+            0.1969,
+            0.5373
+          ],
+          "spearman_p": 1.0059262856425031e-05,
+          "pearson_r": 0.3471,
+          "pearson_ci95": [
+            0.2371,
+            0.4867
+          ],
+          "pearson_p": 8.97552698689887e-05
+        },
+        "intra_diag": {
+          "n": 122,
+          "spearman_r": 0.4442,
+          "spearman_ci95": [
+            0.2855,
+            0.5773
+          ],
+          "spearman_p": 2.980163572126765e-07,
+          "pearson_r": 0.3019,
+          "pearson_ci95": [
+            0.2188,
+            0.4822
+          ],
+          "pearson_p": 0.0007254958006621214
+        },
+        "crankshaft_2x2": {
+          "n": 122,
+          "spearman_r": 0.3267,
+          "spearman_ci95": [
+            0.1482,
+            0.4865
+          ],
+          "spearman_p": 0.00023951760527000425,
+          "pearson_r": 0.3049,
+          "pearson_ci95": [
+            0.1539,
+            0.4543
+          ],
+          "pearson_p": 0.0006371740949733925
+        },
+        "direct_md_nh_s2": {
+          "n": 122,
+          "spearman_r": 0.4135,
+          "spearman_ci95": [
+            0.2272,
+            0.5632
+          ],
+          "spearman_p": 2.2044882217755995e-06,
+          "pearson_r": 0.5516,
+          "pearson_ci95": [
+            0.3908,
+            0.6736
+          ],
+          "pearson_p": 4.566507771286974e-11
+        },
+        "gnm_rc075": {
+          "n": 122,
+          "spearman_r": 0.3392,
+          "spearman_ci95": [
+            0.183,
+            0.4938
+          ],
+          "spearman_p": 0.00013236963209744981,
+          "pearson_r": 0.4649,
+          "pearson_ci95": [
+            0.2843,
+            0.6239
+          ],
+          "pearson_p": 6.873132319281165e-08
+        }
+      },
+      "structured_core_only": {
+        "flank_diag": {
+          "n": 118,
+          "spearman_r": 0.3456,
+          "spearman_ci95": [
+            0.1606,
+            0.51
+          ],
+          "spearman_p": 0.00012631654987748004,
+          "pearson_r": 0.3472,
+          "pearson_ci95": [
+            0.2101,
+            0.4884
+          ],
+          "pearson_p": 0.00011713111049386014
+        },
+        "intra_diag": {
+          "n": 118,
+          "spearman_r": 0.407,
+          "spearman_ci95": [
+            0.2352,
+            0.5646
+          ],
+          "spearman_p": 4.7875743482619935e-06,
+          "pearson_r": 0.3134,
+          "pearson_ci95": [
+            0.227,
+            0.474
+          ],
+          "pearson_p": 0.0005495914367384486
+        },
+        "crankshaft_2x2": {
+          "n": 118,
+          "spearman_r": 0.2849,
+          "spearman_ci95": [
+            0.0986,
+            0.4524
+          ],
+          "spearman_p": 0.0017696606411942482,
+          "pearson_r": 0.3158,
+          "pearson_ci95": [
+            0.1189,
+            0.4654
+          ],
+          "pearson_p": 0.0004946158763212243
+        },
+        "direct_md_nh_s2": {
+          "n": 118,
+          "spearman_r": 0.3725,
+          "spearman_ci95": [
+            0.1919,
+            0.5309
+          ],
+          "spearman_p": 3.270011690449184e-05,
+          "pearson_r": 0.4747,
+          "pearson_ci95": [
+            0.3038,
+            0.5979
+          ],
+          "pearson_p": 5.6213450495202936e-08
+        },
+        "gnm_rc075": {
+          "n": 118,
+          "spearman_r": 0.294,
+          "spearman_ci95": [
+            0.1234,
+            0.4508
+          ],
+          "spearman_p": 0.0012311119399577358,
+          "pearson_r": 0.3762,
+          "pearson_ci95": [
+            0.2104,
+            0.5231
+          ],
+          "pearson_p": 2.6888175900243695e-05
+        }
+      }
+    },
+    "barnase": {
+      "system_key": "barnase",
+      "bmrb_id": "26619",
+      "bmrb_file_sha256": "02d7e9396436905634ea6971697f872f86ee2ba83b1ddfb445728273f6be0a3d",
+      "saveframe": "order_parameter_list_1",
+      "citation": "Caro JA, Harpole KW, Kasinath V, Lim J, Granja J, ... Wand AJ (2017) Proc Natl Acad Sci USA 114:6563-6568 (BMRB 26619, 308.15 K, pH 6.2)",
+      "solvent": "implicit_gbn2",
+      "n_matched_full": 102,
+      "n_matched_core": 99,
+      "full_chain": {
+        "flank_diag": {
+          "n": 102,
+          "spearman_r": 0.3227,
+          "spearman_ci95": [
+            0.1442,
+            0.5025
+          ],
+          "spearman_p": 0.0009394259309098677,
+          "pearson_r": 0.2739,
+          "pearson_ci95": [
+            -0.048,
+            0.4701
+          ],
+          "pearson_p": 0.005350301824821393
+        },
+        "intra_diag": {
+          "n": 102,
+          "spearman_r": 0.2575,
+          "spearman_ci95": [
+            0.0715,
+            0.4457
+          ],
+          "spearman_p": 0.008971684640995143,
+          "pearson_r": 0.132,
+          "pearson_ci95": [
+            -0.0685,
+            0.346
+          ],
+          "pearson_p": 0.18605125460775043
+        },
+        "crankshaft_2x2": {
+          "n": 102,
+          "spearman_r": 0.3094,
+          "spearman_ci95": [
+            0.1255,
+            0.491
+          ],
+          "spearman_p": 0.0015573662788555707,
+          "pearson_r": 0.4403,
+          "pearson_ci95": [
+            0.0265,
+            0.699
+          ],
+          "pearson_p": 3.636023029867617e-06
+        },
+        "direct_md_nh_s2": {
+          "n": 102,
+          "spearman_r": 0.4114,
+          "spearman_ci95": [
+            0.2454,
+            0.5721
+          ],
+          "spearman_p": 1.7468611799655295e-05,
+          "pearson_r": 0.2853,
+          "pearson_ci95": [
+            0.1612,
+            0.4554
+          ],
+          "pearson_p": 0.003651613612331891
+        },
+        "gnm_rc075": {
+          "n": 102,
+          "spearman_r": 0.4947,
+          "spearman_ci95": [
+            0.333,
+            0.633
+          ],
+          "spearman_p": 1.2537294422269844e-07,
+          "pearson_r": 0.5763,
+          "pearson_ci95": [
+            0.3349,
+            0.7137
+          ],
+          "pearson_p": 2.3276803223840358e-10
+        }
+      },
+      "structured_core_only": {
+        "flank_diag": {
+          "n": 99,
+          "spearman_r": 0.3156,
+          "spearman_ci95": [
+            0.1032,
+            0.4857
+          ],
+          "spearman_p": 0.0014609065296838093,
+          "pearson_r": 0.2767,
+          "pearson_ci95": [
+            -0.0661,
+            0.4606
+          ],
+          "pearson_p": 0.00556125902809828
+        },
+        "intra_diag": {
+          "n": 99,
+          "spearman_r": 0.2783,
+          "spearman_ci95": [
+            0.0792,
+            0.4662
+          ],
+          "spearman_p": 0.005291956284496134,
+          "pearson_r": 0.1374,
+          "pearson_ci95": [
+            -0.0873,
+            0.3457
+          ],
+          "pearson_p": 0.1751796726484374
+        },
+        "crankshaft_2x2": {
+          "n": 99,
+          "spearman_r": 0.3006,
+          "spearman_ci95": [
+            0.1006,
+            0.4765
+          ],
+          "spearman_p": 0.0024992047086010026,
+          "pearson_r": 0.441,
+          "pearson_ci95": [
+            0.0248,
+            0.701
+          ],
+          "pearson_p": 4.898217580879515e-06
+        },
+        "direct_md_nh_s2": {
+          "n": 99,
+          "spearman_r": 0.4055,
+          "spearman_ci95": [
+            0.2289,
+            0.5577
+          ],
+          "spearman_p": 3.12962182288217e-05,
+          "pearson_r": 0.2813,
+          "pearson_ci95": [
+            0.1634,
+            0.4499
+          ],
+          "pearson_p": 0.004800270594517234
+        },
+        "gnm_rc075": {
+          "n": 99,
+          "spearman_r": 0.4851,
+          "spearman_ci95": [
+            0.302,
+            0.6268
+          ],
+          "spearman_p": 3.6044895952042436e-07,
+          "pearson_r": 0.5738,
+          "pearson_ci95": [
+            0.3334,
+            0.7172
+          ],
+          "pearson_p": 5.356544286277926e-10
+        }
+      }
+    }
+  }
+}

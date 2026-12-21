@@ -1,0 +1,1039 @@
+{
+  "n_total_ids_queried": 137,
+  "n_parsed": 130,
+  "n_errors": 0,
+  "n_matched": 10,
+  "matched_entries": [
+    {
+      "bmrb_id": "26619",
+      "title": "Amide/Methyl/Aromatic Chemical Shifts and Order Parameters of Free Barnase",
+      "year": "2015",
+      "doi": "",
+      "first_author": "Caro",
+      "entities": [
+        {
+          "name": "Barnase",
+          "length": 110,
+          "seq": "AQVINTFDGVADYLQTYHKLPDNYITKSEAQALGWVASKGNLADVAPGKSIGGDIFSNREGKLPGKSGRTWREADINYTS"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_parameter_list_1",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 157,
+          "n_valid_nh_s2": 102
+        }
+      ],
+      "matched_keys": [
+        "barnase"
+      ],
+      "total_nh_s2": 102,
+      "local_file": "version5_revision/data/bmrb/bmrb_26619.json",
+      "sha256": "02d7e9396436905634ea6971697f872f86ee2ba83b1ddfb445728273f6be0a3d"
+    },
+    {
+      "bmrb_id": "26620",
+      "title": "Amide/Methyl/Aromatic chemical shift and order parameter of Barnase-dCGAC",
+      "year": "2015",
+      "doi": "",
+      "first_author": "Caro",
+      "entities": [
+        {
+          "name": "Barnase",
+          "length": 110,
+          "seq": "AQVINTFDGVADYLQTYHKLPDNYITKSEAQALGWVASKGNLADVAPGKSIGGDIFSNREGKLPGKSGRTWREADINYTS"
+        },
+        {
+          "name": "DNA_dCGAC",
+          "length": 4,
+          "seq": "CGAC"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_parameter_list_1",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 149,
+          "n_valid_nh_s2": 95
+        }
+      ],
+      "matched_keys": [
+        "barnase"
+      ],
+      "total_nh_s2": 95,
+      "local_file": "version5_revision/data/bmrb/bmrb_26620.json",
+      "sha256": "61ef6a4103e1f4aad770d5d9d71803c020f36b7dbd792647964605b63a64c4b6"
+    },
+    {
+      "bmrb_id": "18304",
+      "title": "Order parameters for HEWL",
+      "year": "2012",
+      "doi": "",
+      "first_author": "Moorman",
+      "entities": [
+        {
+          "name": "HEWL",
+          "length": 129,
+          "seq": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPC"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_parameter_list_1",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 122,
+          "n_valid_nh_s2": 122
+        },
+        {
+          "name": "order_parameter_list_2",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 52,
+          "n_valid_nh_s2": 0
+        }
+      ],
+      "matched_keys": [
+        "lysozyme"
+      ],
+      "total_nh_s2": 122,
+      "local_file": "version5_revision/data/bmrb/bmrb_18304.json",
+      "sha256": "b7c0de40daa684683566fa17912a4a7f84f55a25fce8f368ee0492c256ce3141"
+    },
+    {
+      "bmrb_id": "18305",
+      "title": "Order parameters for HEWL-chitotriose",
+      "year": "2012",
+      "doi": "",
+      "first_author": "Moorman",
+      "entities": [
+        {
+          "name": "HEWL",
+          "length": 129,
+          "seq": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPC"
+        },
+        {
+          "name": "N-ACETYL-D-GLUCOSAMINE",
+          "length": 1,
+          "seq": "."
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_parameter_list_1",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 86,
+          "n_valid_nh_s2": 86
+        },
+        {
+          "name": "order_parameter_list_2",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 52,
+          "n_valid_nh_s2": 0
+        }
+      ],
+      "matched_keys": [
+        "lysozyme"
+      ],
+      "total_nh_s2": 86,
+      "local_file": "version5_revision/data/bmrb/bmrb_18305.json",
+      "sha256": "844d51536dd882bc617f9611fa2d066500ebefd94fa3e7b42b011c55c73d50ab"
+    },
+    {
+      "bmrb_id": "18116",
+      "title": "backbone and sidechain order parameters for ubiquitin at 1, 400, 800, 1200, 1600 and 2500 bar",
+      "year": "2011",
+      "doi": "",
+      "first_author": "Fu",
+      "entities": [
+        {
+          "name": "ubiquitin",
+          "length": 76,
+          "seq": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_parameter_list_1",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 52,
+          "n_valid_nh_s2": 52
+        },
+        {
+          "name": "order_parameter_list_2",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 40,
+          "n_valid_nh_s2": 0
+        },
+        {
+          "name": "order_parameter_list_3",
+          "sample_cond": "$sample_conditions_2",
+          "n_rows": 53,
+          "n_valid_nh_s2": 53
+        },
+        {
+          "name": "order_parameter_list_4",
+          "sample_cond": "$sample_conditions_2",
+          "n_rows": 40,
+          "n_valid_nh_s2": 0
+        },
+        {
+          "name": "order_parameter_list_5",
+          "sample_cond": "$sample_conditions_3",
+          "n_rows": 51,
+          "n_valid_nh_s2": 51
+        },
+        {
+          "name": "order_parameter_list_6",
+          "sample_cond": "$sample_conditions_3",
+          "n_rows": 40,
+          "n_valid_nh_s2": 0
+        },
+        {
+          "name": "order_parameter_list_7",
+          "sample_cond": "$sample_conditions_4",
+          "n_rows": 49,
+          "n_valid_nh_s2": 49
+        },
+        {
+          "name": "order_parameter_list_8",
+          "sample_cond": "$sample_conditions_4",
+          "n_rows": 40,
+          "n_valid_nh_s2": 0
+        },
+        {
+          "name": "order_parameter_list_9",
+          "sample_cond": "$sample_conditions_5",
+          "n_rows": 52,
+          "n_valid_nh_s2": 52
+        },
+        {
+          "name": "order_parameter_list_10",
+          "sample_cond": "$sample_conditions_5",
+          "n_rows": 40,
+          "n_valid_nh_s2": 0
+        },
+        {
+          "name": "order_parameter_list_11",
+          "sample_cond": "$sample_conditions_6",
+          "n_rows": 49,
+          "n_valid_nh_s2": 49
+        },
+        {
+          "name": "order_parameter_list_12",
+          "sample_cond": "$sample_conditions_6",
+          "n_rows": 40,
+          "n_valid_nh_s2": 0
+        }
+      ],
+      "matched_keys": [
+        "ubiquitin"
+      ],
+      "total_nh_s2": 306,
+      "local_file": "version5_revision/data/bmrb/bmrb_18116.json",
+      "sha256": "49e4301084099bf453f51e2370488f70df719196e34b15590b2f3e720d13f235"
+    },
+    {
+      "bmrb_id": "6470",
+      "title": "Rotational Diffusion Anisotropy of Human Ubiquitin from 15N NMR Relaxation",
+      "year": "2005",
+      "doi": "",
+      "first_author": "Tjandra",
+      "entities": [
+        {
+          "name": "Ubiquitin",
+          "length": 76,
+          "seq": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "S2_parameters_1",
+          "sample_cond": "$condition_1",
+          "n_rows": 63,
+          "n_valid_nh_s2": 63
+        },
+        {
+          "name": "S2_parameters_2",
+          "sample_cond": "$condition_1",
+          "n_rows": 63,
+          "n_valid_nh_s2": 63
+        }
+      ],
+      "matched_keys": [
+        "ubiquitin"
+      ],
+      "total_nh_s2": 126,
+      "local_file": "version5_revision/data/bmrb/bmrb_6470.json",
+      "sha256": "76566f7004ed2f1bc054a581cbc4b7e624b1581e93aedab0b1690409df62c4a0"
+    },
+    {
+      "bmrb_id": "7219",
+      "title": "NMR Data for the Human Ubiquitin-Conjugating Enzyme Variant hUev1a",
+      "year": "2006",
+      "doi": "",
+      "first_author": "Hau",
+      "entities": [
+        {
+          "name": "hUev1a",
+          "length": 170,
+          "seq": "MPGEVQASYLKSQSKLSDEGRLEPRKFHCKGVKVPRNFRLLEELEEGQKGVGDGTVSWGLEDDEDMTLTRWTGMIIGPPR"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_param_list_1",
+          "sample_cond": "$conditions_1",
+          "n_rows": 111,
+          "n_valid_nh_s2": 111
+        }
+      ],
+      "matched_keys": [
+        "ubiquitin"
+      ],
+      "total_nh_s2": 111,
+      "local_file": "version5_revision/data/bmrb/bmrb_7219.json",
+      "sha256": "e3c37526e8cdf0bd6d712bcfc01288f26e2f6786e888688df466fc0c0f37dc4a"
+    },
+    {
+      "bmrb_id": "4245",
+      "title": "Assessing Potential Bias in the Determination of Rotational Correlation Times of  Proteins by NMR Relaxation",
+      "year": "1998",
+      "doi": "",
+      "first_author": "Wishart",
+      "entities": [
+        {
+          "name": "ubiquitin",
+          "length": 76,
+          "seq": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "S2_parameters",
+          "sample_cond": "$sample_conditions_one",
+          "n_rows": 51,
+          "n_valid_nh_s2": 51
+        }
+      ],
+      "matched_keys": [
+        "ubiquitin"
+      ],
+      "total_nh_s2": 51,
+      "local_file": "version5_revision/data/bmrb/bmrb_4245.json",
+      "sha256": "c5d4205c0e3b922172dde71eca06cc6fa88db668caffa6d9c3e29b8df9e76a3b"
+    },
+    {
+      "bmrb_id": "15097",
+      "title": "Dynamics and Calcium-Dependent Actin Bundling by the two Carboxy Terminal Domains of Villin",
+      "year": "2007",
+      "doi": "",
+      "first_author": "Smirnov",
+      "entities": [
+        {
+          "name": "D6-HP",
+          "length": 208,
+          "seq": "PRLFECSNKTGRFLATEIVDFTQDDLDENDVYLLDTWDQIFFWIGKGANESEKEAAAETAQEYLRSHPGSRDLDTPIIVV"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_param_list_1",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 107,
+          "n_valid_nh_s2": 107
+        }
+      ],
+      "matched_keys": [
+        "villin"
+      ],
+      "total_nh_s2": 107,
+      "local_file": "version5_revision/data/bmrb/bmrb_15097.json",
+      "sha256": "56c3e5c6a4531a2ad88bca2c63ad00208c3a3e70fc22f26d34949244b25d7798"
+    },
+    {
+      "bmrb_id": "18971",
+      "title": "Structure and dynamics of a human Nedd4 WW domain-ENaC complex",
+      "year": "2013",
+      "doi": "",
+      "first_author": "Bobby",
+      "entities": [
+        {
+          "name": "Nedd4_WW3*_domain",
+          "length": 43,
+          "seq": "GSMEQGFLPKGWEVRHAPNGRPFFIDHNTKTTTWEDPRLKIPA"
+        },
+        {
+          "name": "alpha_ENaC_PY_peptide",
+          "length": 11,
+          "seq": "TAPPPAYATLG"
+        }
+      ],
+      "op_lists": [
+        {
+          "name": "order_parameter_list_1",
+          "sample_cond": "$sample_conditions_1",
+          "n_rows": 34,
+          "n_valid_nh_s2": 33
+        }
+      ],
+      "matched_keys": [
+        "wwdomain"
+      ],
+      "total_nh_s2": 33,
+      "local_file": "version5_revision/data/bmrb/bmrb_18971.json",
+      "sha256": "e40178766ae7f0ce1cac695122cafcdee71e79b3586a21adb788cf902686098d"
+    }
+  ],
+  "all_titles": [
+    {
+      "bmrb_id": "4245",
+      "title": "Assessing Potential Bias in the Determination of Rotational Correlation Times of  Proteins by NMR Relaxation",
+      "total_nh_s2": 51
+    },
+    {
+      "bmrb_id": "4267",
+      "title": "Chemical shift assignments, 3JHNHA coupling constants and secondary structure of  HNGAL (Human Neutrophil Gelatinase-Ass",
+      "total_nh_s2": 147
+    },
+    {
+      "bmrb_id": "4364",
+      "title": "Dynamics of Stromelysin/Inhibitor Interactions Studied by 15N NMR Relaxation  Measurements: Comparison of Ligand Binding",
+      "total_nh_s2": 138
+    },
+    {
+      "bmrb_id": "4365",
+      "title": "Dynamics of Stromelysin/Inhibitor Interactions Studied by 15N NMR Relaxation  Measurements: Comparison of Ligand Binding",
+      "total_nh_s2": 141
+    },
+    {
+      "bmrb_id": "4366",
+      "title": "Dynamics of Stromelysin/Inhibitor Interactions Studied by 15N NMR Relaxation  Measurements: Comparison of Ligand Binding",
+      "total_nh_s2": 145
+    },
+    {
+      "bmrb_id": "4390",
+      "title": "Backbone dynamics of the human CC-chemokine eotaxin",
+      "total_nh_s2": 57
+    },
+    {
+      "bmrb_id": "4689",
+      "title": "NMR Studies of the Backbone Flexibility and Structure of Human Growth Hormone: a Comparison of High and Low pH Conformat",
+      "total_nh_s2": 237
+    },
+    {
+      "bmrb_id": "4970",
+      "title": "NMR Relaxation data for Protein Calmodulin in complex with the smooth muscle  myosin light chain kinase calmodulin bindi",
+      "total_nh_s2": 430
+    },
+    {
+      "bmrb_id": "5153",
+      "title": "Backbone dynamics of the N-TIMP-1 bound to MMP-3 catalytic domain",
+      "total_nh_s2": 86
+    },
+    {
+      "bmrb_id": "5154",
+      "title": "Backbone dynamics of free N-TIMP-1 in solution",
+      "total_nh_s2": 102
+    },
+    {
+      "bmrb_id": "5330",
+      "title": "Backbone relaxation data of rat apo cellular retinol-binding protein type I  (CRBP-I)",
+      "total_nh_s2": 89
+    },
+    {
+      "bmrb_id": "5331",
+      "title": "Backbone relaxation data of rat holo cellular retinol-binding protein type I  (CRBP-I)",
+      "total_nh_s2": 118
+    },
+    {
+      "bmrb_id": "5548",
+      "title": "Bovine Pancreatic Polypeptide (bPP) undergoes significant changes in  conformation and dynamics upon binding to DPC mice",
+      "total_nh_s2": 57
+    },
+    {
+      "bmrb_id": "5549",
+      "title": "Neuropeptide Y5-Receptor II: Solution Structure and Dynamics of  [31Ala,32Pro]-NPY",
+      "total_nh_s2": 28
+    },
+    {
+      "bmrb_id": "5550",
+      "title": "Structure and Dynamics of Micelle-bound Neuropeptide Y: Comparison with  unligated NPY and Implications for Receptor Sel",
+      "total_nh_s2": 27
+    },
+    {
+      "bmrb_id": "5808",
+      "title": "Chemical shift assignments and relaxation parameters for the PAH2 domain of  mSin3B bound to an extended SID of Mad1",
+      "total_nh_s2": 77
+    },
+    {
+      "bmrb_id": "5841",
+      "title": "15N T1 and T2 relaxation rates, 1H{15N} NOE, and Hydrogen/Deuterium exchange  data of kinase-interacting FHA domain of A",
+      "total_nh_s2": 104
+    },
+    {
+      "bmrb_id": "5991",
+      "title": "Backbone and Sidechain 1H, 13C, and 15N Chemical Shift Assignments and Backbone  15N Relaxation Parameters for Murine Et",
+      "total_nh_s2": 124
+    },
+    {
+      "bmrb_id": "6243",
+      "title": "NMR Relaxation data for Protein Azurin from Pseudomonas aeruginosa",
+      "total_nh_s2": 230
+    },
+    {
+      "bmrb_id": "6466",
+      "title": "Internal Dynamics of Human Ubiquitin Revealed by 13C-Relaxation Studies of  Randomly Fractionally Labeled Protein",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "6470",
+      "title": "Rotational Diffusion Anisotropy of Human Ubiquitin from 15N NMR Relaxation",
+      "total_nh_s2": 126
+    },
+    {
+      "bmrb_id": "6474",
+      "title": "The 15N relaxation data and backbone dynamics results of CLV1 pT868 bound KI-FHA  from KAPP",
+      "total_nh_s2": 101
+    },
+    {
+      "bmrb_id": "6577",
+      "title": "Solution structure of the C1-subdomain of Bacillus stearothermophilus translation initiation factor IF2",
+      "total_nh_s2": 67
+    },
+    {
+      "bmrb_id": "6838",
+      "title": "1H, 13C and 15N backbone resonance assignment for PSE-4, a 29.5 kDa class A  beta-lactamase from Pseudomonas aeruginosa",
+      "total_nh_s2": 228
+    },
+    {
+      "bmrb_id": "7126",
+      "title": "1H,13C and 15N resonance assignments of barnase-barstar complex NMR deuterium methyl relaxation data for free barnase an",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "7139",
+      "title": "1H,13C and 15N resonance assignments of barnase-barstar complex NMR deuterium methyl relaxation data for free barnase an",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "7219",
+      "title": "NMR Data for the Human Ubiquitin-Conjugating Enzyme Variant hUev1a",
+      "total_nh_s2": 111
+    },
+    {
+      "bmrb_id": "11080",
+      "title": "3D structure of Pin from the psychrophilic archeon Cenarcheaum symbiosum (CsPin)",
+      "total_nh_s2": 74
+    },
+    {
+      "bmrb_id": "15097",
+      "title": "Dynamics and Calcium-Dependent Actin Bundling by the two Carboxy Terminal Domains of Villin",
+      "total_nh_s2": 107
+    },
+    {
+      "bmrb_id": "15144",
+      "title": "Side-chain relaxation in SH3 domain from alpha-spectrin measured at multiple temperatures",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "15183",
+      "title": "Backbone and side-chain methyl order parameters and effective correlation times for calmodulin in complex with CaMKKalph",
+      "total_nh_s2": 134
+    },
+    {
+      "bmrb_id": "15184",
+      "title": "backbone and side chain methly order parameters and correlation times for calmodulin in complex with the eNOS peptide",
+      "total_nh_s2": 138
+    },
+    {
+      "bmrb_id": "15185",
+      "title": "backbone and side chain methly order parameters and correlation times for calmodulin in complex with the eNOS peptide",
+      "total_nh_s2": 133
+    },
+    {
+      "bmrb_id": "15186",
+      "title": "backbone and side chain methly order parameters and correlation times for calmodulin in complex with the smMLCK peptide",
+      "total_nh_s2": 105
+    },
+    {
+      "bmrb_id": "15187",
+      "title": "Backbone and side-chain methyl order parameters and effective correlation times for calmodulin in complex with Phosphodi",
+      "total_nh_s2": 128
+    },
+    {
+      "bmrb_id": "15188",
+      "title": "backbone and side chain methly order parameters and correlation times for calcium-saturated calmodulin",
+      "total_nh_s2": 82
+    },
+    {
+      "bmrb_id": "15191",
+      "title": "backbone and sidechain order parameters for CaM-nNOSp",
+      "total_nh_s2": 131
+    },
+    {
+      "bmrb_id": "15230",
+      "title": "1H, 13C and 15N resonance assignments for the small GTPase RalB in its active conformation",
+      "total_nh_s2": 127
+    },
+    {
+      "bmrb_id": "15445",
+      "title": "15N relaxation and H/D exchange analysis of 15.5K free in solution",
+      "total_nh_s2": 95
+    },
+    {
+      "bmrb_id": "15451",
+      "title": "GABPa OST domain",
+      "total_nh_s2": 77
+    },
+    {
+      "bmrb_id": "15536",
+      "title": "Solution structure of Engrailed homeodomain WT",
+      "total_nh_s2": 58
+    },
+    {
+      "bmrb_id": "15562",
+      "title": "Solution Structure of S. cerevisiae PDCD5-like Protein Ymr074cp",
+      "total_nh_s2": 43
+    },
+    {
+      "bmrb_id": "16392",
+      "title": "NMR relaxation data for the beta-lactamase TEM-1",
+      "total_nh_s2": 182
+    },
+    {
+      "bmrb_id": "16917",
+      "title": "Receiver domain of sensor histidine kinase CKI1RD of Arabidopsis thaliana",
+      "total_nh_s2": 94
+    },
+    {
+      "bmrb_id": "16918",
+      "title": "Mg(2+)-bound receiver domain of sensor histidine kinase CKI1RD of Arabidopsis thaliana",
+      "total_nh_s2": 96
+    },
+    {
+      "bmrb_id": "16925",
+      "title": "Ligand Induced Changes in FKBP12 ps-ns Dynamics: The Free Enzyme",
+      "total_nh_s2": 86
+    },
+    {
+      "bmrb_id": "16931",
+      "title": "Ligand Induced Changes in FKBP12 ps-ns Dynamics: The Rapamycin-Bound Enzyme",
+      "total_nh_s2": 81
+    },
+    {
+      "bmrb_id": "16933",
+      "title": "Ligand Induced Changes in FKBP12 ps-ns Dynamics: FKBP12 in complex with rapamycin and the FRB domain from mTOR",
+      "total_nh_s2": 88
+    },
+    {
+      "bmrb_id": "17010",
+      "title": "Backbone Amide relaxation parameters for wild-type Tryptophan Repressor",
+      "total_nh_s2": 61
+    },
+    {
+      "bmrb_id": "17012",
+      "title": "Backbone Amide relaxation parameters for mutant L75F Tryptophan Repressor",
+      "total_nh_s2": 88
+    },
+    {
+      "bmrb_id": "17013",
+      "title": "Backbone Amide relaxation parameters for mutant A77V Tryptophan Repressor",
+      "total_nh_s2": 82
+    },
+    {
+      "bmrb_id": "17041",
+      "title": "Backbone dynamics of Tryptophan repressor protein in holo-form",
+      "total_nh_s2": 72
+    },
+    {
+      "bmrb_id": "17046",
+      "title": "Backbone dynamics of Tryptophan repressor L75F mutant protein in holo-form",
+      "total_nh_s2": 81
+    },
+    {
+      "bmrb_id": "17047",
+      "title": "Backbone dynamics of Tryptophan repressor A77V mutant protein in holo-form",
+      "total_nh_s2": 79
+    },
+    {
+      "bmrb_id": "17069",
+      "title": "Backbone dynamics of E73 from SSV-RH",
+      "total_nh_s2": 57
+    },
+    {
+      "bmrb_id": "17226",
+      "title": "1H, 15N, and 13C chemical shift assignments, and 15N dynamics for trHbN-cyanomet from M. tuberculosis",
+      "total_nh_s2": 101
+    },
+    {
+      "bmrb_id": "17246",
+      "title": "Solution structure of the Streptococcus pneumoniae RrgB pilus backbone D1 domain",
+      "total_nh_s2": 150
+    },
+    {
+      "bmrb_id": "17306",
+      "title": "NRC consensus ankyrin repeat protein backbone and sidechain assignments",
+      "total_nh_s2": 85
+    },
+    {
+      "bmrb_id": "18116",
+      "title": "backbone and sidechain order parameters for ubiquitin at 1, 400, 800, 1200, 1600 and 2500 bar",
+      "total_nh_s2": 306
+    },
+    {
+      "bmrb_id": "18251",
+      "title": "Cdc42Hs-GMPPCP Complex",
+      "total_nh_s2": 133
+    },
+    {
+      "bmrb_id": "18252",
+      "title": "Cdc42Hs-GMPPCP-PBD46 Complex",
+      "total_nh_s2": 108
+    },
+    {
+      "bmrb_id": "18304",
+      "title": "Order parameters for HEWL",
+      "total_nh_s2": 122
+    },
+    {
+      "bmrb_id": "18305",
+      "title": "Order parameters for HEWL-chitotriose",
+      "total_nh_s2": 86
+    },
+    {
+      "bmrb_id": "18388",
+      "title": "Solution structure, dynamics and binding studies of CtCBM11",
+      "total_nh_s2": 156
+    },
+    {
+      "bmrb_id": "18389",
+      "title": "Solution structure, dynamics and binding studies of CtCBM11",
+      "total_nh_s2": 149
+    },
+    {
+      "bmrb_id": "18477",
+      "title": "NMR dynamics in the C-terminal globular domain of oligosaccharyltransferase",
+      "total_nh_s2": 130
+    },
+    {
+      "bmrb_id": "18758",
+      "title": "Refined solution structure and dynamics of First Catalytic Cysteine Half-domain from mouse E1 enzyme",
+      "total_nh_s2": 71
+    },
+    {
+      "bmrb_id": "18971",
+      "title": "Structure and dynamics of a human Nedd4 WW domain-ENaC complex",
+      "total_nh_s2": 33
+    },
+    {
+      "bmrb_id": "19388",
+      "title": "The Apo-structure of the Low Molecular Weight Protein-tyrosine Phosphatase A (MptpA) from Mycobacterium tuberculosis All",
+      "total_nh_s2": 119
+    },
+    {
+      "bmrb_id": "25025",
+      "title": "Conformational Plasticity Surrounding the Active Site of NADH Oxidase from Thermus thermophilus",
+      "total_nh_s2": 216
+    },
+    {
+      "bmrb_id": "25727",
+      "title": "1H, 13C, and 15N Chemical Shift Assignments for Histamine-Binding Protein (D24R) bound to histamine",
+      "total_nh_s2": 133
+    },
+    {
+      "bmrb_id": "25728",
+      "title": "1H, 13C, and 15N Chemical Shift Assignments for Histamine-Binding Protein (D24R) apo",
+      "total_nh_s2": 140
+    },
+    {
+      "bmrb_id": "25852",
+      "title": "Structure and 15N relaxation data of Calmodulin bound to the endothelial Nitric Oxide Synthase Calmodulin Binding Domain",
+      "total_nh_s2": 125
+    },
+    {
+      "bmrb_id": "26503",
+      "title": "A 13C Labeling Strategy Reveals a Range of Aromatic Side Chain    Motion in Calmodulin",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "26504",
+      "title": "A Dynamic Pharmacophore Drives the Interaction between Psalmotoxin-1 and the Putative Drug Target Acid-Sensing Ion Chann",
+      "total_nh_s2": 31
+    },
+    {
+      "bmrb_id": "26505",
+      "title": "13C NMR Relaxation Studies of RNA Base and Ribose Nuclei Reveal a Complex Pattern of Motions in the RNA Binding Site for",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "26506",
+      "title": "Analysis of 15N-1H NMR Relaxation in Proteins by a Combined Experimental and Molecular Dynamics Simulation Approach:  Pi",
+      "total_nh_s2": 68
+    },
+    {
+      "bmrb_id": "26507",
+      "title": "Whole-Body Rocking Motion of a Fusion Peptide in Lipid Bilayers from   Size-Dispersed 15N NMR Relaxation",
+      "total_nh_s2": 105
+    },
+    {
+      "bmrb_id": "26510",
+      "title": "The Sortase A Enzyme That Attaches Proteins to the Cell Wall of Bacillus anthracis Contains an Unusual Active Site Archi",
+      "total_nh_s2": 91
+    },
+    {
+      "bmrb_id": "26511",
+      "title": "Anisotropic rotational diffusion of perdeuterated HIV protease from 15N NMR relaxation measurements at two magnetic fiel",
+      "total_nh_s2": 461
+    },
+    {
+      "bmrb_id": "26513",
+      "title": "The Apo-structure of the Low Molecular Weight Protein-tyrosine Phosphatase A (MptpA) from Mycobacterium tuberculosis All",
+      "total_nh_s2": 119
+    },
+    {
+      "bmrb_id": "26514",
+      "title": "Temperature Dependence of Molecular Interactions Involved in Defining Stability of Glutamine Binding Protein and Its Com",
+      "total_nh_s2": 2673
+    },
+    {
+      "bmrb_id": "26619",
+      "title": "Amide/Methyl/Aromatic Chemical Shifts and Order Parameters of Free Barnase",
+      "total_nh_s2": 102
+    },
+    {
+      "bmrb_id": "26620",
+      "title": "Amide/Methyl/Aromatic chemical shift and order parameter of Barnase-dCGAC",
+      "total_nh_s2": 95
+    },
+    {
+      "bmrb_id": "26667",
+      "title": "Backbone and side chain order parameters for calcium-bound calmodulin (E84K)",
+      "total_nh_s2": 92
+    },
+    {
+      "bmrb_id": "26670",
+      "title": "order parameters for the CaM(E84K):nNOS(p) complex",
+      "total_nh_s2": 96
+    },
+    {
+      "bmrb_id": "26710",
+      "title": "Relaxation and model-free data from beta-2-microglobulin and the heavy chain of HLA-B*27:05 in complex with the peptide ",
+      "total_nh_s2": 228
+    },
+    {
+      "bmrb_id": "26711",
+      "title": "Relaxation and model-free data from beta-2-microglobulin and the heavy chain of HLA-B*27:05 in complex with the peptide ",
+      "total_nh_s2": 223
+    },
+    {
+      "bmrb_id": "26712",
+      "title": "Relaxation and model-free data from beta-2-microglobulin and the heavy chain of HLA-B*27:09 in complex with the peptide ",
+      "total_nh_s2": 227
+    },
+    {
+      "bmrb_id": "26713",
+      "title": "Relaxation and model-free data from beta-2-microglobulin and the heavy chain of HLA-B*27:09 in complex with the peptide ",
+      "total_nh_s2": 229
+    },
+    {
+      "bmrb_id": "26714",
+      "title": "Relaxation and model-free data from human beta-2-microglobulin",
+      "total_nh_s2": 54
+    },
+    {
+      "bmrb_id": "26779",
+      "title": "Human Cdc25B complete catalytic domain: backbone assignments (1H, 13CA, 13CB, 13C', 15N), 15N relaxation times (T1 and T",
+      "total_nh_s2": 80
+    },
+    {
+      "bmrb_id": "26959",
+      "title": "side-chain methyl order parameters, stereospecific resonance assignments, and relaxation rates for apo CzrA",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "26983",
+      "title": "HBP(D24R)-Histamine-Seratonin methyl and amide order parameters",
+      "total_nh_s2": 131
+    },
+    {
+      "bmrb_id": "27011",
+      "title": "Relaxation data for sigma1.1 from Bacillus subtilis",
+      "total_nh_s2": 76
+    },
+    {
+      "bmrb_id": "27028",
+      "title": "side-chain methyl order parameters, stereospecific resonance assignments, and relaxation rates for Zn(II) CzrA",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "27447",
+      "title": "Backbone and side-chain methyl relaxation rates, methyl order parameters, and stereospecific resonance assignments for Z",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "27448",
+      "title": "Backbone and side-chain methyl relaxation rates, methyl order parameters, and stereospecific resonance assignments for a",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "27455",
+      "title": "side-chain methyl order parameters for apo CzrA L34A mutant at 25C-40C",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "27459",
+      "title": "side-chain methyl order parameters for Zn(II)-bound CzrA L34A mutant at 25C-40C",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "27465",
+      "title": "Sensory rhodopsin II has distinct fast internal motion and residual conformational entropy",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "27646",
+      "title": "Full assignment of 13C,15N-labeled oncogenic mutant human KRas4B-G12C(1-169) bound to GDP at physiological pH",
+      "total_nh_s2": 154
+    },
+    {
+      "bmrb_id": "27721",
+      "title": "Backbone, methyl and Arg Ne chemical shift assignments, relaxation data and order parameters of Galectin-3 bound to S",
+      "total_nh_s2": 94
+    },
+    {
+      "bmrb_id": "27722",
+      "title": "Backbone, methyl and Arg Ne chemical shift assignments, relaxation data and order parameters of Galectin-3 bound to R",
+      "total_nh_s2": 101
+    },
+    {
+      "bmrb_id": "27888",
+      "title": "BlaC in free form",
+      "total_nh_s2": 213
+    },
+    {
+      "bmrb_id": "27890",
+      "title": "BlaC in bound to clavulanic acid",
+      "total_nh_s2": 182
+    },
+    {
+      "bmrb_id": "27929",
+      "title": "BlaC bound to avibactam",
+      "total_nh_s2": 224
+    },
+    {
+      "bmrb_id": "34990",
+      "title": "Solution structure of the Homer1 EVH1 domain",
+      "total_nh_s2": 85
+    },
+    {
+      "bmrb_id": "50001",
+      "title": "Solution structure of protein ARR_CleD in complex with c-di-GMP",
+      "total_nh_s2": 30
+    },
+    {
+      "bmrb_id": "50212",
+      "title": "Backbone 1H, 13C and 15N resonance assignments of 116 kDa Mycobacterium tuberculosis inorganic pyrophosphatase hexamer",
+      "total_nh_s2": 136
+    },
+    {
+      "bmrb_id": "50283",
+      "title": "Backbone and methyl chemical shift assignments, relaxation data and order parameters of Galectin-3C in complex with meta",
+      "total_nh_s2": 116
+    },
+    {
+      "bmrb_id": "50284",
+      "title": "Backbone and methyl chemical shift assignments, relaxation data and order parameters of Galectin-3C in complex with para",
+      "total_nh_s2": 116
+    },
+    {
+      "bmrb_id": "50285",
+      "title": "Backbone and methyl chemical shift assignments, relaxation data and order parameters of Galectin-3C in complex with orth",
+      "total_nh_s2": 116
+    },
+    {
+      "bmrb_id": "50297",
+      "title": "ScCM:Apo state, ScCM:YY state, and ScCM:WW state methyl axis order paramaters for Ile and Thr residues.",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "51413",
+      "title": "Bromodomain Interactions with Acetylated Histone 4 Peptides in the Tandem Domain BRD4 -- Effects on Domain Dynamics and ",
+      "total_nh_s2": 71
+    },
+    {
+      "bmrb_id": "51414",
+      "title": "Bromodomain Interactions with Acetylated Histone 4 Peptides in the Tandem Domain BRD4 -- Effects on Domain Dynamics and ",
+      "total_nh_s2": 97
+    },
+    {
+      "bmrb_id": "51415",
+      "title": "Bromodomain Interactions with Acetylated Histone 4 Peptides in the Tandem Domain BRD4 -- Effects on Domain Dynamics and ",
+      "total_nh_s2": 79
+    },
+    {
+      "bmrb_id": "51416",
+      "title": "Bromodomain Interactions with Acetylated Histone 4 Peptides in the Tandem Domain BRD4 -- Effects on Domain Dynamics and ",
+      "total_nh_s2": 105
+    },
+    {
+      "bmrb_id": "51417",
+      "title": "Bromodomain Interactions with Acetylated Histone 4 Peptides in the Tandem Domain BRD4 -- Effects on Domain Dynamics and ",
+      "total_nh_s2": 90
+    },
+    {
+      "bmrb_id": "51418",
+      "title": "Bromodomain Interactions with Acetylated Histone 4 Peptides in the Tandem Domain BRD4 -- Effects on Domain Dynamics and ",
+      "total_nh_s2": 76
+    },
+    {
+      "bmrb_id": "51684",
+      "title": "Backbone 1H, 13C and 15N Chemical Shift Assignments and Relaxation Parameters for USP14-Ubl domain",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "51685",
+      "title": "Backbone 1H, 13C and 15N Chemical Shift Assignments and Relaxation Parameters for Ubl domain and Linker in Full-length U",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "51922",
+      "title": "Order parameters of Ile d-, Leu d-, and Val g-methyl groups, and assignment of Ile d-methyl groups of prazosin-bound a1B",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "51923",
+      "title": "Order parameters of Ile d-, Leu d-, and Val g-methyl groups, and assignment of Ile d-methyl groups of tamsulosin-bound a",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "51924",
+      "title": "Order parameters of Ile d-, Leu d-, and Val g-methyl groups, and assignment of Ile d-methyl groups of r-TIA-bound a1B-AR",
+      "total_nh_s2": 0
+    },
+    {
+      "bmrb_id": "52154",
+      "title": "Endo-b-1,4-xylanase (Xylanase A) WT from Bacillus subtilis Lipari-Szabo order parameters and relaxation data",
+      "total_nh_s2": 169
+    },
+    {
+      "bmrb_id": "52155",
+      "title": "Endo-b-1,4-xylanase (Xylanase A) D11F/R122D double mutant from Bacillus subtilis Lipari-Szabo order parameters and relax",
+      "total_nh_s2": 155
+    },
+    {
+      "bmrb_id": "52908",
+      "title": "Experimental and calculated dynamic data for spr1226",
+      "total_nh_s2": 289
+    },
+    {
+      "bmrb_id": "53479",
+      "title": "Resonance assignment and dynamics of the M65I mutant Homer1 EVH1 domain",
+      "total_nh_s2": 83
+    },
+    {
+      "bmrb_id": "53480",
+      "title": "Resonance assignment and dynamics of the S97L mutant Homer1 EVH1 domain",
+      "total_nh_s2": 81
+    }
+  ]
+}

@@ -27,10 +27,31 @@ import v5_lib as V5
 CANONICAL_GRIDS = dict(
     contact_cutoff_primary_nm=0.65,
     contact_cutoff_sensitivity_nm=[0.65, 0.75, 0.85],
+    v5_sparse_precision=dict(
+        r_c_nm=0.65,
+        sensitivity_nm=[0.65, 0.75, 0.85],
+        ridge_lam=0.05,
+        graphical_lasso_alpha=0.02,
+        train_split='Rep 1+2 pooled (subsampled to 10,000 frames)',
+        test_split='Held-out Rep 3 (all frames)',
+    ),
     msm_k_grid=[20, 50, 100, 200],
     msm_tau_grid_ps=[5, 10, 20, 50, 100],
+    tica_rank_grid=[2, 3, 5, 8, 12],
     tica_tau_grid_ps=[2, 5, 10, 20, 50, 100],
+    smoluchowski_M_grid=[20, 30, 40],
+    smoluchowski_smooth_grid=[1e-3, 1e-2, 1e-1],
     smoluchowski_tau_grid_ps=[10, 20, 50, 100, 200],
+    unconstrained_sde_B_grid=[1, 2],
+    unconstrained_sde_lam_grid=[1e-4, 1e-2, 1e-1, 1.0, 10.0],
+    r40_M5_contact_gated=dict(
+        r_c_nm=0.65,
+        lseq_grid=[1.5, 2.5, 4.0, 6.0],
+        bcont_grid=[0.0, 0.15, 0.30, 0.50],
+        aeq_grid=[0.01, 0.05, 0.10],
+    ),
+    r40_M6_enm_rc_nm_grid=[0.7, 0.8, 1.0, 1.2],
+    v5_07_bmrb_gnm_rc_nm=0.75,
     entropy_note='Reversible linear Ornstein-Uhlenbeck generator A = -D * Sigma^{-1} with symmetric positive-definite D satisfies detailed balance and yields exact 0.000 kB/ns/d spurious entropy production BY CONSTRUCTION.',
 )
 

@@ -1,0 +1,1097 @@
+{
+  "status": "READY_FOR_PHASE4_REVIEW",
+  "missing_artifacts": [],
+  "tierA_runs_complete": 45,
+  "tierA_total_ns": 645.0,
+  "tierA_total_frames": 805000,
+  "canonical_grids": {
+    "contact_cutoff_primary_nm": 0.65,
+    "contact_cutoff_sensitivity_nm": [
+      0.65,
+      0.75,
+      0.85
+    ],
+    "v5_sparse_precision": {
+      "r_c_nm": 0.65,
+      "sensitivity_nm": [
+        0.65,
+        0.75,
+        0.85
+      ],
+      "ridge_lam": 0.05,
+      "graphical_lasso_alpha": 0.02,
+      "train_split": "Rep 1+2 pooled (subsampled to 10,000 frames)",
+      "test_split": "Held-out Rep 3 (all frames)"
+    },
+    "msm_k_grid": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "msm_tau_grid_ps": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "tica_rank_grid": [
+      2,
+      3,
+      5,
+      8,
+      12
+    ],
+    "tica_tau_grid_ps": [
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "smoluchowski_M_grid": [
+      20,
+      30,
+      40
+    ],
+    "smoluchowski_smooth_grid": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "smoluchowski_tau_grid_ps": [
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "unconstrained_sde_B_grid": [
+      1,
+      2
+    ],
+    "unconstrained_sde_lam_grid": [
+      0.0001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "r40_M5_contact_gated": {
+      "r_c_nm": 0.65,
+      "lseq_grid": [
+        1.5,
+        2.5,
+        4.0,
+        6.0
+      ],
+      "bcont_grid": [
+        0.0,
+        0.15,
+        0.3,
+        0.5
+      ],
+      "aeq_grid": [
+        0.01,
+        0.05,
+        0.1
+      ]
+    },
+    "r40_M6_enm_rc_nm_grid": [
+      0.7,
+      0.8,
+      1.0,
+      1.2
+    ],
+    "v5_07_bmrb_gnm_rc_nm": 0.75,
+    "entropy_note": "Reversible linear Ornstein-Uhlenbeck generator A = -D * Sigma^{-1} with symmetric positive-definite D satisfies detailed balance and yields exact 0.000 kB/ns/d spurious entropy production BY CONSTRUCTION."
+  },
+  "key_highlights": {
+    "explicit_scaling": {
+      "PR_all11": {
+        "n": 11,
+        "prefactor": 1.4831,
+        "exponent": 0.4063,
+        "exponent_ci95": [
+          0.2272,
+          0.4912
+        ],
+        "r2_log": 0.8477,
+        "p_val": 5.798941516662479e-05,
+        "aicc_power": -22.926,
+        "aicc_extensive_linear": 2.14,
+        "delta_aicc_pow_minus_lin": -25.066,
+        "extensive_c": 0.1051
+      },
+      "r90_cont_all11": {
+        "n": 11,
+        "prefactor": 0.6462,
+        "exponent": 0.9178,
+        "exponent_ci95": [
+          0.8613,
+          1.0858
+        ],
+        "r2_log": 0.9868,
+        "p_val": 9.193592995806317e-10,
+        "aicc_power": -33.535,
+        "aicc_extensive_linear": -31.433,
+        "delta_aicc_pow_minus_lin": -2.102,
+        "extensive_c": 0.4479
+      },
+      "r90_D1_all11": {
+        "n": 11,
+        "prefactor": 0.7702,
+        "exponent": 0.9366,
+        "exponent_ci95": [
+          0.9018,
+          0.9986
+        ],
+        "r2_log": 0.9971,
+        "p_val": 9.821672198457918e-13,
+        "aicc_power": -49.916,
+        "aicc_extensive_linear": -42.566,
+        "delta_aicc_pow_minus_lin": -7.35,
+        "extensive_c": 0.5807
+      }
+    },
+    "explicit_extrapolation": {
+      "train_small_explicit": [
+        "chignolin",
+        "trpcage",
+        "bba",
+        "villin",
+        "gb1",
+        "ubiquitin"
+      ],
+      "test_large_explicit": [
+        "lysozyme",
+        "dhfr",
+        "adk",
+        "mbp"
+      ],
+      "small_fit": {
+        "n": 6,
+        "prefactor": 0.6629,
+        "exponent": 0.8836,
+        "exponent_ci95": [
+          0.6088,
+          1.2294
+        ],
+        "r2_log": 0.9534,
+        "p_val": 0.0008257510667748353,
+        "aicc_power": -16.016,
+        "aicc_extensive_linear": -19.19,
+        "delta_aicc_pow_minus_lin": 3.174,
+        "extensive_c": 0.4129
+      },
+      "per_enzyme": {
+        "lysozyme": {
+          "d": 256,
+          "true_r90": 106.661,
+          "pred_power": 89.0,
+          "pred_extensive": 105.7
+        },
+        "dhfr": {
+          "d": 316,
+          "true_r90": 151.242,
+          "pred_power": 107.19,
+          "pred_extensive": 130.48
+        },
+        "adk": {
+          "d": 426,
+          "true_r90": 179.582,
+          "pred_power": 139.57,
+          "pred_extensive": 175.9
+        },
+        "mbp": {
+          "d": 738,
+          "true_r90": 331.568,
+          "pred_power": 226.81,
+          "pred_extensive": 304.72
+        }
+      },
+      "mape_power_pct": 24.89,
+      "mape_extensive_pct": 6.19
+    },
+    "explicit_vs_implicit": {
+      "ala1": {
+        "d": 2,
+        "implicit_solvent": "implicit_gbn2",
+        "explicit_mean_q": 1.0,
+        "implicit_mean_q": 1.0,
+        "explicit_mean_rmsd_nm": 0.0,
+        "implicit_mean_rmsd_nm": 0.0,
+        "explicit_PR": 1.535,
+        "implicit_PR": 1.536,
+        "explicit_r90": 1.555,
+        "implicit_r90": 1.556,
+        "explicit_r90_D": 1.739,
+        "implicit_r90_D": 1.748,
+        "explicit_D1_mean": 0.07835,
+        "implicit_D1_mean": 0.19678
+      },
+      "chignolin": {
+        "d": 18,
+        "implicit_solvent": "implicit_gbn2",
+        "explicit_mean_q": 0.9656,
+        "implicit_mean_q": 0.6057,
+        "explicit_mean_rmsd_nm": 0.1313,
+        "implicit_mean_rmsd_nm": 0.271,
+        "explicit_PR": 7.198,
+        "implicit_PR": 5.567,
+        "explicit_r90": 9.307,
+        "implicit_r90": 7.979,
+        "explicit_r90_D": 9.989,
+        "implicit_r90_D": 9.619,
+        "explicit_D1_mean": 0.03976,
+        "implicit_D1_mean": 0.10946
+      },
+      "trpcage": {
+        "d": 38,
+        "implicit_solvent": "implicit_gbn2",
+        "explicit_mean_q": 0.976,
+        "implicit_mean_q": 0.8683,
+        "explicit_mean_rmsd_nm": 0.0981,
+        "implicit_mean_rmsd_nm": 0.219,
+        "explicit_PR": 10.644,
+        "implicit_PR": 9.219,
+        "explicit_r90": 18.006,
+        "implicit_r90": 15.736,
+        "explicit_r90_D": 22.308,
+        "implicit_r90_D": 22.658,
+        "explicit_D1_mean": 0.02877,
+        "implicit_D1_mean": 0.05596
+      },
+      "bba": {
+        "d": 54,
+        "implicit_solvent": "implicit_gbn2",
+        "explicit_mean_q": 0.8272,
+        "implicit_mean_q": 0.6441,
+        "explicit_mean_rmsd_nm": 0.2727,
+        "implicit_mean_rmsd_nm": 0.5008,
+        "explicit_PR": 7.067,
+        "implicit_PR": 6.326,
+        "explicit_r90": 18.594,
+        "implicit_r90": 16.101,
+        "explicit_r90_D": 30.136,
+        "implicit_r90_D": 31.788,
+        "explicit_D1_mean": 0.02878,
+        "implicit_D1_mean": 0.05268
+      },
+      "villin": {
+        "d": 64,
+        "implicit_solvent": "implicit_gbn2",
+        "explicit_mean_q": 0.804,
+        "implicit_mean_q": 0.7199,
+        "explicit_mean_rmsd_nm": 0.2619,
+        "implicit_mean_rmsd_nm": 0.3848,
+        "explicit_PR": 4.563,
+        "implicit_PR": 6.243,
+        "explicit_r90": 21.73,
+        "implicit_r90": 21.413,
+        "explicit_r90_D": 36.545,
+        "implicit_r90_D": 37.973,
+        "explicit_D1_mean": 0.02819,
+        "implicit_D1_mean": 0.04665
+      },
+      "gb1": {
+        "d": 110,
+        "implicit_solvent": "implicit_obc2_v3",
+        "explicit_mean_q": 0.9717,
+        "implicit_mean_q": 0.9982,
+        "explicit_mean_rmsd_nm": 0.103,
+        "implicit_mean_rmsd_nm": 0.123,
+        "explicit_PR": 10.159,
+        "implicit_PR": 19.347,
+        "explicit_r90": 48.688,
+        "implicit_r90": 54.52,
+        "explicit_r90_D": 60.646,
+        "implicit_r90_D": 61.224,
+        "explicit_D1_mean": 0.02724,
+        "implicit_D1_mean": 0.05054
+      },
+      "ubiquitin": {
+        "d": 150,
+        "implicit_solvent": "implicit_obc2_v3",
+        "explicit_mean_q": 0.9724,
+        "implicit_mean_q": 1.0,
+        "explicit_mean_rmsd_nm": 0.1445,
+        "implicit_mean_rmsd_nm": 0.1808,
+        "explicit_PR": 12.349,
+        "implicit_PR": 11.98,
+        "explicit_r90": 58.664,
+        "implicit_r90": 58.676,
+        "explicit_r90_D": 81.26,
+        "implicit_r90_D": 81.373,
+        "explicit_D1_mean": 0.02902,
+        "implicit_D1_mean": 0.05032
+      }
+    },
+    "hmr_summary": {
+      "chignolin": {
+        "n_frames_nohmr": 50000,
+        "n_frames_hmr": 50000,
+        "stride_ps": 0.20000000298023224,
+        "mean_q_nohmr": 0.9899,
+        "mean_q_hmr": 0.9769,
+        "mean_rmsd_nohmr_nm": 0.1254,
+        "mean_rmsd_hmr_nm": 0.1264,
+        "eq_cov_rel_frob": 0.1578,
+        "eq_rmsip_top10": 0.9981,
+        "eq_log_eval_r2": 0.99724
+      },
+      "gb1": {
+        "n_frames_nohmr": 50000,
+        "n_frames_hmr": 50000,
+        "stride_ps": 0.20000000298023224,
+        "mean_q_nohmr": 0.9801,
+        "mean_q_hmr": 0.978,
+        "mean_rmsd_nohmr_nm": 0.0745,
+        "mean_rmsd_hmr_nm": 0.0828,
+        "eq_cov_rel_frob": 0.6599,
+        "eq_rmsip_top10": 0.8578,
+        "eq_log_eval_r2": 0.99691
+      }
+    },
+    "thermal_pooled": {
+      "1": {
+        "n_dihedrals": 130,
+        "intercept_rsasa0": 1.4695,
+        "slope_per_rsasa": 0.8996,
+        "slope_stderr": 0.2152,
+        "r2": 0.1201,
+        "pearson_p": 5.3564106681919535e-05,
+        "spearman_r": 0.3666,
+        "spearman_p": 1.7842966316985735e-05
+      },
+      "5": {
+        "n_dihedrals": 130,
+        "intercept_rsasa0": 1.6961,
+        "slope_per_rsasa": 1.0963,
+        "slope_stderr": 0.2814,
+        "r2": 0.106,
+        "pearson_p": 0.0001566322441000952,
+        "spearman_r": 0.3583,
+        "spearman_p": 2.838593770216924e-05
+      },
+      "20": {
+        "n_dihedrals": 130,
+        "intercept_rsasa0": 1.7788,
+        "slope_per_rsasa": 0.666,
+        "slope_stderr": 0.3391,
+        "r2": 0.0293,
+        "pearson_p": 0.05170365478414531,
+        "spearman_r": 0.1787,
+        "spearman_p": 0.041887057842731494
+      },
+      "50": {
+        "n_dihedrals": 130,
+        "intercept_rsasa0": 1.813,
+        "slope_per_rsasa": 0.4423,
+        "slope_stderr": 0.3669,
+        "r2": 0.0112,
+        "pearson_p": 0.230196668899915,
+        "spearman_r": 0.1227,
+        "spearman_p": 0.16418535709373705
+      }
+    },
+    "bmrb_s2": {
+      "ubiquitin": {
+        "bmrb_id": "6470",
+        "n_full": 63,
+        "n_core": 62,
+        "full": {
+          "flank_diag": {
+            "n": 63,
+            "spearman_r": 0.5647,
+            "spearman_ci95": [
+              0.3528,
+              0.7272
+            ],
+            "spearman_p": 1.4325802146558863e-06,
+            "pearson_r": 0.6919,
+            "pearson_ci95": [
+              0.4138,
+              0.8318
+            ],
+            "pearson_p": 3.3807774150581737e-10
+          },
+          "intra_diag": {
+            "n": 63,
+            "spearman_r": 0.4939,
+            "spearman_ci95": [
+              0.2659,
+              0.6815
+            ],
+            "spearman_p": 3.8923616871385536e-05,
+            "pearson_r": 0.7063,
+            "pearson_ci95": [
+              0.4049,
+              0.8443
+            ],
+            "pearson_p": 1.0044302065829936e-10
+          },
+          "crankshaft_2x2": {
+            "n": 63,
+            "spearman_r": 0.5968,
+            "spearman_ci95": [
+              0.3934,
+              0.7678
+            ],
+            "spearman_p": 2.4337008549216037e-07,
+            "pearson_r": 0.7459,
+            "pearson_ci95": [
+              0.5072,
+              0.8859
+            ],
+            "pearson_p": 2.3056803611551232e-12
+          },
+          "direct_md_nh_s2": {
+            "n": 63,
+            "spearman_r": 0.6738,
+            "spearman_ci95": [
+              0.4655,
+              0.8179
+            ],
+            "spearman_p": 1.434560336802629e-09,
+            "pearson_r": 0.8046,
+            "pearson_ci95": [
+              0.6221,
+              0.8925
+            ],
+            "pearson_p": 1.947317578774058e-15
+          },
+          "gnm_rc075": {
+            "n": 63,
+            "spearman_r": 0.4876,
+            "spearman_ci95": [
+              0.2645,
+              0.6568
+            ],
+            "spearman_p": 5.0502818899238064e-05,
+            "pearson_r": 0.5049,
+            "pearson_ci95": [
+              0.3387,
+              0.6499
+            ],
+            "pearson_p": 2.442616065377361e-05
+          }
+        },
+        "core": {
+          "flank_diag": {
+            "n": 62,
+            "spearman_r": 0.5432,
+            "spearman_ci95": [
+              0.3126,
+              0.7074
+            ],
+            "spearman_p": 5.060002304573785e-06,
+            "pearson_r": 0.5828,
+            "pearson_ci95": [
+              0.348,
+              0.7362
+            ],
+            "pearson_p": 6.699225084728609e-07
+          },
+          "intra_diag": {
+            "n": 62,
+            "spearman_r": 0.469,
+            "spearman_ci95": [
+              0.2239,
+              0.655
+            ],
+            "spearman_p": 0.00012044550261560428,
+            "pearson_r": 0.5785,
+            "pearson_ci95": [
+              0.3239,
+              0.7262
+            ],
+            "pearson_p": 8.47143920390984e-07
+          },
+          "crankshaft_2x2": {
+            "n": 62,
+            "spearman_r": 0.577,
+            "spearman_ci95": [
+              0.3718,
+              0.7387
+            ],
+            "spearman_p": 9.151876737039851e-07,
+            "pearson_r": 0.6131,
+            "pearson_ci95": [
+              0.4463,
+              0.7564
+            ],
+            "pearson_p": 1.1764360168875836e-07
+          },
+          "direct_md_nh_s2": {
+            "n": 62,
+            "spearman_r": 0.6578,
+            "spearman_ci95": [
+              0.4644,
+              0.8001
+            ],
+            "spearman_p": 6.28424438041407e-09,
+            "pearson_r": 0.7446,
+            "pearson_ci95": [
+              0.5706,
+              0.8438
+            ],
+            "pearson_p": 3.98093585704008e-12
+          },
+          "gnm_rc075": {
+            "n": 62,
+            "spearman_r": 0.4651,
+            "spearman_ci95": [
+              0.2415,
+              0.6397
+            ],
+            "spearman_p": 0.0001396914509234179,
+            "pearson_r": 0.4743,
+            "pearson_ci95": [
+              0.2816,
+              0.6273
+            ],
+            "pearson_p": 9.843866635525667e-05
+          }
+        }
+      },
+      "ubiquitin_bmrb18116": {
+        "bmrb_id": "18116",
+        "n_full": 52,
+        "n_core": 52,
+        "full": {
+          "flank_diag": {
+            "n": 52,
+            "spearman_r": 0.5707,
+            "spearman_ci95": [
+              0.2886,
+              0.7718
+            ],
+            "spearman_p": 9.9971539850528e-06,
+            "pearson_r": 0.6279,
+            "pearson_ci95": [
+              0.3345,
+              0.8148
+            ],
+            "pearson_p": 6.25990878499163e-07
+          },
+          "intra_diag": {
+            "n": 52,
+            "spearman_r": 0.4761,
+            "spearman_ci95": [
+              0.1793,
+              0.7016
+            ],
+            "spearman_p": 0.00035981861423644077,
+            "pearson_r": 0.6278,
+            "pearson_ci95": [
+              0.3342,
+              0.7943
+            ],
+            "pearson_p": 6.310779550039667e-07
+          },
+          "crankshaft_2x2": {
+            "n": 52,
+            "spearman_r": 0.6773,
+            "spearman_ci95": [
+              0.465,
+              0.8188
+            ],
+            "spearman_p": 3.503544470679026e-08,
+            "pearson_r": 0.7641,
+            "pearson_ci95": [
+              0.6095,
+              0.8658
+            ],
+            "pearson_p": 4.3724641195101135e-11
+          },
+          "direct_md_nh_s2": {
+            "n": 52,
+            "spearman_r": 0.6366,
+            "spearman_ci95": [
+              0.3926,
+              0.829
+            ],
+            "spearman_p": 3.91301658417155e-07,
+            "pearson_r": 0.7203,
+            "pearson_ci95": [
+              0.4944,
+              0.8661
+            ],
+            "pearson_p": 1.7505505370023666e-09
+          },
+          "gnm_rc075": {
+            "n": 52,
+            "spearman_r": 0.4793,
+            "spearman_ci95": [
+              0.2311,
+              0.6917
+            ],
+            "spearman_p": 0.00032487172558091253,
+            "pearson_r": 0.4555,
+            "pearson_ci95": [
+              0.2355,
+              0.6603
+            ],
+            "pearson_p": 0.0006908537675606424
+          }
+        },
+        "core": {
+          "flank_diag": {
+            "n": 52,
+            "spearman_r": 0.5707,
+            "spearman_ci95": [
+              0.2886,
+              0.7718
+            ],
+            "spearman_p": 9.9971539850528e-06,
+            "pearson_r": 0.6279,
+            "pearson_ci95": [
+              0.3345,
+              0.8148
+            ],
+            "pearson_p": 6.25990878499163e-07
+          },
+          "intra_diag": {
+            "n": 52,
+            "spearman_r": 0.4761,
+            "spearman_ci95": [
+              0.1793,
+              0.7016
+            ],
+            "spearman_p": 0.00035981861423644077,
+            "pearson_r": 0.6278,
+            "pearson_ci95": [
+              0.3342,
+              0.7943
+            ],
+            "pearson_p": 6.310779550039667e-07
+          },
+          "crankshaft_2x2": {
+            "n": 52,
+            "spearman_r": 0.6773,
+            "spearman_ci95": [
+              0.465,
+              0.8188
+            ],
+            "spearman_p": 3.503544470679026e-08,
+            "pearson_r": 0.7641,
+            "pearson_ci95": [
+              0.6095,
+              0.8658
+            ],
+            "pearson_p": 4.3724641195101135e-11
+          },
+          "direct_md_nh_s2": {
+            "n": 52,
+            "spearman_r": 0.6366,
+            "spearman_ci95": [
+              0.3926,
+              0.829
+            ],
+            "spearman_p": 3.91301658417155e-07,
+            "pearson_r": 0.7203,
+            "pearson_ci95": [
+              0.4944,
+              0.8661
+            ],
+            "pearson_p": 1.7505505370023666e-09
+          },
+          "gnm_rc075": {
+            "n": 52,
+            "spearman_r": 0.4793,
+            "spearman_ci95": [
+              0.2311,
+              0.6917
+            ],
+            "spearman_p": 0.00032487172558091253,
+            "pearson_r": 0.4555,
+            "pearson_ci95": [
+              0.2355,
+              0.6603
+            ],
+            "pearson_p": 0.0006908537675606424
+          }
+        }
+      },
+      "lysozyme": {
+        "bmrb_id": "18304",
+        "n_full": 122,
+        "n_core": 118,
+        "full": {
+          "flank_diag": {
+            "n": 122,
+            "spearman_r": 0.388,
+            "spearman_ci95": [
+              0.1969,
+              0.5373
+            ],
+            "spearman_p": 1.0059262856425031e-05,
+            "pearson_r": 0.3471,
+            "pearson_ci95": [
+              0.2371,
+              0.4867
+            ],
+            "pearson_p": 8.97552698689887e-05
+          },
+          "intra_diag": {
+            "n": 122,
+            "spearman_r": 0.4442,
+            "spearman_ci95": [
+              0.2855,
+              0.5773
+            ],
+            "spearman_p": 2.980163572126765e-07,
+            "pearson_r": 0.3019,
+            "pearson_ci95": [
+              0.2188,
+              0.4822
+            ],
+            "pearson_p": 0.0007254958006621214
+          },
+          "crankshaft_2x2": {
+            "n": 122,
+            "spearman_r": 0.3267,
+            "spearman_ci95": [
+              0.1482,
+              0.4865
+            ],
+            "spearman_p": 0.00023951760527000425,
+            "pearson_r": 0.3049,
+            "pearson_ci95": [
+              0.1539,
+              0.4543
+            ],
+            "pearson_p": 0.0006371740949733925
+          },
+          "direct_md_nh_s2": {
+            "n": 122,
+            "spearman_r": 0.4135,
+            "spearman_ci95": [
+              0.2272,
+              0.5632
+            ],
+            "spearman_p": 2.2044882217755995e-06,
+            "pearson_r": 0.5516,
+            "pearson_ci95": [
+              0.3908,
+              0.6736
+            ],
+            "pearson_p": 4.566507771286974e-11
+          },
+          "gnm_rc075": {
+            "n": 122,
+            "spearman_r": 0.3392,
+            "spearman_ci95": [
+              0.183,
+              0.4938
+            ],
+            "spearman_p": 0.00013236963209744981,
+            "pearson_r": 0.4649,
+            "pearson_ci95": [
+              0.2843,
+              0.6239
+            ],
+            "pearson_p": 6.873132319281165e-08
+          }
+        },
+        "core": {
+          "flank_diag": {
+            "n": 118,
+            "spearman_r": 0.3456,
+            "spearman_ci95": [
+              0.1606,
+              0.51
+            ],
+            "spearman_p": 0.00012631654987748004,
+            "pearson_r": 0.3472,
+            "pearson_ci95": [
+              0.2101,
+              0.4884
+            ],
+            "pearson_p": 0.00011713111049386014
+          },
+          "intra_diag": {
+            "n": 118,
+            "spearman_r": 0.407,
+            "spearman_ci95": [
+              0.2352,
+              0.5646
+            ],
+            "spearman_p": 4.7875743482619935e-06,
+            "pearson_r": 0.3134,
+            "pearson_ci95": [
+              0.227,
+              0.474
+            ],
+            "pearson_p": 0.0005495914367384486
+          },
+          "crankshaft_2x2": {
+            "n": 118,
+            "spearman_r": 0.2849,
+            "spearman_ci95": [
+              0.0986,
+              0.4524
+            ],
+            "spearman_p": 0.0017696606411942482,
+            "pearson_r": 0.3158,
+            "pearson_ci95": [
+              0.1189,
+              0.4654
+            ],
+            "pearson_p": 0.0004946158763212243
+          },
+          "direct_md_nh_s2": {
+            "n": 118,
+            "spearman_r": 0.3725,
+            "spearman_ci95": [
+              0.1919,
+              0.5309
+            ],
+            "spearman_p": 3.270011690449184e-05,
+            "pearson_r": 0.4747,
+            "pearson_ci95": [
+              0.3038,
+              0.5979
+            ],
+            "pearson_p": 5.6213450495202936e-08
+          },
+          "gnm_rc075": {
+            "n": 118,
+            "spearman_r": 0.294,
+            "spearman_ci95": [
+              0.1234,
+              0.4508
+            ],
+            "spearman_p": 0.0012311119399577358,
+            "pearson_r": 0.3762,
+            "pearson_ci95": [
+              0.2104,
+              0.5231
+            ],
+            "pearson_p": 2.6888175900243695e-05
+          }
+        }
+      },
+      "barnase": {
+        "bmrb_id": "26619",
+        "n_full": 102,
+        "n_core": 99,
+        "full": {
+          "flank_diag": {
+            "n": 102,
+            "spearman_r": 0.3227,
+            "spearman_ci95": [
+              0.1442,
+              0.5025
+            ],
+            "spearman_p": 0.0009394259309098677,
+            "pearson_r": 0.2739,
+            "pearson_ci95": [
+              -0.048,
+              0.4701
+            ],
+            "pearson_p": 0.005350301824821393
+          },
+          "intra_diag": {
+            "n": 102,
+            "spearman_r": 0.2575,
+            "spearman_ci95": [
+              0.0715,
+              0.4457
+            ],
+            "spearman_p": 0.008971684640995143,
+            "pearson_r": 0.132,
+            "pearson_ci95": [
+              -0.0685,
+              0.346
+            ],
+            "pearson_p": 0.18605125460775043
+          },
+          "crankshaft_2x2": {
+            "n": 102,
+            "spearman_r": 0.3094,
+            "spearman_ci95": [
+              0.1255,
+              0.491
+            ],
+            "spearman_p": 0.0015573662788555707,
+            "pearson_r": 0.4403,
+            "pearson_ci95": [
+              0.0265,
+              0.699
+            ],
+            "pearson_p": 3.636023029867617e-06
+          },
+          "direct_md_nh_s2": {
+            "n": 102,
+            "spearman_r": 0.4114,
+            "spearman_ci95": [
+              0.2454,
+              0.5721
+            ],
+            "spearman_p": 1.7468611799655295e-05,
+            "pearson_r": 0.2853,
+            "pearson_ci95": [
+              0.1612,
+              0.4554
+            ],
+            "pearson_p": 0.003651613612331891
+          },
+          "gnm_rc075": {
+            "n": 102,
+            "spearman_r": 0.4947,
+            "spearman_ci95": [
+              0.333,
+              0.633
+            ],
+            "spearman_p": 1.2537294422269844e-07,
+            "pearson_r": 0.5763,
+            "pearson_ci95": [
+              0.3349,
+              0.7137
+            ],
+            "pearson_p": 2.3276803223840358e-10
+          }
+        },
+        "core": {
+          "flank_diag": {
+            "n": 99,
+            "spearman_r": 0.3156,
+            "spearman_ci95": [
+              0.1032,
+              0.4857
+            ],
+            "spearman_p": 0.0014609065296838093,
+            "pearson_r": 0.2767,
+            "pearson_ci95": [
+              -0.0661,
+              0.4606
+            ],
+            "pearson_p": 0.00556125902809828
+          },
+          "intra_diag": {
+            "n": 99,
+            "spearman_r": 0.2783,
+            "spearman_ci95": [
+              0.0792,
+              0.4662
+            ],
+            "spearman_p": 0.005291956284496134,
+            "pearson_r": 0.1374,
+            "pearson_ci95": [
+              -0.0873,
+              0.3457
+            ],
+            "pearson_p": 0.1751796726484374
+          },
+          "crankshaft_2x2": {
+            "n": 99,
+            "spearman_r": 0.3006,
+            "spearman_ci95": [
+              0.1006,
+              0.4765
+            ],
+            "spearman_p": 0.0024992047086010026,
+            "pearson_r": 0.441,
+            "pearson_ci95": [
+              0.0248,
+              0.701
+            ],
+            "pearson_p": 4.898217580879515e-06
+          },
+          "direct_md_nh_s2": {
+            "n": 99,
+            "spearman_r": 0.4055,
+            "spearman_ci95": [
+              0.2289,
+              0.5577
+            ],
+            "spearman_p": 3.12962182288217e-05,
+            "pearson_r": 0.2813,
+            "pearson_ci95": [
+              0.1634,
+              0.4499
+            ],
+            "pearson_p": 0.004800270594517234
+          },
+          "gnm_rc075": {
+            "n": 99,
+            "spearman_r": 0.4851,
+            "spearman_ci95": [
+              0.302,
+              0.6268
+            ],
+            "spearman_p": 3.6044895952042436e-07,
+            "pearson_r": 0.5738,
+            "pearson_ci95": [
+              0.3334,
+              0.7172
+            ],
+            "pearson_p": 5.356544286277926e-10
+          }
+        }
+      }
+    },
+    "lopo_tau1": {
+      "M0_constant_fixed_null": {
+        "mean_per_protein_oos_r2": -0.0793,
+        "mean_per_protein_spearman": null,
+        "spearman_note": "Undefined for constant per-protein predictions; cross-fold pooled Spearman is an artifact of leave-one-protein-out mean shifting.",
+        "legacy_pooled_loo_artifact_spearman": -0.0709
+      },
+      "M1_ridge_12_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.3824,
+        "mean_per_protein_spearman": 0.6258,
+        "pooled_spearman_r": 0.587
+      },
+      "M2_gbdt_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.4355,
+        "mean_per_protein_spearman": 0.6503,
+        "pooled_spearman_r": 0.5967
+      },
+      "noise_floor_rep1": {
+        "mean_per_protein_oos_r2": 0.9506,
+        "mean_per_protein_spearman": 0.9754,
+        "pooled_spearman_r": 0.9757
+      }
+    },
+    "lopo_tau20": {
+      "M0_constant_fixed_null": {
+        "mean_per_protein_oos_r2": -0.1196,
+        "mean_per_protein_spearman": null,
+        "spearman_note": "Undefined for constant per-protein predictions; cross-fold pooled Spearman is an artifact of leave-one-protein-out mean shifting.",
+        "legacy_pooled_loo_artifact_spearman": -0.1051
+      },
+      "M1_ridge_12_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.352,
+        "mean_per_protein_spearman": 0.5836,
+        "pooled_spearman_r": 0.5626
+      },
+      "M2_gbdt_pure_pdb": {
+        "mean_per_protein_oos_r2": 0.366,
+        "mean_per_protein_spearman": 0.6032,
+        "pooled_spearman_r": 0.5669
+      },
+      "noise_floor_rep1": {
+        "mean_per_protein_oos_r2": 0.9264,
+        "mean_per_protein_spearman": 0.9665,
+        "pooled_spearman_r": 0.9711
+      }
+    },
+    "hinges_adk_mbp": {
+      "adk": {
+        "winner_xtal_auroc": "apo_md_toroidal_operator",
+        "winner_xtal_pr_auc": "contact_gated_toroidal_operator_static",
+        "winner_dyndom_auroc": "sequence_strain_gradient"
+      },
+      "mbp": {
+        "winner_xtal_auroc": "apo_md_toroidal_operator",
+        "winner_xtal_pr_auc": "apo_md_cartesian_pca",
+        "winner_dyndom_auroc": "apo_md_toroidal_operator"
+      }
+    }
+  }
+}
