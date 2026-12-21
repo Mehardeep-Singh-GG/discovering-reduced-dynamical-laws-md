@@ -3,7 +3,7 @@
 version7_revision/verify_all_provenance.py
 ==========================================
 End-to-end automated verification suite for the Journal of Molecular Modeling
-V7 revision (release `v7.1-jmm-revision`). Works in minimal Python environments
+revision (release `jmm-revision-v2.0`). Works in minimal Python environments
 (PyMuPDF / pypdf optional with graceful fallback skip notice).
 """
 import json
@@ -65,8 +65,8 @@ def main():
     mbp = v7_01["primary_10_proteins_lag1ps"]["mbp"]
     est = mbp["estimators"]
     print(f"  MBP (d=738) DAG_CG={est['dag_contact_1e4']['ll_per_d_frozen_train_mean']:+.5f} | Dense={est['dense_1e4']['ll_per_d_frozen_train_mean']:+.5f} | LW={est['ledoit_wolf']['ll_per_d_frozen_train_mean']:+.5f} | GL={est['graphical_lasso']['ll_per_d_frozen_train_mean']:+.5f}")
-    print(f"  MBP Peak RAM (tracemalloc): DAG={est['dag_contact_1e4']['peak_ram_kb']/1024:.2f} MB | Dense={est['dense_1e4']['peak_ram_kb']/1024:.2f} MB | LW={est['ledoit_wolf']['peak_ram_kb']/1024:.2f} MB")
-    print(f"  MBP Stored Size: DAG={est['dag_contact_1e4']['stored_model_kb']:.2f} KB | Dense/LW={est['dense_1e4']['stored_model_kb']:.2f} KB")
+    print(f"  MBP Peak Traced Heap (tracemalloc): DAG={est['dag_contact_1e4']['peak_ram_kb']/1024:.2f} MiB | Dense={est['dense_1e4']['peak_ram_kb']/1024:.2f} MiB | LW={est['ledoit_wolf']['peak_ram_kb']/1024:.2f} MiB")
+    print(f"  MBP Stored CSR+sigma2 Size: DAG={est['dag_contact_1e4']['stored_model_kb']:.2f} KiB | Dense/LW={est['dense_1e4']['stored_model_kb']:.2f} KiB")
 
     print("\n=== 4. FORBIDDEN / AUDIT-SPEAK SCAN (MANUSCRIPT + SI) ===")
     forbidden = [
