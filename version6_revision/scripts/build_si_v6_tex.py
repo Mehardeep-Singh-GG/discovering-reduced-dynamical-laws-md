@@ -392,7 +392,7 @@ For (iv), suppose $\operatorname{{supp}}(\mu) \subset \mathbb{{S}}^1$ omits an o
 \begin{{equation}}
 \Delta\operatorname{{Var}} \;=\; p(1-p)\Big[(\mu_2 - \mu_1 - 2\pi)^2 - (\mu_2 - \mu_1)^2\Big] \;=\; 4\pi p(1-p)\big(\pi - (\mu_2 - \mu_1)\big).
 \end{{equation}}
-Because the uncut distribution lies inside an arc of length $2\pi - L$, whenever $\mu_2 - \mu_1 < \pi$ (which always holds when the support occupies less than a semicircle, or when comparing any interior cut against the widest gap minimizing the second central moment), $\Delta\operatorname{{Var}} > 0$. Consequently, cutting inside an empty maximal gap eliminates spurious $2\pi$ wrapping variance and reproduces the continuous linear topology locally (dPCA+; Sittel, Filk, and Stock 2017).
+Because the uncut distribution lies inside an arc of length $2\pi - L$, whenever the support occupies less than a semicircle (arc length $< \pi$, ensuring $\mu_2 - \mu_1 < \pi$), $\Delta\operatorname{{Var}} > 0$. Consequently, cutting inside an empty maximal gap eliminates spurious $2\pi$ wrapping variance and reproduces the continuous linear topology locally (dPCA+; Sittel, Filk, and Stock 2017).
 \end{{proof}}
 \textbf{{Edge case and practical boundary.}} If a solvent-exposed torsion (e.g., dialanine $\phi/\psi$ or a disordered terminus) visits the \emph{{entire}} circle $[-\pi, \pi)$ with no empty bin ($n_{{b^\star}} > 0$), no single branch cut can avoid occasional boundary crossings. In that regime, $\operatorname{{wrap}}_{{[-\pi,\pi)}}(\theta_{{n+\tau}} - \theta_n)$ remains exact for computing \emph{{short-lag increments}} $\Delta\bm{{\theta}}(\tau)$ and finite-lag mobilities $\hat{{\mathbf{{D}}}}(\tau)$, while covariance estimation uses the minimal-density cut $\varphi^\star$ (noting that residual boundary crossings contribute small non-Gaussian tails in those few coordinates).
 \insightbox{{Physical Intuition (Theorem S1)}}{{Think of a circular clock face describing a backbone torsion. A native $\alpha$-helix $\phi$ angle oscillates near $-60^\circ$; putting the branch cut at $\pm 180^\circ$ keeps it cleanly centered. By contrast, a $\beta$-strand $\psi$ angle oscillates near $+170^\circ$ and $-170^\circ$---physically only $20^\circ$ apart! Naive unwrapping reports a fake $340^\circ$ jump and destroys PCA eigenvectors. Maximal-gap shifting rotates the ``seam'' into the Ramachandran region the protein never visits, keeping every native basin intact without doubling the dimension from $d$ to $2d$.}}
@@ -401,7 +401,7 @@ Because the uncut distribution lies inside an arc of length $2\pi - L$, whenever
 \label{{thm:S2}}
 Let $\mathbf{{x}} = (x_1, \ldots, x_d)^\top \in \mathbb{{R}}^d$ be centered backbone coordinates (ordered sequentially along the polypeptide chain), with sample covariance $\mathbf{{S}} = \frac{{1}}{{N}}\sum_{{n=1}}^N \mathbf{{x}}_n\mathbf{{x}}_n^\top \succeq 0$ and ridge parameter $\lambda > 0$. Define the undirected backbone-plus-contact graph $\mathcal{{G}} = (V, \mathcal{{E}})$ with vertex set $V = \{{1, \ldots, d\}}$ and edge set
 \begin{{equation}}
-\mathcal{{E}} \;=\; \underbrace{{\big\{{(i,j) : 1 \le |i-j| \le w\big\}}}}_{{\mathcal{{E}}_{{\mathrm{{band}}}}(w=2)}} \;\cup\; \underbrace{{\big\{{(i,j) : |i-j| \ge 4,\; d_{{ij}}^{{\min,\mathrm{{heavy}}}} \le r_c\big\}}}}_{{\mathcal{{E}}_c(r_c)}},
+\mathcal{{E}} \;=\; \underbrace{{\big\{{(i,j) : 1 \le |i-j| \le w\big\}}}}_{{\mathcal{{E}}_{{\mathrm{{band}}}}(w=2)}} \;\cup\; \underbrace{{\big\{{(i,j) : |i-j| \ge 4,\; d_{{ij}}^{{C_\alpha}} < r_c\big\}}}}_{{\mathcal{{E}}_c(r_c)}},
 \end{{equation}}
 and orient edges acyclically along the natural sequence ordering to define predecessor parent sets $\mathrm{{pa}}(i) = \{{j < i : (i,j) \in \mathcal{{E}}\}}$ with size $k_i = |\mathrm{{pa}}(i)|$. For each $i = 1, \ldots, d$, solve the ridge-regularized conditional regression
 \begin{{equation}}
@@ -429,7 +429,7 @@ proving strict positive definiteness regardless of rank deficiency of $\mathbf{{
 \end{{equation}}
 so $\log\det\hat{{\bm{{\Omega}}}}_{{\mathcal{{G}}}} = -\sum_{{i=1}}^d \log\hat{{\sigma}}_i^2$. In contrast to a full Graphical LASSO optimization (which iteratively inverts $d\times d$ dense subproblems at $\mathcal{{O}}(d^3)$ cost per sweep and can lose SPD numerically on near-collinear small peptides), each node $i$ is solved independently in closed form with dimension $k_i = |\mathrm{{pa}}(i)|$.
 
-\emph{{Remark on exact fill-in vs.\ DAG sparsity:}} Note carefully that while the \emph{{factor}} $(\mathbf{{I}}-\mathbf{{B}})$ is strictly supported on $\mathcal{{E}} \cup \{{(i,i)\}}$, forming the explicit matrix product $\hat{{\bm{{\Omega}}}}_{{\mathcal{{G}}}} = (\mathbf{{I}}-\mathbf{{B}})^\top\mathbf{{D}}_\varepsilon^{{-1}}(\mathbf{{I}}-\mathbf{{B}})$ introduces moralized entries $(j, j')$ whenever two earlier parents $j, j' \in \mathrm{{pa}}(i)$ share a common child $i$. In a chordal graph (such as a pure sequential band $\mathcal{{E}}_{{\mathrm{{band}}}}$), no moral fill-in occurs and $\mathrm{{nnz}}(\hat{{\bm{{\Omega}}}})$ equals $|\mathcal{{E}}| + d$. In a non-chordal protein contact graph, moral fill-in increases $\mathrm{{nnz}}(\hat{{\bm{{\Omega}}}})$ modestly while preserving extreme sparsity relative to $d^2$ (e.g., on \texttt{{MBP}} with $d=738$, the factor remains bounded by the physical contact degree $\bar{{k}}_{{\mathrm{{eff}}}} \approx 5\text{{--}}6$, yielding $>97\%$ matrix sparsity; see Table~S5a). All likelihood evaluations and storage budgets act directly on the triangular factor $\mathbf{{L}}$ without ever inverting a dense $d\times d$ matrix.
+\emph{{Remark on exact fill-in vs.\ DAG sparsity:}} Note carefully that while the \emph{{factor}} $(\mathbf{{I}}-\mathbf{{B}})$ is strictly supported on $\mathcal{{E}} \cup \{{(i,i)\}}$, forming the explicit matrix product $\hat{{\bm{{\Omega}}}}_{{\mathcal{{G}}}} = (\mathbf{{I}}-\mathbf{{B}})^\top\mathbf{{D}}_\varepsilon^{{-1}}(\mathbf{{I}}-\mathbf{{B}})$ introduces moralized entries $(j, j')$ whenever two earlier parents $j, j' \in \mathrm{{pa}}(i)$ share a common child $i$. In a chordal graph (such as a pure sequential band $\mathcal{{E}}_{{\mathrm{{band}}}}$), no moral fill-in occurs and $\mathrm{{nnz}}(\hat{{\bm{{\Omega}}}})$ equals $|\mathcal{{E}}| + d$. In a non-chordal protein contact graph, moral fill-in increases $\mathrm{{nnz}}(\hat{{\bm{{\Omega}}}})$ modestly while preserving extreme sparsity relative to $d^2$ (e.g., on \texttt{{MBP}} with $d=738$, the factor remains bounded by the physical contact degree $\bar{{k}}_{{\mathrm{{eff}}}} \approx 5\text{{--}}6$, yielding $97.9\%$ precision-matrix sparsity on \texttt{{MBP}} ($1 - 11{{,}}286/738^2$, distinct from the $S_{{0.05}} = 99.3\%$ correlation sparsity in main Table~1; see Table~S5a). All likelihood evaluations and storage budgets act directly on the triangular factor $\mathbf{{L}}$ without ever inverting a dense $d\times d$ matrix.
 \end{{proof}}
 \insightbox{{Physical Intuition (Theorem S2)}}{{Why does this beat Graphical LASSO on both speed and held-out likelihood? A folded protein is not an arbitrary abstract graph: steric packing creates a short-range network of $\sim 5\text{{--}}6$ physical neighbors per backbone torsion, regardless of chain length. By ordering those neighbors along the chain and running tiny local regressions (each solving a $\sim 6\times 6$ system instead of a $738\times 738$ dense inversion), Theorem~S2 guarantees a mathematically valid positive-definite precision matrix in milliseconds, scaling nearly linearly with protein size.}}
 
@@ -1042,7 +1042,8 @@ def build_s6():
     for k in ORDER_REF:
         c = J2['dihedral_lag_curves'][k]
         dc = c['D_circ_rad2_per_ps']
-        sol_s = 'TIP3P-FB' if 'explicit' in c.get('solvent', '') else ('OBC2' if 'obc2' in c.get('solvent', '') else 'GBn2')
+        ref_sol = J1['systems'][k]['solvent_v4']
+        sol_s = 'TIP3P-FB' if 'explicit' in ref_sol else ('OBC2' if 'obc2' in ref_sol else 'GBn2')
         drows_ref.append(
             f"Ref.: {SHORT[k]} & {sol_s} & {c['d']} & {dc['1']:.5f} & {dc['20']:.5f} & "
             f"{dc['100']:.5f} & {dc['400']:.6f} & {c['ratio_D1_to_D400']:.1f}$\\times$ \\\\"
@@ -1561,10 +1562,19 @@ Reversible entropy production rate & $\dot{{S}}_{{\mathrm{{irr}}}} \equiv 0.000$
     for p in pm_full:
         sc_name = os.path.basename(p['analysis_script'])
         out_name = os.path.basename(p['output_json'])
-        tgts = ', '.join(p['manuscript_targets'])
+        out_sha_raw = str(p['output_sha256'])
+        if out_sha_raw.startswith('self') or len(out_sha_raw) < 10:
+            out_sha_raw = sha256_file(p['output_json'])
+        tgts_list = [
+            'Fig. S5b' if (sc_name == 'v5_04_hmr_and_lag_benchmark.py' and t == 'Fig. S6') else t
+            for t in p['manuscript_targets']
+        ]
+        if sc_name == 'v5_06_explicit_thermal_scaling.py' and 'Fig. S6' not in tgts_list:
+            tgts_list.append('Fig. S6')
+        tgts = ', '.join(tgts_list)
         s13_rows.append(
             f"\\texttt{{{esc(sc_name)}}} & \\texttt{{{str(p['script_sha256'])[:10]}\\ldots}} & "
-            f"\\texttt{{{esc(out_name)}}} & \\texttt{{{str(p['output_sha256'])[:10]}\\ldots}} & "
+            f"\\texttt{{{esc(out_name)}}} & \\texttt{{{out_sha_raw[:10]}\\ldots}} & "
             f"{esc(tgts)} \\\\"
         )
 
@@ -1674,7 +1684,7 @@ def build_document():
 \thispagestyle{{empty}}
 \noindent\textcolor{{navyblue}}{{\rule{{\textwidth}}{{2.6pt}}}}\\[10pt]
 {{\sffamily\bfseries\fontsize{{10.5pt}}{{12.5pt}}\selectfont\textcolor{{navyblue}}{{ELECTRONIC SUPPLEMENTARY MATERIAL --- JOURNAL OF MOLECULAR MODELING}}}}\\[14pt]
-{{\sffamily\bfseries\fontsize{{18pt}}{{21.5pt}}\selectfont\textcolor{{navyblue}}{{Scalable Contact-Gated Stochastic Operators for Macromolecular Backbone Dynamics in Explicit Solvent}}}}\\[10pt]
+{{\sffamily\bfseries\fontsize{{18pt}}{{21.5pt}}\selectfont\textcolor{{navyblue}}{{Scalable Contact-Gated Stochastic Operators for \mbox{{Macromolecular}} Backbone Dynamics in Explicit Solvent}}}}\\[10pt]
 {{\fontsize{{10.5pt}}{{13pt}}\selectfont Mehardeep Singh$^{{\mathrm{{a,*}}}}$ and Gurarpit Singh$^{{\mathrm{{b}}}}$}}\\[4pt]
 {{\fontsize{{9pt}}{{11pt}}\selectfont\textcolor{{slategrey}}{{$^{{\mathrm{{a}}}}$Sri Chaitanya Educational Institutions, Chandigarh, India \quad $\cdot$ \quad $^{{\mathrm{{b}}}}$Vivekananda Institute of Professional Studies (VIPS), GGSIPU, Delhi, India\\
 Correspondence: \texttt{{mehardeep.sim@gmail.com}} \quad $\cdot$ \quad Submission ID: \texttt{{e7854994-cf82-45b3-8e51-e9bd5fa6b0fb}}}}}}\\[10pt]
@@ -1698,7 +1708,7 @@ This Electronic Supplementary Material provides the complete computational proto
 \toprule
 Symbol / Term & Definition \\
 \midrule
-$d$ & Number of backbone torsion coordinates ($\phi, \psi$ pairs; $d = 2(N_{{\mathrm{{res}}}} - 1)$ for linear chains or capped peptides) \\
+$d$ & Number of backbone torsion coordinates ($\phi, \psi$ pairs; $d = 2N_{{\mathrm{{res}}}}$ for capped peptides excluding caps, $2(N_{{\mathrm{{res}}}} - 1)$ for uncapped chains) \\
 $\bm{{\theta}}(t) \in \mathbb{{S}}^{{d}}$ & Circular backbone torsion vector unwrapped via maximal-gap dPCA+ (Theorem~S1) \\
 $\bm{{\Sigma}},\; \bm{{\Omega}} = \bm{{\Sigma}}^{{-1}}$ & Equilibrium covariance and precision (inverse covariance) matrices of backbone fluctuations \\
 $\hat{{\bm{{\Omega}}}}_{{\mathcal{{G}}}}$ & Directed acyclic contact-graph Cholesky precision estimator (Theorem~S2) \\
