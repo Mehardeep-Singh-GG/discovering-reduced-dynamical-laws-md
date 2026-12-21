@@ -1,0 +1,121 @@
+\documentclass[9.5pt,letterpaper]{article}
+\usepackage[top=15mm,bottom=15mm,left=16mm,right=16mm]{geometry}
+\linespread{1.06}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{bm}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=navyblue,urlcolor=navyblue]{hyperref}
+\urlstyle{rm}
+\definecolor{navyblue}{HTML}{002F6C}
+\definecolor{crimson}{HTML}{C53030}
+\definecolor{teal}{HTML}{0D9488}
+\definecolor{charcoal}{HTML}{1A202C}
+\definecolor{darkgray}{HTML}{4A5568}
+\definecolor{boxbg}{HTML}{F8FAFC}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\begin{document}
+\sloppy
+\fontsize{9.2pt}{11.0pt}\selectfont\color{charcoal}
+
+\noindent\textcolor{navyblue}{\rule{\textwidth}{2pt}}\vspace{2pt}\\
+{\sffamily\bfseries\fontsize{8.8pt}{10.5pt}\selectfont\textcolor{crimson}{POINT-BY-POINT REVISION RESPONSE} \hfill \textcolor{darkgray}{JOURNAL OF MOLECULAR MODELING}}\\[5pt]
+{\sffamily\bfseries\fontsize{13.5pt}{16pt}\selectfont\textcolor{navyblue}{Response to Editor-in-Chief Prof.\ Tim Clark and Reviewers}}\\[3pt]
+\textbf{Submission ID:} \texttt{e7854994-cf82-45b3-8e51-e9bd5fa6b0fb} (v.3.0 / \texttt{v7.0-jmm-revision})\\
+\textbf{Revised Title:} Scalable Contact-Gated Stochastic Operators for Macromolecular Backbone Dynamics in Explicit Solvent\\
+\textbf{Authors:} Mehardeep Singh (\href{mailto:mehardeep.sim@gmail.com}{mehardeep.sim@gmail.com}) and Gurarpit Singh (\href{mailto:gurarpit.sml@gmail.com}{gurarpit.sml@gmail.com})\\
+\textcolor{navyblue}{\rule{\textwidth}{0.8pt}}
+
+Dear Prof.\ Clark, Reviewer 1, and Reviewer 2,
+
+Thank you again for your incisive methodological scrutiny. In this revision (\texttt{v7.0-jmm-revision}), rather than merely relabeling the earlier symmetrized nodewise neighborhood regression (\textbf{Option~1}), we chose the stronger engineering route (\textbf{Option~2}): we implemented and benchmarked the \textbf{exact Theorem~S2 sparse Directed Acyclic Contact-Graph (DAG) Cholesky precision estimator} in \texttt{version7\_revision/analysis/v7\_01\_true\_dag\_cholesky\_benchmark.py} with \textbf{zero dense $d\times d$ allocation}, zero \texttt{eigvalsh}, zero \texttt{slogdet}, real \texttt{tracemalloc} peak working-RAM profiling, separate stored CSR factor accounting, strict frozen-training-mean held-out scoring, and full ablation against both the higher-shrinkage DAG variant ($\lambda=0.05$) and the legacy symmetrized neighborhood regression (\texttt{sym\_nbhd\_005}).
+
+Crucially, aligning the code strictly with Theorem~S2 \textbf{substantially strengthens our central empirical result}: the exact sparse DAG contact-graph Cholesky estimator ($\lambda=10^{-4}$) now outperforms \textbf{every} competing estimator—sequence-band, dense, Ledoit--Wolf, legacy symmetrized neighborhood regression, and $1\text{ ps}$ Graphical LASSO—on \textbf{all three largest explicit-solvent enzymes} (DHFR, AdK, and MBP; $d=316\text{--}738$) across every lag ($1\text{--}100\text{ ps}$, $20/20$ blocks each, $p=0.001$) and every 3-fold replica cross-validation split ($3/3$ folds each). On MBP ($d=738$) at $\tau=1\text{ ps}$, it achieves $+0.3138/d$ (vs.\ $+0.2991$ dense, $+0.2852$ Ledoit--Wolf, $+0.2962$ $1\text{ ps}$ Graphical LASSO, and $+0.3009$ legacy symmetrized regression), uses \textbf{5.60~MB peak working RAM} ($11.1\times$ lower than dense, $21.4\times$ lower than Ledoit--Wolf), stores a \textbf{79.1~KB CSR factor} ($53.8\times$ smaller than dense/Ledoit--Wolf), and runs \textbf{$45.3\times$ faster than Graphical LASSO} ($0.207\text{ s}$ vs.\ $9.396\text{ s}$; BLAS-vectorized dense inversion remains faster at $0.028\text{ s}$).
+
+All unique sampling accounting remains unchanged and fully transparent (\textbf{1,425.0~ns unique combined corpus}: 770.0~ns implicit + 120.0~ns explicit enzymes + 420.0~ns explicit atlas + 40.0~ns HMR controls + 75.0~ns explicit temperature sweeps = 655.0~ns unique explicit water; 110.0~ns exact-seed regenerations lie inside the 890.0~ns reference cohort and are not double-counted).
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Executive Summary of V7 Methodological Upgrades \& Audit Resolutions}}
+\begin{table}[!htbp]
+\centering\scriptsize
+\begin{tabular}{@{}p{0.23\textwidth} p{0.35\textwidth} p{0.35\textwidth}@{}}
+\toprule
+\textbf{Finding / Priority} & \textbf{Exact Fix Implemented in V7} & \textbf{Verified Outcome \& Location} \\
+\midrule
+\textbf{P0: Estimator vs.\ Theorem~S2 mismatch} & Implemented Option~2: exact sparse DAG contact-graph Cholesky ($\lambda=10^{-4}$, CSR $\mathbf{L}=\mathbf{I}-\mathbf{B}$, $\log|\hat{\bm{\Omega}}|=-\sum_i\log\hat{\sigma}_i^2$, zero dense $d\times d$ alloc.) + ablation vs.\ legacy \texttt{sym\_nbhd\_005} & Wins ALL 3 largest enzymes (DHFR, AdK, MBP) across $1\text{--}100\text{ ps}$ (20/20 blocks) \& 3-fold CV (3/3 folds); beats legacy \texttt{sym\_nbhd\_005} on 10/10 proteins (20/20 blocks); Methods Eq.~(1), Table~1, Results~\S1 \\
+\textbf{P0: Peak working RAM vs.\ stored factor size} & Profiled real heap peak allocation strictly around \texttt{fit\_fn()} via Python \texttt{tracemalloc} (separate from timing runs) and reported CSR stored bytes separately & MBP ($d=738$): 5.60~MB peak RAM ($11.1\times$ below dense 61.9~MB, $21.4\times$ below LW 119.6~MB); 79.1~KB stored CSR factor ($53.8\times$ smaller than 4,255.0~KB); Abstract, Methods, Results~\S1, Fig.~3d \\
+\textbf{P0: Held-out centering sensitivity} & Evaluated all held-out $\mathrm{LL}/d$ strictly with frozen training mean $\hat{\bm{\mu}}_{\mathrm{tr}}$ and audited against zero-mean and test-centered scoring & Max $|\Delta|\le 8.1\times 10^{-5}$ nats/$d$ across all 10 proteins \& all estimators ($4.9\times 10^{-5}$ on MBP DAG); Methods, Results~\S1 \\
+\textbf{P1: Graphical LASSO scope} & Explicitly scoped Graphical LASSO ($\alpha=0.02$, max 150 iters) to the $\tau=1\text{ ps}$ single-split benchmark only; multi-lag \& 3-fold CV compare DAG band, dense, and LW & Clearly stated in Abstract, Methods, Results~\S1, Table~S5 captions; Chignolin GL non-SPD failure noted openly \\
+\textbf{P1: Sparsity \& Frobenius definitions} & Distinguished factor sparsity ($98.9\%$, 6,012 nnz), formed precision sparsity ($95.6\%$, 23,888 nnz), and correlation sparsity ($S_{0.05}=99.3\%$); defined implied-cov.\ rel.\ Frobenius $\|\hat{\bm{\Omega}}^{-1}-\mathbf{S}_{\mathrm{te}}\|_F/\|\mathbf{S}_{\mathrm{te}}\|_F$ & DAG beats dense \& LW on ALL 4 enzymes (MBP: $0.3060$ vs.\ $0.3539/0.3470$); GL slightly lower at 1~ps ($0.3025$); Table~1 notes, Results~\S1, Table~S5b caption \\
+\textbf{P1: AST screening qualification} & Extended literal-array AST screen from 9 to \textbf{12 scripts} (\texttt{v5\_01..v5\_09}, \texttt{v6\_01}, \texttt{v6\_02}, \texttt{v7\_01}) and documented exact scope & 12/12 scripts passed, 0 flagged; explicitly notes screen checks list/tuple literals $\ge 4$ elements and does not rule out scalar/dict constants or $<4$-element literals \\
+\textbf{P1: External raw trajectory access} & Added explicit editorial/reviewer access procedure in \textit{Data Availability} alongside GitHub tag \texttt{v7.0-jmm-revision} & Corresponding-author \& editorial-office checksum-verified archive access procedure documented \\
+\textbf{P2: OU relaxation times, Prop.~S4, Table~S13 \& README} & Exact symmetric generalized-eigendecomp.\ FDT OU (Prop.~S2b), zero clipped eigenvalues, \emph{model-implied} $\tau_{\mathrm{relax}}$ wording, Prop.~S4 rotation-axis caveat, unclipped Table~S13 layout, README \texttt{46} unique explicit runs & MBP $\tau_{\mathrm{relax}}=0.78\text{--}276.7\text{ ps}$; 1~ps $\Tr(\mathrm{OU}/\mathrm{MD})=0.728\text{--}0.779$, 100~ps $1.12\text{--}1.93$ (dense: $0.704\text{--}0.779$, $1.12\text{--}1.90$); SI Table~S5d, Fig.~S8b \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Detailed Point-by-Point Responses to V6 Review Findings}}
+
+\subsection*{\textcolor{navyblue}{1. Exact Theorem~S2 Sparse DAG Cholesky Implementation \& Ablation (Option~2)}}
+\textbf{Issue:} Earlier code used symmetrized nodewise neighborhood regression ($\lambda=0.05$) forming dense $d\times d$ matrices and using \texttt{eigvalsh}/\texttt{slogdet}, rather than the sparse DAG Cholesky factorization stated in Theorem~S2.\\
+\textbf{Resolution:} We implemented the exact Theorem~S2 estimator in \texttt{fit\_dag\_cholesky()} (\texttt{v7\_01\_true\_dag\_cholesky\_benchmark.py}): for each ordered dihedral $i$, using only predecessor parents $\mathrm{pa}(i)=\{j<i:(i,j)\in\mathcal{E}\}$, it forms the local $k_i\times k_i$ Gram matrix $\mathbf{G}_i$, applies diagonal-target shrinkage $\mathbf{G}_{i,r}=(1-\lambda)\mathbf{G}_i+\lambda\diag(\mathbf{G}_i)$ ($\lambda=10^{-4}$ primary; $\lambda=0.05$ sensitivity), solves $\mathbf{b}_i=\mathbf{G}_{i,r}^{-1}\mathbf{r}_i$ where $\mathbf{r}_i=(1-\lambda)(\mathbf{X}_{\mathrm{pa}(i)}^\top\mathbf{y}_i)/(n-1)$, sets $\hat{\sigma}_i^2=\max(\widehat{\operatorname{Var}}(y_i)-\mathbf{b}_i^\top\mathbf{r}_i, 10^{-8})$, stores unit lower-triangular CSR factor $\mathbf{L}=\mathbf{I}-\mathbf{B}$, and computes the exact log-determinant in $\mathcal{O}(d)$ as $-\sum_i\log\hat{\sigma}_i^2$. \textbf{Zero} dense $d\times d$ covariance/precision matrices, \texttt{eigvalsh}, or \texttt{slogdet} calls occur during fit or scoring.
+
+\begin{itemize}[leftmargin=14pt, itemsep=1.5pt, topsep=1.5pt]
+\item \textbf{Clear crossover across dimensionality ($\tau=1\text{ ps}$, frozen training mean):} Dense/LW retain a small edge on $d\le 150$; Lysozyme ($d=256$) nearly ties dense ($+0.3282$ vs.\ $+0.3289$) while beating LW ($+0.3231$, $20/20$ blocks) and $1\text{ ps}$ GL ($+0.3075$, $20/20$ blocks); and DAG contact-graph Cholesky wins \textbf{all three largest enzymes} across every comparator ($20/20$ blocks, $p=0.001$):
+  \begin{itemize}[leftmargin=12pt, itemsep=1pt, topsep=1pt]
+  \item \textbf{DHFR ($d=316$):} $+0.2832$ vs.\ band $+0.2802$ ($+0.00302$), dense $+0.2802$ ($+0.00299$), LW $+0.2761$ ($+0.00709$), GL $+0.2689$ ($+0.01431$).
+  \item \textbf{AdK ($d=426$):} $+0.3155$ vs.\ band $+0.3138$ ($+0.00173$), dense $+0.3099$ ($+0.00559$), LW $+0.3007$ ($+0.01483$), GL $+0.2957$ ($+0.01977$).
+  \item \textbf{MBP ($d=738$):} $+0.3138$ vs.\ band $+0.3120$ ($+0.00170$), dense $+0.2991$ ($+0.01463$), GL $+0.2962$ ($+0.01754$), LW $+0.2852$ ($+0.02853$).
+  \end{itemize}
+\item \textbf{Multi-lag ($1\text{--}100\text{ ps}$) \& 3-fold LORO CV robustness:} On DHFR, AdK, and MBP, DAG contact-graph Cholesky beats sequence-band, dense, and LW in \textbf{20/20 blocks at every lag ($1\text{--}100\text{ ps}$, $p=0.001$)} and \textbf{3/3 folds in LORO CV} (MBP 3-fold mean: $+0.3156$ vs.\ $+0.3138$ band, $+0.3011$ dense, $+0.2864$ LW).
+\item \textbf{Ablation vs.\ $\lambda=0.05$ DAG and legacy \texttt{sym\_nbhd\_005}:} On all 10 proteins, \texttt{dag\_contact\_1e4} beats legacy \texttt{sym\_nbhd\_005} in \textbf{20/20 blocks ($p=0.001$)} and \textbf{3/3 CV folds} on all 6 larger proteins (MBP: $+0.3138$ vs.\ $+0.3009$, $\Delta=+0.01282$, 3-fold mean $\Delta=+0.01346$). It also beats $\lambda=0.05$ DAG on MBP ($+0.3064$, $\Delta=+0.00732$, $20/20$ blocks).
+\end{itemize}
+
+\subsection*{\textcolor{navyblue}{2. Real Peak Working RAM (\texttt{tracemalloc}), Stored Factor Size, and Runtime}}
+\textbf{Issue:} Earlier memory figures reported stored precision array sizes rather than peak working RAM during fitting.\\
+\textbf{Resolution:} Peak working heap allocation during \texttt{fit\_fn()} is now measured directly via Python \texttt{tracemalloc} (in an isolated pass after wall-clock timing so profiling adds zero runtime bias) and reported strictly separately from stored CSR factor bytes (\texttt{L.data + L.indices + L.indptr + sigma2}). On MBP ($d=738$):
+\begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=1pt]
+\item \textbf{Peak working RAM (\texttt{tracemalloc}):} DAG contact-graph Cholesky uses \textbf{5.60~MB} ($5{,}601.0\text{ KB}$) vs.\ \textbf{61.9~MB} dense ($11.1\times$ higher) and \textbf{119.6~MB} Ledoit--Wolf ($21.4\times$ higher).
+\item \textbf{Stored model footprint:} Sparse CSR factor occupies \textbf{79.1~KB} vs.\ \textbf{4,255.0~KB} dense/LW (\textbf{$53.8\times$ smaller}) and \textbf{350.3~KB} Graphical LASSO.
+\item \textbf{Wall-clock runtime:} DAG contact-graph Cholesky takes \textbf{0.207~s}—faster than LW ($0.226\text{ s}$) and \textbf{$45.3\times$ faster than Graphical LASSO} ($9.396\text{ s}$); BLAS-vectorized dense inversion remains faster ($0.028\text{ s}$) at $11.1\times$ higher peak RAM.
+\end{itemize}
+
+\subsection*{\textcolor{navyblue}{3. Frozen-Training-Mean Scoring, Graphical LASSO Scope, and Frobenius/Sparsity Definitions}}
+\begin{itemize}[leftmargin=14pt, itemsep=1.5pt, topsep=1.5pt]
+\item \textbf{Frozen-training-mean centering sensitivity:} Held-out Gaussian log-likelihood is evaluated strictly using $\hat{\bm{\mu}}_{\mathrm{tr}}$ in both manuscript and JSON outputs. Comparing frozen training mean, fixed zero mean, and test-centered evaluation yields $|\Delta|\le 8.1\times 10^{-5}$ nats/$d$ across every protein and estimator ($4.9\times 10^{-5}$ on MBP DAG contact-graph).
+\item \textbf{Graphical LASSO scope:} Abstract, Methods, Results~\S1, and SI captions state explicitly that Graphical LASSO ($\alpha=0.02$, max 150 iterations) is evaluated in the $\tau=1\text{ ps}$ single-split benchmark only (where it fails SPD validation on Chignolin), while multi-lag and 3-fold CV compare DAG contact-graph, DAG sequence-band, dense, and LW baselines.
+\item \textbf{Frobenius error \& Table~S5b caption:} All relative Frobenius errors are explicitly defined as implied covariance error $\|\hat{\bm{\Omega}}^{-1}-\mathbf{S}_{\mathrm{te}}\|_F/\|\mathbf{S}_{\mathrm{te}}\|_F$ (evaluated post-timing via triangular solve). DAG contact-graph Cholesky beats both dense and LW on all four enzymes (Lysozyme: $0.2003$ vs.\ $0.2195/0.2191$; DHFR: $0.2296$ vs.\ $0.2487/0.2476$; AdK: $0.2631$ vs.\ $0.2985/0.2930$; MBP: $0.3060$ vs.\ $0.3539/0.3470$), while $1\text{ ps}$ GL retains slightly lower Frobenius error ($0.1978, 0.2249, 0.2608, 0.3025$) at $4\text{--}45\times$ longer runtime. Table~S5b's caption matches its exact contents and metric definition.
+\item \textbf{Three sparsity metrics distinguished:} On MBP ($d=738$), we distinguish DAG Cholesky factor sparsity ($98.9\%$, $6{,}012$ nonzeros in $\mathbf{L}$), formed precision sparsity ($95.6\%$, $23{,}888$ nonzeros in $\hat{\bm{\Omega}}$), and correlation sparsity ($S_{0.05}=99.3\%$ in Table~1).
+\end{itemize}
+
+\subsection*{\textcolor{navyblue}{4. Exact FDT OU Discrepancy (Proposition~S2b), AST Screen, Access Procedure, and Presentation Fixes}}
+\begin{itemize}[leftmargin=14pt, itemsep=1.5pt, topsep=1.5pt]
+\item \textbf{Proposition~S2b \& model-implied relaxation times:} Using the exact symmetric generalized eigendecomposition of $\mathbf{H}=\hat{\bm{\Sigma}}^{-1/2}\hat{\mathbf{D}}(1\text{ ps})\hat{\bm{\Sigma}}^{-1/2}$, zero eigenvalues required floor clipping on any of the 7 systems (relative inverse error $\le 3.53\times 10^{-15}$). Relaxation times are explicitly termed \emph{model-implied OU relaxation times} ($0.78\text{--}276.7\text{ ps}$ on MBP, median $1.59\text{ ps}$; $0.85\text{--}630.0\text{ ps}$ on AdK; $0.82\text{--}151.1\text{ ps}$ on DHFR). Trace ratios closely track the dense-FDT OU comparator (DAG: $0.728\text{--}0.779$ at $1\text{ ps}$, $1.37\text{--}1.52$ at $5\text{ ps}$, $1.12\text{--}1.93$ at $100\text{ ps}$; dense: $0.704\text{--}0.779$, $1.28\text{--}1.45$, $1.12\text{--}1.90$).
+\item \textbf{Qualified 12-script AST screen:} We expanded the automated AST check across all \textbf{12 analysis scripts} (\texttt{v5\_01..v5\_09}, \texttt{v6\_01}, \texttt{v6\_02}, \texttt{v7\_01}): 12/12 passed with 0 flagged literals. We explicitly qualify that this screen inspects Python list/tuple literals with $\ge 4$ numeric elements and does not by itself rule out scalar constants, dict-keyed scalars, or shorter literals.
+\item \textbf{External raw trajectory access:} \textit{Data Availability} now states clearly how reviewers and editors can obtain read access to the external checksum-verified raw trajectory archive (via the corresponding author or editorial office), alongside the versioned GitHub release tag \texttt{v7.0-jmm-revision} and \texttt{version7\_revision/verify\_all\_provenance.py}.
+\item \textbf{SI and documentation polish:} OpenMM versions (\texttt{v8.4/8.6; v8.6.1 for newly executed runs}) and PME box shapes (rhombic dodecahedral / orthorhombic) match identically between main text and SI. The SI updates \textbf{Proposition~S4} with the rotation-axis caveat, fixes \textbf{Table~S13} column widths to eliminate clipping, updates the repository README count to \textbf{46 unique explicit production runs}, and preserves the exact two-heading Abstract (264 body words, zero citations, pure 7-bit ASCII SNAPP copy) and all 72/72 JMM house-style references.
+\end{itemize}
+
+\section*{\sffamily\bfseries\textcolor{navyblue}{Summary of Retained Core Responses (Unchanged from Prior Round)}}
+All prior simulation-based and validation resolutions remain intact and verified:
+\begin{enumerate}[leftmargin=16pt, itemsep=1.5pt, topsep=1.5pt]
+\item \textbf{Uniform explicit-solvent scaling \& matched 10~ns sensitivity:} $r_{90}^{\mathrm{cont}}\propto d^{0.918}$ (6.2\% linear vs.\ 24.9\% power-law extrapolation MAPE excl.\ dialanine) and $PR\propto d^{0.406}$; preserved on matched $3\times 10\text{ ns}$ windows (\texttt{first\_10ns}: $d^{0.917}, d^{0.415}$; \texttt{second\_10ns}: $d^{0.934}, d^{0.421}$).
+\item \textbf{Sampling convergence \& explicit stability:} Spectral $R^2$ paired with directional $\mathrm{RMSIP}_{5/10/20}$; Chignolin $\langle Q\rangle: 0.606\to 0.966$, BBA5: $0.644\to 0.827$ in explicit \texttt{TIP3P-FB} water.
+\item \textbf{Combined HMR controls \& bounded-well lag decay:} $4\text{ fs}+1.5\text{ amu}$ vs.\ $2\text{ fs}+1.008\text{ amu}$ on Chignolin and GB1 shifts short-lag mobility $\le 2.1\%$ ($0.2\text{--}10\text{ ps}$) and $\pm 5.2\%$ ($0.2\text{--}400\text{ ps}$); apparent diffusivity decays $37.2\text{--}255.5\times$ by $400\text{ ps}$.
+\item \textbf{Withdrawn prior thermal/friction claims \& exploratory explicit thermal sweep:} Original prototype constants and friction claims remain withdrawn; explicit $280\text{--}340\text{ K}$ sweep ($n=130$, 3 systems) spans zero at $20\text{--}50\text{ ps}$.
+\item \textbf{Apo-only DHFR, exploratory hinges, BMRB $S^2$, constant null \& auxiliary kinetics:} Folate/NADP$^+$ stripped from \texttt{1RX2}; paired 5-residue block-bootstrap $\Delta\mathrm{AUROC}$ on AdK/MBP; verified BMRB \texttt{6470, 18116} (ambient 1~bar, 273~K), \texttt{18304}, \texttt{26619}; undefined per-protein constant-null Spearman; auxiliary $U\leftrightarrow F$ counts and $\dot{S}_{\mathrm{irr}}\equiv 0$ by construction.
+\end{enumerate}
+
+We thank Prof.\ Clark, Reviewer~1, and Reviewer~2 for pushing us to align every line of code, theory, memory accounting, and prose. We believe \texttt{v7.0-jmm-revision} provides a thoroughly verified, transparent, and tightly scoped contribution.
+
+Respectfully submitted,\\[4pt]
+\textbf{Mehardeep Singh} (Corresponding Author) and \textbf{Gurarpit Singh}
+\end{document}
