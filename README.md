@@ -81,6 +81,12 @@ An automated syntax check across all **12 analysis scripts** recorded in `SI Tab
 
 ---
 
+## Acknowledgments
+
+We sincerely thank **Lavanya Sharma**, **Mrs. Amarjeet Kaur**, **Surinder Kaur**, **Mr. Gurarpit Singh**, **Mr. Pritpal Singh**, and **Paramjeet Singh** for their constant encouragement, support, and assistance throughout this research.
+
+---
+
 ## Citation & License
 
 Released under the [MIT License](LICENSE).
