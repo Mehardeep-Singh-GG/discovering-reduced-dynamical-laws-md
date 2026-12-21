@@ -3,7 +3,7 @@
 version7_revision/verify_all_provenance.py
 ==========================================
 End-to-end automated verification suite for the Journal of Molecular Modeling
-V7 revision (release `v7.0-jmm-revision`). Works in minimal Python environments
+V7 revision (release `v7.1-jmm-revision`). Works in minimal Python environments
 (PyMuPDF / pypdf optional with graceful fallback skip notice).
 """
 import json

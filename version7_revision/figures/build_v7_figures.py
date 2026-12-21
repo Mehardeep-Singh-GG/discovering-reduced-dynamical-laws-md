@@ -239,7 +239,7 @@ def build_fig3():
     ax.grid(True, which='major', alpha=0.22, lw=0.5)
     panel_label(ax, 'c')
 
-    # Panel d: REAL tracemalloc peak RAM (KB) + stored CSR factor (KB) + wall-clock runtime (s)
+    # Panel d: REAL tracemalloc peak traced heap (KiB) + stored CSR factor (KiB) + wall-clock runtime (s)
     ax = fig.add_subplot(gs[1, 1])
     dag_peak = np.array([p10[k]['estimators']['dag_contact_1e4']['peak_ram_kb'] for k in pkeys])
     dense_peak = np.array([p10[k]['estimators']['dense_1e4']['peak_ram_kb'] for k in pkeys])
@@ -256,13 +256,13 @@ def build_fig3():
             gl_t.append(md_d['fit_time_s'])
 
     l_lw, = ax.plot(ds, lw_peak, '-.^', markersize=3.8, color=AMBER, lw=1.45,
-                    label='LW peak RAM (KB)', zorder=4)
+                    label='LW peak heap (KiB)', zorder=4)
     l_dp, = ax.plot(ds, dense_peak, '--s', markersize=3.6, color=GRAY, lw=1.35,
-                    label='Dense peak RAM (KB)', zorder=4)
+                    label='Dense peak heap (KiB)', zorder=4)
     l_cp, = ax.plot(ds, dag_peak, '-o', markersize=4.3, color=NAVY, lw=1.8,
-                    label='DAG peak RAM (KB)', zorder=6)
+                    label='DAG peak heap (KiB)', zorder=6)
     l_cs, = ax.plot(ds, dag_stored, ':v', markersize=3.9, color=NAVY, mfc='white', mec=NAVY,
-                    mew=1.0, lw=1.35, label='DAG stored CSR (KB)', zorder=5)
+                    mew=1.0, lw=1.35, label='DAG stored CSR (KiB)', zorder=5)
 
     ax.set_xscale('log')
     ax.set_yscale('log')
@@ -273,7 +273,7 @@ def build_fig3():
     ax.xaxis.set_minor_formatter(mticker.NullFormatter())
     ax.tick_params(axis='x', which='minor', bottom=False)
     ax.set_xlabel('Backbone dihedral dimension $d$')
-    ax.set_ylabel('Peak RAM & stored factor (KB)', color=NAVY)
+    ax.set_ylabel('Peak traced heap & stored factor (KiB)', color=NAVY)
     ax.tick_params(axis='y', colors=NAVY)
 
     ax2 = ax.twinx()
@@ -297,8 +297,8 @@ def build_fig3():
     ax.text(
         0.025, 0.965,
         f"MBP ($d={mbp_d}$):\n"
-        f"{er['peak_ram_ratio_dense_over_dag']:.1f}× lower peak RAM vs Dense\n"
-        f"{er['peak_ram_ratio_lw_over_dag']:.1f}× lower vs LW | {er['stored_ratio_dense_over_dag']:.1f}× smaller factor\n"
+        f"{er['peak_ram_ratio_dense_over_dag']:.1f}× lower peak heap vs Dense\n"
+        f"{er['peak_ram_ratio_lw_over_dag']:.1f}× lower vs LW | {er['stored_ratio_dense_over_dag']:.1f}× smaller CSR\n"
         f"{er['runtime_ratio_gl_over_dag']:.1f}× faster vs GL",
         transform=ax.transAxes, fontsize=5.65, va='top', ha='left', color='#0F172A',
         bbox=dict(boxstyle='round,pad=0.26', facecolor='#F8FAFC', edgecolor='#CBD5E1', lw=0.6),
